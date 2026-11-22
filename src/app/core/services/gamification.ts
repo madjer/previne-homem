@@ -41,7 +41,7 @@ export class GamificationService {
     const capHoje = Number(localStorage.getItem(capKey) || 0);
     if (capHoje >= this.DAILY_CAP) return;
 
-    const eventoRef = doc(this.fs, `usuarios/${user.uid}/gamificacao/eventos/${chave}`);
+    const eventoRef = doc(this.fs, `usuarios/${user.uid}/gamificacao/${chave}`);
     const snap = await getDoc(eventoRef);
     if (snap.exists()) {
       localStorage.setItem(this.EV_PREFIX + chave, '1');
@@ -73,7 +73,7 @@ export class GamificationService {
   }
 
   private async sincronizar(uid: string): Promise<void> {
-    const col = collection(this.fs, `usuarios/${uid}/gamificacao/eventos`);
+    const col = collection(this.fs, `usuarios/${uid}/gamificacao`);
     const snap = await getDocs(col);
     for (const d of snap.docs) {
       localStorage.setItem(this.EV_PREFIX + d.id, '1');
