@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { CheckupService } from '../../core/services/checkup.service';
 import { HistoricoService } from '../../core/services/historico.service';
-import { GamificationService } from '../../core/services/gamification';
 import { Checkup } from '../../shared/models/checkup.model';
 
 interface PressaoMedicao {
@@ -71,7 +70,6 @@ export class ResultadoCheckupComponent implements OnInit {
   constructor(
     private service: CheckupService,
     private historico: HistoricoService,
-    private game: GamificationService,
   ) {}
 
   async ngOnInit() {
@@ -212,10 +210,9 @@ export class ResultadoCheckupComponent implements OnInit {
   }
 
   private registrarHistorico() {
-    const chave = 'checkup_registrado_' + new Date().toDateString();
+    const chave = 'checkup_vis_' + new Date().toDateString();
     if (!sessionStorage.getItem(chave)) {
-      this.historico.registrar({ tipo: 'checkup', descricao: 'Check-up visualizado', pontos: 10 });
-      this.game.add(10, 'Check-up visualizado');
+      this.historico.registrar({ tipo: 'checkup', descricao: 'Check-up visualizado', pontos: 0 });
       sessionStorage.setItem(chave, '1');
     }
   }

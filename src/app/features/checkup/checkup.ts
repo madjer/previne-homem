@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { CheckupService } from '../../core/services/checkup.service';
-import { GamificationService } from '../../core/services/gamification';
 import { HistoricoService } from '../../core/services/historico.service';
 import { Checkup } from '../../shared/models/checkup.model';
 
@@ -72,7 +71,6 @@ export class CheckupComponent implements OnInit {
 
   constructor(
     private service: CheckupService,
-    private game: GamificationService,
     private historico: HistoricoService,
     private router: Router,
   ) {}
@@ -111,8 +109,7 @@ export class CheckupComponent implements OnInit {
   async salvar() {
     this.model.data = new Date();
     await this.service.salvar(this.model);
-    this.game.add(50, 'Check-up diário concluído');
-    this.historico.registrar({ tipo: 'checkup', descricao: 'Check-up atualizado', pontos: 50 });
+    this.historico.registrar({ tipo: 'checkup', descricao: 'Check-up atualizado', pontos: 0 });
     this.checkupData = { ...this.model };
     this.checklists = [];
     this.gerarChecklists(this.checkupData);

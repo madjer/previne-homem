@@ -9,7 +9,7 @@ interface Recompensa {
   descricao: string;
   icone: string;
   custo: number;
-  tipo: 'institucional' | 'parceria' | 'simbolico';
+  tipo: 'parceria' | 'simbolico';
   corBg: string;
   corIcone: string;
   resgatada?: boolean;
@@ -26,22 +26,14 @@ export class LojinhaComponent implements OnInit {
   pontos = 0;
   mensagem = '';
   mensagemTipo: 'sucesso' | 'erro' = 'sucesso';
+  dataConsulta = '';
+  dataExame = '';
 
   recompensas: Recompensa[] = [
     {
-      id: 'prioridade_ubs',
-      titulo: 'Prioridade na consulta',
-      descricao: 'Agendamento prioritário na sua UBS de referência',
-      icone: '🏥',
-      custo: 100,
-      tipo: 'institucional',
-      corBg: 'bg-blue-50',
-      corIcone: 'text-blue-500',
-    },
-    {
       id: 'desconto_parceiro',
       titulo: 'Desconto em parceiros',
-      descricao: 'Desconto em padarias e farmácias parceiras',
+      descricao: 'Desconto em padarias e farmácias parceiras (recompensa ilustrativa)',
       icone: '🛒',
       custo: 80,
       tipo: 'parceria',
@@ -51,7 +43,7 @@ export class LojinhaComponent implements OnInit {
     {
       id: 'desconto_academia',
       titulo: 'Desconto em academia',
-      descricao: 'Cupom de desconto em academias parceiras',
+      descricao: 'Cupom de desconto em academias parceiras (recompensa ilustrativa)',
       icone: '💪',
       custo: 120,
       tipo: 'parceria',
@@ -61,7 +53,7 @@ export class LojinhaComponent implements OnInit {
     {
       id: 'vale_alimentacao',
       titulo: 'Vale-alimentação saudável',
-      descricao: 'Vale para mercado parceiro — produtos saudáveis',
+      descricao: 'Vale para mercado parceiro — produtos saudáveis (recompensa ilustrativa)',
       icone: '🥗',
       custo: 150,
       tipo: 'parceria',
@@ -91,27 +83,31 @@ export class LojinhaComponent implements OnInit {
   }
 
   get consultaRegistradaEsseMes(): boolean {
-    return !!localStorage.getItem(`consulta_ubs_${this.mesAtual()}`);
+    return this.game.jaFoi('consulta_ubs_' + this.mesAtual());
   }
 
   get exameRegistradoEsseMes(): boolean {
-    return !!localStorage.getItem(`exame_prev_${this.mesAtual()}`);
+    return this.game.jaFoi('exame_prev_' + this.mesAtual());
   }
 
-  registrarConsulta() {
-    if (this.consultaRegistradaEsseMes) return;
-    localStorage.setItem(`consulta_ubs_${this.mesAtual()}`, '1');
-    this.game.add(30, 'Consulta na UBS registrada');
+  get hoje(): string {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  async registrarConsulta() {
+    if (this.consultaRegistradaEsseMes || !this.dataConsulta) return;
+    await this.game.add('consulta_ubs_' + this.mesAtual(), 30, 'Consulta na UBS registrada');
+    this.dataConsulta = '';
     this.pontos = this.game.pontos;
     this.mensagem = '🏥 Consulta registrada! +30 pontos adicionados.';
     this.mensagemTipo = 'sucesso';
     setTimeout(() => { this.mensagem = ''; }, 3000);
   }
 
-  registrarExame() {
-    if (this.exameRegistradoEsseMes) return;
-    localStorage.setItem(`exame_prev_${this.mesAtual()}`, '1');
-    this.game.add(20, 'Exame preventivo registrado');
+  async registrarExame() {
+    if (this.exameRegistradoEsseMes || !this.dataExame) return;
+    await this.game.add('exame_prev_' + this.mesAtual(), 20, 'Exame preventivo registrado');
+    this.dataExame = '';
     this.pontos = this.game.pontos;
     this.mensagem = '🔬 Exame registrado! +20 pontos adicionados.';
     this.mensagemTipo = 'sucesso';
@@ -119,14 +115,13 @@ export class LojinhaComponent implements OnInit {
   }
 
   private mesAtual(): string {
-    const d = new Date();
-    return `${d.getFullYear()}_${d.getMonth() + 1}`;
+    return new Date().toISOString().slice(0, 7);
   }
 
-  resgatar(r: Recompensa) {
+  async resgatar(r: Recompensa) {
     if (r.resgatada || this.pontos < r.custo) return;
 
-    this.game.gastar(r.custo, r.titulo);
+    await this.game.gastar(r.custo, r.titulo);
     this.pontos = this.game.pontos;
     r.resgatada = true;
 
@@ -134,9 +129,11 @@ export class LojinhaComponent implements OnInit {
     resgatadas.push(r.id);
     localStorage.setItem('lojinha_resgatadas', JSON.stringify(resgatadas));
 
-    this.mensagem = `"${r.titulo}" resgatado! A UBS ou parceiro será notificado.`;
+    this.mensagem = r.tipo === 'simbolico'
+      ? `🎓 "${r.titulo}" conquistado! Parabéns pelo compromisso com a sua saúde.`
+      : `"${r.titulo}" resgatado! Esta é uma recompensa ilustrativa — disponível em implantações reais do programa.`;
     this.mensagemTipo = 'sucesso';
-    setTimeout(() => { this.mensagem = ''; }, 4000);
+    setTimeout(() => { this.mensagem = ''; }, 5000);
   }
 
   podeComprar(custo: number): boolean {
@@ -144,8 +141,7 @@ export class LojinhaComponent implements OnInit {
   }
 
   labelTipo(tipo: string): string {
-    if (tipo === 'institucional') return 'UBS';
-    if (tipo === 'parceria') return 'Parceiro';
+    if (tipo === 'parceria') return 'Parceiro (protótipo)';
     return 'Simbólico';
   }
 }
