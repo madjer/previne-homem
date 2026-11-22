@@ -28,7 +28,7 @@ Referência do PDF: commit 809c844. O repositório está 2 commits à frente. J�
 | Fase 8 — Segurança/chat/privacidade | ✅ Concluída |
 | Fase 4 — Perfil único Firestore | ✅ Concluída |
 | Fase 3 — Gamificação Firestore | ✅ Concluída |
-| Fase 5 — Acompanhamento com status | ⬜ Pendente |
+| Fase 5 — Acompanhamento com status | ✅ Concluída |
 | Fase 9 — PWA e desempenho | ⬜ Pendente |
 | Fase 7 — Vacinação | ⬜ Pendente |
 | Fase 10 — Acessibilidade | ⬜ Pendente |
