@@ -3,22 +3,28 @@ import { RouterModule, RouterOutlet, Router, NavigationEnd } from '@angular/rout
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { NavBarComponent } from './shared/components/nav-bar/nav-bar';
+import { DemoBannerComponent } from './shared/components/demo-banner/demo-banner';
+import { DemoService } from './core/services/demo.service';
 
 const PUBLIC_ROUTES = ['/login', '/acesso', '/boas-vindas', '/termos', '/demo'];
 
 @Component({
   standalone: true,
   selector: 'app-root',
-  imports: [RouterModule, RouterOutlet, CommonModule, NavBarComponent],
+  imports: [RouterModule, RouterOutlet, CommonModule, NavBarComponent, DemoBannerComponent],
   template: `
-    <router-outlet></router-outlet>
+    <app-demo-banner *ngIf="isDemoMode"></app-demo-banner>
+    <div [style.paddingTop]="isDemoMode ? '40px' : '0'">
+      <router-outlet></router-outlet>
+    </div>
     <app-nav-bar *ngIf="showNav"></app-nav-bar>
   `
 })
 export class AppComponent implements OnInit {
   showNav = false;
+  get isDemoMode() { return this.demo.isDemoMode; }
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private demo: DemoService) {}
 
   ngOnInit() {
     this.router.events

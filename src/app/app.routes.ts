@@ -22,6 +22,7 @@ import { AcompanhamentoComponent } from './features/acompanhamento/acompanhament
 import { ConteudoComponent } from './features/conteudo/conteudo';
 import { TermosComponent } from './features/termos/termos';
 import { VacinasComponent } from './features/vacinas/vacinas';
+import { DemoComponent } from './features/demo/demo';
 
 export const routes: Routes = [
   // Rotas públicas
@@ -29,7 +30,7 @@ export const routes: Routes = [
   { path: 'acesso',      component: AcessoComponent },
   { path: 'login',       component: LoginComponent },
   { path: 'termos',      component: TermosComponent },
-  { path: 'demo',        redirectTo: 'acesso', pathMatch: 'full' },
+  { path: 'demo',        component: DemoComponent },
 
   // Rotas protegidas
   { path: '',                  component: HomeComponent,             canActivate: [authGuard] },
