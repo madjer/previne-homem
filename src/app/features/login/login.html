@@ -77,6 +77,13 @@
 
     </form>
 
+    @if (modo === 'login') {
+      <button (click)="modo = 'recuperar'; errorMessage = ''; successMessage = ''"
+        class="w-full text-blue-500 text-sm text-center mt-3 active:opacity-70 transition">
+        Esqueci minha senha
+      </button>
+    }
+
     <!-- Segurança -->
     <div class="flex items-center justify-center gap-2 mt-5 text-xs text-gray-400">
       <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -106,4 +113,41 @@
     }
 
   </div>
+
+  <!-- Recuperação de senha -->
+  @if (modo === 'recuperar') {
+    <div class="w-full bg-white rounded-3xl p-6 shadow-xl mt-4">
+      <button (click)="modo = 'login'; errorMessage = ''; successMessage = ''"
+        class="flex items-center gap-1.5 text-blue-500 text-sm mb-5 active:opacity-70 transition w-fit">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+        </svg>
+        Voltar
+      </button>
+      <h2 class="text-xl font-bold text-blue-700 mb-1">Recuperar senha</h2>
+      <p class="text-gray-500 text-sm mb-5">Informe seu e-mail e enviaremos um link para redefinir a senha.</p>
+
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700 mb-1.5">E-mail</label>
+        <input type="email" name="email_rec" [(ngModel)]="email" placeholder="joao@email.com"
+          class="w-full border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 outline-none focus:border-blue-500 focus:bg-white transition text-gray-800" />
+      </div>
+
+      @if (errorMessage) {
+        <div class="flex items-center gap-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5 mb-4">
+          {{ errorMessage }}
+        </div>
+      }
+      @if (successMessage) {
+        <div class="flex items-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 rounded-xl px-3 py-2.5 mb-4">
+          {{ successMessage }}
+        </div>
+      }
+
+      <button (click)="enviarRecuperacao()" [disabled]="isLoading"
+        class="w-full bg-blue-600 text-white py-4 rounded-2xl font-semibold shadow-md active:scale-95 transition disabled:opacity-60">
+        {{ isLoading ? 'Enviando...' : 'Enviar link de recuperação' }}
+      </button>
+    </div>
+  }
 </div>

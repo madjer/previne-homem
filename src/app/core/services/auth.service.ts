@@ -1,5 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Auth, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signOut, onAuthStateChanged } from '@angular/fire/auth';
+import {
+  Auth, GoogleAuthProvider,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signInWithPopup, signOut, onAuthStateChanged,
+  sendPasswordResetEmail, updateProfile,
+} from '@angular/fire/auth';
 import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
@@ -21,8 +26,16 @@ export class AuthService {
     return signInWithEmailAndPassword(this.auth, email, password);
   }
 
-  registerEmailPassword(email: string, password: string) {
-    return createUserWithEmailAndPassword(this.auth, email, password);
+  async registerEmailPassword(email: string, password: string, name?: string) {
+    const cred = await createUserWithEmailAndPassword(this.auth, email, password);
+    if (name && cred.user) {
+      await updateProfile(cred.user, { displayName: name });
+    }
+    return cred;
+  }
+
+  sendPasswordReset(email: string) {
+    return sendPasswordResetEmail(this.auth, email);
   }
 
   logout() {

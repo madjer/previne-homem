@@ -20,13 +20,14 @@ import { ChatbotComponent } from './features/chatbot/chatbot';
 import { LojinhaComponent } from './features/lojinha/lojinha';
 import { AcompanhamentoComponent } from './features/acompanhamento/acompanhamento';
 import { ConteudoComponent } from './features/conteudo/conteudo';
+import { TermosComponent } from './features/termos/termos';
 
 export const routes: Routes = [
   // Rotas públicas
   { path: 'boas-vindas', component: BoasVindasComponent },
   { path: 'acesso',      component: AcessoComponent },
   { path: 'login',       component: LoginComponent },
-  { path: 'termos',      redirectTo: 'acesso', pathMatch: 'full' },
+  { path: 'termos',      component: TermosComponent },
   { path: 'demo',        redirectTo: 'acesso', pathMatch: 'full' },
 
   // Rotas protegidas

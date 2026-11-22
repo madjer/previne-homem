@@ -16,12 +16,13 @@ export class LoginComponent implements OnInit {
   name = '';
   isLoading = false;
   errorMessage = '';
+  successMessage = '';
   isIOS = false;
   isAndroid = false;
   isDesktop = false;
-  modo: 'login' | 'cadastro' = 'login';
+  modo: 'login' | 'cadastro' | 'recuperar' = 'login';
 
-  constructor(private auth: AuthService, private route: ActivatedRoute) { }
+  constructor(private auth: AuthService, private route: ActivatedRoute) {}
 
   ngOnInit() {
     const ua = navigator.userAgent || '';
@@ -42,7 +43,7 @@ export class LoginComponent implements OnInit {
     this.isLoading = true;
     this.auth.loginEmailPassword(this.email, this.password)
       .catch(() => {
-        this.errorMessage = 'E-mail ou senha invalidos.';
+        this.errorMessage = 'E-mail ou senha inválidos.';
       })
       .finally(() => {
         this.isLoading = false;
@@ -54,11 +55,34 @@ export class LoginComponent implements OnInit {
       this.errorMessage = 'Informe e-mail e senha.';
       return;
     }
+    if (this.password.length < 8) {
+      this.errorMessage = 'A senha deve ter pelo menos 8 caracteres.';
+      return;
+    }
     this.errorMessage = '';
     this.isLoading = true;
-    this.auth.registerEmailPassword(this.email, this.password)
+    this.auth.registerEmailPassword(this.email, this.password, this.name || undefined)
       .catch(() => {
-        this.errorMessage = 'Nao foi possivel criar a conta.';
+        this.errorMessage = 'Não foi possível criar a conta. Verifique o e-mail informado.';
+      })
+      .finally(() => {
+        this.isLoading = false;
+      });
+  }
+
+  enviarRecuperacao() {
+    if (!this.email) {
+      this.errorMessage = 'Informe o seu e-mail.';
+      return;
+    }
+    this.errorMessage = '';
+    this.isLoading = true;
+    this.auth.sendPasswordReset(this.email)
+      .then(() => {
+        this.successMessage = 'E-mail de recuperação enviado. Verifique sua caixa de entrada.';
+      })
+      .catch(() => {
+        this.errorMessage = 'Não foi possível enviar o e-mail. Verifique o endereço informado.';
       })
       .finally(() => {
         this.isLoading = false;

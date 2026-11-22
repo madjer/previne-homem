@@ -3,10 +3,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Auth, authState } from '@angular/fire/auth';
+import { Functions, httpsCallable } from '@angular/fire/functions';
 import { PerfilService } from '../../core/services/perfil.service';
 import { GamificationService } from '../../core/services/gamification';
 import { Subject, takeUntil, take } from 'rxjs';
-import { environment } from '../../../environments/environment';
 
 interface Mensagem {
   role: 'user' | 'model';
@@ -23,6 +23,18 @@ Regras de comportamento:
 - Encoraje o usuário a comparecer às consultas preventivas e a manter seu perfil atualizado no aplicativo.
 - Seja objetivo e responda em no máximo 3 a 4 parágrafos curtos.`;
 
+const CRISE_KEYWORDS = [
+  'suicídio', 'suicidio', 'me matar', 'quero morrer', 'não aguento mais',
+  'nao aguento mais', 'acabar com tudo', 'sem saída', 'sem saida',
+  'dor no peito', 'falta de ar', 'desmaio', 'fraqueza de um lado',
+  'fala enrolada',
+];
+
+const CRISE_RESPONSE =
+  'Isso pode ser urgente. Por favor, ligue para o SAMU 192 (emergências médicas) ' +
+  'ou para o CVV 188 (apoio emocional, 24 horas, gratuito) ' +
+  'ou procure a UBS ou UPA mais próxima agora.';
+
 @Component({
   standalone: true,
   selector: 'app-chatbot',
@@ -38,24 +50,22 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
   pontosAdicionadosHoje = false;
 
   private perfil: any = null;
-  private nomeUsuario = '';
   private destroy$ = new Subject<void>();
   private deveRolar = false;
 
   constructor(
     private auth: Auth,
+    private functions: Functions,
     private perfilService: PerfilService,
     private game: GamificationService,
     private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
-    const pontosDia = localStorage.getItem('chatbot_pontos_' + new Date().toDateString());
-    this.pontosAdicionadosHoje = !!pontosDia;
+    this.pontosAdicionadosHoje = !!localStorage.getItem('chatbot_pontos_' + new Date().toDateString());
 
     authState(this.auth).pipe(take(1), takeUntil(this.destroy$)).subscribe(async user => {
       if (!user) return;
-      this.nomeUsuario = user.displayName?.split(' ')[0] || '';
       const data = await this.perfilService.obterPorUid(user.uid);
       if (data) this.perfil = data;
       this.enviarBoasVindas();
@@ -89,7 +99,7 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
     }
 
     try {
-      const resposta = await this.chamarGemini();
+      const resposta = await this.chamarChat(texto);
       this.mensagens.push({ role: 'model', texto: resposta });
     } catch {
       this.mensagens.push({ role: 'model', texto: 'Desculpe, ocorreu um erro ao contatar o assistente. Tente novamente.' });
@@ -101,16 +111,15 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
   }
 
   private enviarBoasVindas() {
-    const nome = this.nomeUsuario || 'usuário';
     this.mensagens.push({
       role: 'model',
-      texto: `Olá, ${nome}! Sou o assistente de saúde do Previne Homem. Estou aqui para orientar você sobre prevenção de doenças, hábitos saudáveis, exames preventivos e serviços da sua UBS. Como posso ajudá-lo hoje?`,
+      texto: `Olá! Sou o assistente de saúde do Previne Homem. Estou aqui para orientar você sobre prevenção de doenças, hábitos saudáveis, exames preventivos e serviços da sua UBS. Como posso ajudá-lo hoje?`,
     });
     this.deveRolar = true;
   }
 
   private buildSystemPrompt(): string {
-    const idade = this.calcularIdade(this.perfil?.dataNascimento);
+    const faixaEtaria = this.calcularFaixaEtaria(this.perfil?.dataNascimento);
 
     const condicoes: string[] = [];
     if (this.perfil?.hipertenso === 'sim') condicoes.push('Hipertensão arterial');
@@ -134,53 +143,50 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
 
     return `${SYSTEM_PROMPT}
 
-Perfil do usuário logado:
-- Nome: ${this.nomeUsuario || 'não informado'}
-- Idade: ${idade !== null ? idade + ' anos' : 'não informada'}
+Perfil do usuário:
+- Faixa etária: ${faixaEtaria}
 - Condições de saúde: ${condicoes.length > 0 ? condicoes.join(', ') : 'nenhuma condição informada'}
 - Hábitos de vida: ${habitos.length > 0 ? habitos.join('; ') : 'não informados'}
 - UBS de referência: ${ubs}`;
   }
 
-  private async chamarGemini(): Promise<string> {
-    if (!environment.geminiApiKey) {
-      return 'O assistente de saúde está temporariamente indisponível. Em breve voltará a funcionar.';
+  private async chamarChat(textoUsuario: string): Promise<string> {
+    if (CRISE_KEYWORDS.some(k => textoUsuario.toLowerCase().includes(k))) {
+      return CRISE_RESPONSE;
     }
+
     const systemPrompt = this.buildSystemPrompt();
-    // Gemini exige que o histórico comece com uma mensagem do usuário
     const firstUser = this.mensagens.findIndex(m => m.role === 'user');
     const contents = this.mensagens.slice(firstUser).map(m => ({
       role: m.role,
       parts: [{ text: m.texto }],
     }));
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${environment.geminiApiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: { maxOutputTokens: 1024, temperature: 0.7, thinkingConfig: { thinkingBudget: 0 } },
-          contents,
-        }),
-      },
-    );
-
-    if (!res.ok) throw new Error(`API error ${res.status}`);
-    const data = await res.json();
-    return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Não foi possível obter uma resposta.';
+    try {
+      const fn = httpsCallable<{ contents: any[]; systemPrompt: string }, { text: string }>(
+        this.functions, 'chatGemini'
+      );
+      const result = await fn({ contents, systemPrompt });
+      return result.data.text || 'Não foi possível obter uma resposta.';
+    } catch {
+      return 'O assistente de saúde está temporariamente indisponível. Em breve voltará a funcionar. Enquanto isso, utilize as outras seções do app: Alertas, Check-up e Minha UBS.';
+    }
   }
 
-  private calcularIdade(dataNascimento: string): number | null {
-    if (!dataNascimento) return null;
+  private calcularFaixaEtaria(dataNascimento: string): string {
+    if (!dataNascimento) return 'não informada';
     const parts = dataNascimento.split('-').map(Number);
-    if (parts.length !== 3) return null;
+    if (parts.length !== 3) return 'não informada';
     const birth = new Date(parts[0], parts[1] - 1, parts[2]);
     const hoje = new Date();
     let age = hoje.getFullYear() - birth.getFullYear();
     const m = hoje.getMonth() - birth.getMonth();
     if (m < 0 || (m === 0 && hoje.getDate() < birth.getDate())) age--;
-    return age;
+    if (age < 18) return 'menos de 18 anos';
+    if (age < 30) return '18 a 29 anos';
+    if (age < 40) return '30 a 39 anos';
+    if (age < 50) return '40 a 49 anos';
+    if (age < 60) return '50 a 59 anos';
+    return '60 anos ou mais';
   }
 }
