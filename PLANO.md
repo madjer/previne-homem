@@ -19,6 +19,24 @@ Referência do PDF: commit 809c844. O repositório está 2 commits à frente. J�
 - Não inventar número, prazo ou regra clínica
 - Validação: só dados fictícios (Fase 12)
 
+## Progresso
+
+| Fase | Status |
+|------|--------|
+| Fase 2 — Correções clínicas | ✅ Concluída |
+| Fase 1 — Navegação e rotas | ⬜ Pendente |
+| Fase 8 — Segurança/chat/privacidade | ⬜ Pendente |
+| Fase 4 — Perfil único Firestore | ⬜ Pendente |
+| Fase 3 — Gamificação Firestore | ⬜ Pendente |
+| Fase 5 — Acompanhamento com status | ⬜ Pendente |
+| Fase 9 — PWA e desempenho | ⬜ Pendente |
+| Fase 7 — Vacinação | ⬜ Pendente |
+| Fase 10 — Acessibilidade | ⬜ Pendente |
+| Fase 11 — Minha UBS verificada | ⬜ Pendente |
+| Fase 6 — Cards, Quiz e Papo de Homem | ⬜ Pendente |
+| Fase 12 — Modo de demonstração | ⬜ Pendente |
+| Fase 13 — Painel da Enfermeira | ⬜ Pendente (exige comitê de ética) |
+
 ## Ordem de execução recomendada
 
 1. **Fase 2** — Correções clínicas (risco de dano, sem dependência técnica)

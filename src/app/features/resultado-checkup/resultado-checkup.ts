@@ -101,17 +101,22 @@ export class ResultadoCheckupComponent implements OnInit {
     return { label: 'Obesidade Grau III', cor: 'text-red-800' };
   }
 
-  classificarPressao(s: number, d: number): { label: string; cor: string } {
+  classificarPressao(s: number, d: number): { label: string; cor: string; aviso?: string } {
     if (s < 120 && d < 80)  return { label: 'Normal', cor: 'text-blue-500' };
-    if (s < 130 && d < 80)  return { label: 'Elevada', cor: 'text-yellow-600' };
-    if (s < 140 || d < 90)  return { label: 'Hipertensão Estágio 1', cor: 'text-orange-600' };
-    return { label: 'Hipertensão Estágio 2', cor: 'text-red-600' };
+    if (s < 140 && d < 90)  return { label: 'Pré-hipertensão (atenção)', cor: 'text-yellow-600' };
+    if (s < 160 && d < 100) return { label: 'Hipertensão estágio 1 (valor alto)', cor: 'text-orange-600' };
+    if (s < 180 && d < 110) return { label: 'Hipertensão estágio 2 (valor alto)', cor: 'text-red-600' };
+    return {
+      label: 'Muito alta — procure atendimento hoje',
+      cor: 'text-red-800',
+      aviso: 'Se tiver dor no peito, falta de ar, dor de cabeça forte, fraqueza de um lado do corpo ou fala enrolada, ligue 192 (SAMU) agora.',
+    };
   }
 
-  classificarGlicemia(v: number): { label: string; cor: string } {
-    if (v < 100)  return { label: 'Normal (jejum)', cor: 'text-blue-500' };
-    if (v < 126)  return { label: 'Pré-diabetes', cor: 'text-yellow-600' };
-    return { label: 'Alterada — consulte UBS', cor: 'text-red-600' };
+  classificarGlicemia(v: number): { label: string; cor: string; aviso?: string } {
+    if (v < 70)   return { label: 'Valor abaixo do esperado', cor: 'text-blue-700', aviso: 'Se estiver com tremor, suor frio ou confusão, trate agora e procure atendimento.' };
+    if (v < 100)  return { label: 'Valor dentro do esperado (jejum)', cor: 'text-blue-500' };
+    return { label: 'Valor acima do esperado — converse com a UBS', cor: 'text-orange-600' };
   }
 
   private get pesoBase(): number {
@@ -242,11 +247,11 @@ export class ResultadoCheckupComponent implements OnInit {
         corBg: 'bg-blue-50',
         corBorda: 'border-blue-200',
         dicas: [
-          'Solicite hemoglobina glicada a cada 6 meses',
+          'Solicite o exame de açúcar dos últimos 3 meses (hemoglobina glicada) pelo menos 1 vez a cada 12 meses',
           'Registre sua glicemia aqui para acompanhar a evolução',
           'Observe seus pés todo dia: feridas, calos, vermelhidão, dormência',
           'Reduza açúcar, farinha branca e frituras',
-          'Não fique sem comer mais de 4 horas',
+          'Siga o plano alimentar orientado pela sua equipe de saúde',
         ],
         rota: '/corpo-exames',
         rotaLabel: 'Aprender sobre Diabetes',
@@ -277,9 +282,9 @@ export class ResultadoCheckupComponent implements OnInit {
         corBg: 'bg-amber-50',
         corBorda: 'border-amber-300',
         dicas: [
-          'Limite: máximo 2 doses por dia e pelo menos 2 dias sem beber',
+          'Não existe quantidade de álcool sem risco para a saúde — quanto menos, melhor (Nota Técnica MS, 2024)',
           'Beber para lidar com emoções é um sinal de alerta',
-          'Converse com o profissional da UBS — há tratamento gratuito',
+          'Converse com o profissional da UBS — há tratamento gratuito e sem julgamento',
         ],
         rota: '/habitos',
         rotaLabel: 'Ver orientações de hábitos',
@@ -293,7 +298,7 @@ export class ResultadoCheckupComponent implements OnInit {
         corBg: 'bg-blue-50',
         corBorda: 'border-blue-200',
         dicas: [
-          'Meta: 150 minutos de atividade moderada por semana',
+          'Meta: 150 a 300 minutos por semana de atividade moderada (ou 75 a 150 de atividade intensa), com exercícios de força 2 vezes por semana (Guia de Atividade Física MS, 2021)',
           'Comece com 10 a 15 minutos por dia e aumente aos poucos',
           'Caminhada, natação, ciclismo ou dança já fazem diferença',
           'Prefira escadas ao elevador e vá a pé quando possível',
@@ -329,7 +334,7 @@ export class ResultadoCheckupComponent implements OnInit {
         dicas: [
           'Continue monitorando sua pressão e peso regularmente',
           'Faça seus exames de rotina anuais na UBS',
-          'Converse com seu médico sobre prevenção do câncer de próstata',
+          'Peça na UBS a avaliação do seu risco de colesterol e diabetes',
         ],
         rota: '/corpo-exames',
         rotaLabel: 'Ver conteúdo educativo',
