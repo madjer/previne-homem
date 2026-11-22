@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GamificationService } from '../../core/services/gamification';
 import { PerfilService } from '../../core/services/perfil.service';
+import { AcompanhamentoService } from '../../core/services/acompanhamento.service';
 
 interface Mensagem {
   role: 'user' | 'model';
@@ -49,6 +50,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
   pontos = 0;
   isLoading = true;
   perfilPreenchido = false;
+  itensAtrasados = 0;
 
   mensagens: Mensagem[] = [];
   inputTexto = '';
@@ -82,6 +84,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
     private functions: Functions,
     private game: GamificationService,
     private perfilService: PerfilService,
+    private acompanhamentoService: AcompanhamentoService,
     private cdr: ChangeDetectorRef,
   ) {}
 
@@ -98,6 +101,12 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
           this.perfilPreenchido = !!this.perfil;
           if (this.perfilPreenchido && this.mensagens.length === 0) {
             this.enviarBoasVindas();
+          }
+          if (this.perfil) {
+            this.acompanhamentoService.contarAtrasados(user.uid, this.perfil).then(n => {
+              this.itensAtrasados = n;
+              this.cdr.detectChanges();
+            });
           }
         }
       } finally {

@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Auth, authState } from '@angular/fire/auth';
 import { PerfilService } from '../../core/services/perfil.service';
 import { GamificationService } from '../../core/services/gamification';
+import { filtrarRegras } from '../../shared/data/regras-clinicas';
 import { take } from 'rxjs';
 
 interface Lembrete {
@@ -88,44 +89,20 @@ export class LembretesComponent implements OnInit {
   }
 
   private gerarAlertas(perfil: any): AlertaAuto[] {
-    const alertas: AlertaAuto[] = [];
-    const idade = this.calcularIdade(perfil.dataNascimento);
-
-    if (perfil.diabetico === 'sim') {
-      alertas.push({ id: 'diab_pes',  texto: 'Realizar avaliação dos pés (1x ao ano)',              condicao: 'Diabetes',     pontos: 15, confirmado: false, corBg: 'bg-blue-50',   corTexto: 'text-blue-500',  icone: '🩸' });
-      alertas.push({ id: 'diab_glic', texto: 'Medir glicemia e hemoglobina glicada (a cada 3 meses)', condicao: 'Diabetes',   pontos: 15, confirmado: false, corBg: 'bg-blue-50',   corTexto: 'text-blue-500',  icone: '🩸' });
-      alertas.push({ id: 'diab_cons', texto: 'Consulta de acompanhamento na UBS (a cada 3 meses)',   condicao: 'Diabetes',     pontos: 30, confirmado: false, corBg: 'bg-blue-50',   corTexto: 'text-blue-500',  icone: '🩸' });
-    }
-    if (perfil.hipertenso === 'sim') {
-      alertas.push({ id: 'hip_press', texto: 'Medir a pressão arterial (mensalmente)',                condicao: 'Hipertensão',  pontos: 15, confirmado: false, corBg: 'bg-red-50',    corTexto: 'text-red-700',   icone: '💓' });
-      alertas.push({ id: 'hip_cons',  texto: 'Consulta de acompanhamento na UBS (a cada 3 meses)',   condicao: 'Hipertensão',  pontos: 30, confirmado: false, corBg: 'bg-red-50',    corTexto: 'text-red-700',   icone: '💓' });
-    }
-    if (perfil.tabagismo === 'fumante') {
-      alertas.push({ id: 'fum_prog',  texto: 'Participar do programa de cessação do tabagismo na UBS', condicao: 'Tabagismo',  pontos: 20, confirmado: false, corBg: 'bg-gray-50',   corTexto: 'text-gray-700',  icone: '🚬' });
-    }
-    if (idade !== null && idade >= 40) {
-      alertas.push({ id: 'colest',    texto: 'Realizar exame de colesterol e triglicerídeos (1x ao ano)', condicao: '40+ anos', pontos: 15, confirmado: false, corBg: 'bg-orange-50', corTexto: 'text-orange-700', icone: '🔬' });
-    }
-    if (perfil.atividadeFisica === 'sedentario') {
-      alertas.push({ id: 'sed_ativ',  texto: 'Ingressar em atividade física — pergunte à UBS sobre grupos disponíveis', condicao: 'Sedentarismo', pontos: 10, confirmado: false, corBg: 'bg-blue-50', corTexto: 'text-blue-500', icone: '🏃' });
-    }
-    alertas.push({ id: 'todos_press', texto: 'Verificar pressão arterial (1x ao ano)',                 condicao: 'Prevenção',    pontos: 10, confirmado: false, corBg: 'bg-blue-50',   corTexto: 'text-blue-500',  icone: '🩺' });
-    alertas.push({ id: 'todos_glic',  texto: 'Realizar exame de glicemia em jejum (1x ao ano)',        condicao: 'Prevenção',    pontos: 10, confirmado: false, corBg: 'bg-blue-50',   corTexto: 'text-blue-500',  icone: '🩺' });
-    alertas.push({ id: 'todos_cons',  texto: 'Consulta médica ou de enfermagem na UBS (1x ao ano)',    condicao: 'Prevenção',    pontos: 30, confirmado: false, corBg: 'bg-blue-50',   corTexto: 'text-blue-500',  icone: '🩺' });
-
-    return alertas;
-  }
-
-  private calcularIdade(dataNascimento: string): number | null {
-    if (!dataNascimento) return null;
-    const parts = dataNascimento.split('-').map(Number);
-    if (parts.length !== 3) return null;
-    const birth = new Date(parts[0], parts[1] - 1, parts[2]);
-    const hoje = new Date();
-    let age = hoje.getFullYear() - birth.getFullYear();
-    const m = hoje.getMonth() - birth.getMonth();
-    if (m < 0 || (m === 0 && hoje.getDate() < birth.getDate())) age--;
-    return age;
+    const condicaoLabel: Record<string, string> = {
+      hipertensao: 'Hipertensão', diabetes: 'Diabetes',
+      todos: 'Prevenção', idoso: '60+ anos', fumante: 'Tabagismo',
+    };
+    return filtrarRegras(perfil).map(r => ({
+      id: r.chave,
+      texto: r.texto,
+      condicao: condicaoLabel[r.condicao] || r.condicao,
+      pontos: r.pontos,
+      confirmado: false,
+      corBg: r.corBg,
+      corTexto: r.corTexto,
+      icone: r.icone,
+    }));
   }
 
   private carregarLembretes() {
