@@ -31,7 +31,7 @@ Referência do PDF: commit 809c844. O repositório está 2 commits à frente. J�
 | Fase 5 — Acompanhamento com status | ✅ Concluída |
 | Fase 9 — PWA e desempenho | ✅ Concluída |
 | Fase 7 — Vacinação | ✅ Concluída |
-| Fase 10 — Acessibilidade | ⬜ Pendente |
+| Fase 10 — Acessibilidade | ✅ Concluída |
 | Fase 11 — Minha UBS verificada | ⬜ Pendente |
 | Fase 6 — Cards, Quiz e Papo de Homem | ⬜ Pendente |
 | Fase 12 — Modo de demonstração | ⬜ Pendente |
