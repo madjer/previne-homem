@@ -310,6 +310,13 @@
         </div>
       </div>
 
+      <!-- Mensagem de erro -->
+      @if (errorMessage) {
+        <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm">
+          {{ errorMessage }}
+        </div>
+      }
+
       <!-- Salvar -->
       <button (click)="salvar()"
         class="w-full bg-blue-500 text-white py-4 rounded-2xl font-semibold active:scale-95 transition shadow-md">

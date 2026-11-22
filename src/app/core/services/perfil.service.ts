@@ -12,7 +12,7 @@ export class PerfilService {
   async salvar(perfil: Omit<Perfil, 'uid' | 'nome' | 'email'>) {
     if (this.demo.isDemoMode) return;
     const user = this.auth.currentUser;
-    if (!user) return;
+    if (!user) throw new Error('Usuário não autenticado');
 
     const ref = doc(this.fs, `usuarios/${user.uid}`);
     await setDoc(ref, {

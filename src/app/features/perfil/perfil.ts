@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { PerfilService } from '../../core/services/perfil.service';
 import { GamificationService } from '../../core/services/gamification';
-import { Auth, authState, updateProfile } from '@angular/fire/auth';
+import { Auth, authState, updateProfile, User } from '@angular/fire/auth';
 import { Subject, takeUntil, take, filter } from 'rxjs';
 
 @Component({
@@ -21,7 +21,9 @@ export class PerfilComponent implements OnInit, OnDestroy {
   isLoginGoogle = false;
   isLoading = true;
   successMessage = '';
+  errorMessage = '';
   private primeiroSalvamento = false;
+  private currentUser: User | null = null;
   private destroy$ = new Subject<void>();
 
   condicoesSaude = [
@@ -44,6 +46,7 @@ export class PerfilComponent implements OnInit, OnDestroy {
   ngOnInit() {
     authState(this.auth).pipe(filter(u => !!u), take(1), takeUntil(this.destroy$)).subscribe(async user => {
       if (!user) { this.isLoading = false; this.cdr.detectChanges(); return; }
+      this.currentUser = user;
       this.isLoading = true;
       try {
         const data: any = await this.service.obterPorUid(user.uid);
@@ -74,23 +77,34 @@ export class PerfilComponent implements OnInit, OnDestroy {
   }
 
   async salvar() {
-    const user = this.auth.currentUser;
-    if (user && !this.isLoginGoogle && this.userName !== (user.displayName || '')) {
-      await updateProfile(user, { displayName: this.userName });
-    }
-    await this.service.salvar({ ...this.perfil, nome: this.userName });
-    const mesAtual = new Date().toISOString().slice(0, 7);
-    const chave = this.primeiroSalvamento ? 'perfil_primeira_vez' : 'perfil_update_' + mesAtual;
-    const pontos = this.primeiroSalvamento ? 50 : 10;
-    await this.game.add(chave, pontos, this.primeiroSalvamento ? 'Perfil de saúde preenchido pela primeira vez' : 'Perfil de saúde atualizado');
-    this.primeiroSalvamento = false;
-    this.successMessage = 'Perfil salvo com sucesso!';
-    this.cdr.detectChanges();
-    setTimeout(() => {
-      this.successMessage = '';
+    this.errorMessage = '';
+    try {
+      const user = this.currentUser ?? this.auth.currentUser;
+      if (!user) {
+        this.errorMessage = 'Sessão expirada. Faça login novamente.';
+        this.cdr.detectChanges();
+        return;
+      }
+      if (!this.isLoginGoogle && this.userName !== (user.displayName || '')) {
+        await updateProfile(user, { displayName: this.userName });
+      }
+      await this.service.salvar({ ...this.perfil, nome: this.userName });
+      const mesAtual = new Date().toISOString().slice(0, 7);
+      const chave = this.primeiroSalvamento ? 'perfil_primeira_vez' : 'perfil_update_' + mesAtual;
+      const pontos = this.primeiroSalvamento ? 50 : 10;
+      await this.game.add(chave, pontos, this.primeiroSalvamento ? 'Perfil de saúde preenchido pela primeira vez' : 'Perfil de saúde atualizado');
+      this.primeiroSalvamento = false;
+      this.successMessage = 'Perfil salvo com sucesso!';
       this.cdr.detectChanges();
-      this.router.navigate(['/']);
-    }, 2000);
+      setTimeout(() => {
+        this.successMessage = '';
+        this.cdr.detectChanges();
+        this.router.navigate(['/']);
+      }, 2000);
+    } catch (err: any) {
+      this.errorMessage = err?.message || 'Erro ao salvar perfil. Tente novamente.';
+      this.cdr.detectChanges();
+    }
   }
 
   private calcularIdade(dataNascimento: string): number | null {
