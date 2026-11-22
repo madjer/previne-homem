@@ -18,27 +18,33 @@ import { HistoricoComponent } from './features/historico/historico';
 import { PrevencaoComponent } from './features/prevencao/prevencao';
 import { ChatbotComponent } from './features/chatbot/chatbot';
 import { LojinhaComponent } from './features/lojinha/lojinha';
+import { AcompanhamentoComponent } from './features/acompanhamento/acompanhamento';
+import { ConteudoComponent } from './features/conteudo/conteudo';
 
 export const routes: Routes = [
+  // Rotas públicas
   { path: 'boas-vindas', component: BoasVindasComponent },
   { path: 'acesso',      component: AcessoComponent },
   { path: 'login',       component: LoginComponent },
+  { path: 'termos',      redirectTo: 'acesso', pathMatch: 'full' },
+  { path: 'demo',        redirectTo: 'acesso', pathMatch: 'full' },
 
-  { path: '',                component: HomeComponent,             canActivate: [authGuard] },
-  { path: 'checkup',         component: CheckupComponent,          canActivate: [authGuard] },
+  // Rotas protegidas
+  { path: '',                  component: HomeComponent,             canActivate: [authGuard] },
+  { path: 'checkup',           component: CheckupComponent,          canActivate: [authGuard] },
   { path: 'resultado-checkup', component: ResultadoCheckupComponent, canActivate: [authGuard] },
-  { path: 'minha-saude',     redirectTo: '',                       pathMatch: 'full' },
-  { path: 'habitos',         component: HabitosComponent,          canActivate: [authGuard] },
-  { path: 'mente',           component: MenteEmocoesComponent,     canActivate: [authGuard] },
-  { path: 'minha-ubs',       component: DuvidasUbsComponent,       canActivate: [authGuard] },
-  { path: 'duvidas',         component: DuvidasUbsComponent,       canActivate: [authGuard] },
-  { path: 'lembretes',       component: LembretesComponent,        canActivate: [authGuard] },
-  { path: 'corpo-exames',    component: CorpoExamesComponent,      canActivate: [authGuard] },
-  { path: 'saude-sexual',    component: SaudeSexualComponent,      canActivate: [authGuard] },
-  { path: 'higiene-intima',  component: HigieneIntimaComponent,    canActivate: [authGuard] },
-  { path: 'perfil',          component: PerfilComponent,           canActivate: [authGuard] },
-  { path: 'historico',       component: HistoricoComponent,        canActivate: [authGuard] },
-  { path: 'prevencao',       component: PrevencaoComponent,        canActivate: [authGuard] },
-  { path: 'chatbot',         component: ChatbotComponent,          canActivate: [authGuard] },
-  { path: 'lojinha',         component: LojinhaComponent,          canActivate: [authGuard] },
+  { path: 'acompanhamento',    component: AcompanhamentoComponent,   canActivate: [authGuard] },
+  { path: 'conteudo',          component: ConteudoComponent,         canActivate: [authGuard] },
+  { path: 'chat',              component: ChatbotComponent,          canActivate: [authGuard] },
+  { path: 'habitos',           component: HabitosComponent,          canActivate: [authGuard] },
+  { path: 'mente',             component: MenteEmocoesComponent,     canActivate: [authGuard] },
+  { path: 'minha-ubs',         component: DuvidasUbsComponent,       canActivate: [authGuard] },
+  { path: 'lembretes',         component: LembretesComponent,        canActivate: [authGuard] },
+  { path: 'corpo-exames',      component: CorpoExamesComponent,      canActivate: [authGuard] },
+  { path: 'saude-sexual',      component: SaudeSexualComponent,      canActivate: [authGuard] },
+  { path: 'higiene-intima',    component: HigieneIntimaComponent,    canActivate: [authGuard] },
+  { path: 'perfil',            component: PerfilComponent,           canActivate: [authGuard] },
+  { path: 'historico',         component: HistoricoComponent,        canActivate: [authGuard] },
+  { path: 'prevencao',         component: PrevencaoComponent,        canActivate: [authGuard] },
+  { path: 'lojinha',           component: LojinhaComponent,          canActivate: [authGuard] },
 ];
