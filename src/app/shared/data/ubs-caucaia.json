@@ -1,0 +1,70 @@
+{
+  "municipio": "Caucaia",
+  "uf": "CE",
+  "fonte": "CNES — Cadastro Nacional de Estabelecimentos de Saúde (DATASUS)",
+  "verificadoEm": "2026-01",
+  "regioes": [
+    {
+      "regiao": "Tabapuá / Potira / Araturi",
+      "unidades": [
+        { "nome": "UBS Afonso de Medeiros",             "endereco": "Rua 5 – Tabapuá",                              "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7218, "lon": -38.5952 },
+        { "nome": "UBS Dr. Francisco Djalma Soares",    "endereco": "Quadra 49 – Tabapuazinho",                     "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7241, "lon": -38.5978 },
+        { "nome": "UBS Ednir Carneiro Galeno",          "endereco": "Rua Potiguar – Potira I",                      "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7275, "lon": -38.6008 },
+        { "nome": "UBS Giselda Magalhães Bezerra",      "endereco": "Rua Paracatu – Potira II",                     "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7298, "lon": -38.6031 },
+        { "nome": "UBS Eduardo Nogueira Jr",            "endereco": "Rua Solimões – Arianópolis",                   "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7321, "lon": -38.6055 },
+        { "nome": "UBS Antônio Jander Pereira Machado", "endereco": "Av. Central Oeste, s/n – Araturi",             "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7102, "lon": -38.6628 }
+      ]
+    },
+    {
+      "regiao": "Jurema / Parque Soledade / Guadalajara",
+      "unidades": [
+        { "nome": "UBS Célia Nascimento",               "endereco": "Rua Rita Barbosa Lima – Jardim Icaraí",        "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7372, "lon": -38.6121 },
+        { "nome": "UBS Francisca Carlota de Matos",     "endereco": "Rua Acapulco – Guadalajara",                   "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7421, "lon": -38.6198 },
+        { "nome": "UBS Francisca de Fátima L. da Costa","endereco": "Rua Araquém – Guadalajara",                    "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7451, "lon": -38.6170 },
+        { "nome": "UBS Francisco Paulo Pontes",         "endereco": "Av. Dom Almeida Lustosa – Marechal Rondon",    "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7482, "lon": -38.6302 },
+        { "nome": "UBS Terezinha Lima Moreira",         "endereco": "Rua Paulo Gomes da Silva, 177 – Parque Soledade", "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7511, "lon": -38.6251 }
+      ]
+    },
+    {
+      "regiao": "Centro / Genipabu / Marechal Rondon",
+      "unidades": [
+        { "nome": "UBS CIDI",                           "endereco": "Rua Nova Alvorada – Marechal Rondon",          "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7501, "lon": -38.6321 },
+        { "nome": "UBS CESIT – Saúde dos Índios Tapebas","endereco": "Rua Juacy Pontes – Padre Júlio Maria",        "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7401, "lon": -38.6381 },
+        { "nome": "UBS João Rodrigues da Silva",        "endereco": "Rua Coronel Correia – Genipabu",               "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7158, "lon": -38.6721 },
+        { "nome": "UBS Lar Fabiano de Cristo",          "endereco": "Av. Dom Almeida Lustosa – Marechal Rondon",    "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7471, "lon": -38.6281 }
+      ]
+    },
+    {
+      "regiao": "Sítios Novos / Tabuba / Litoral",
+      "unidades": [
+        { "nome": "UBS João Marcolino de Oliveira",     "endereco": "Rua Central – Sítios Novos",                   "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7201, "lon": -38.7125 },
+        { "nome": "UBS José Rodrigues dos Santos",      "endereco": "Rua Central, s/n – Tabuba / Parazinho",        "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7121, "lon": -38.7218 },
+        { "nome": "UBS Ernandes Pires de Sousa",        "endereco": "Rua Pintor João Figueiredo, s/n – Iparana",    "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7038, "lon": -38.7301 }
+      ]
+    },
+    {
+      "regiao": "Cauípe / Zona Rural",
+      "unidades": [
+        { "nome": "UBS Inácio Monteiro Gondim",         "endereco": "BR-222 – Catuana",                             "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7718, "lon": -38.7452 },
+        { "nome": "UBS José Maria Marques",             "endereco": "Rod. Raimundo Pessoa de Araújo – Carauçanga",  "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7845, "lon": -38.7538 },
+        { "nome": "UBS Júlia Pessoa de Araújo",         "endereco": "Rod. Raimundo Pessoa de Araújo – Mirambé",     "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7921, "lon": -38.7601 },
+        { "nome": "UBS Planalto Cauípe",                "endereco": "Rua Jerusalém – Planalto Cauípe",              "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7688, "lon": -38.7612 },
+        { "nome": "UBS Polo Base do Trilho",            "endereco": "BR-222 – Jandaiguaba",                         "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7632, "lon": -38.7658 },
+        { "nome": "UBS Reserva Taba Anacé",             "endereco": "CE-085 km 13 – Alto do Garrote",               "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7401, "lon": -38.7821 }
+      ]
+    },
+    {
+      "regiao": "Capuan / Tôco / Bom Princípio",
+      "unidades": [
+        { "nome": "UBS Luiz Costa Oliveira",            "endereco": "Rua Chagas Miguel, 927 – Capuan",              "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7142, "lon": -38.6882 },
+        { "nome": "UBS Manuel Gomes da Silva",          "endereco": "Rua Alaide Mateus – Tôco",                     "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7201, "lon": -38.6831 },
+        { "nome": "UBS Maria de Jesus Ferreira",        "endereco": "Rua Marcos Couto Bezerra – Picuí",             "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7251, "lon": -38.6778 },
+        { "nome": "UBS Maria de Lourdes Gomes Dantas",  "endereco": "Rua dos Córregos – Parque Albano",             "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7288, "lon": -38.6741 },
+        { "nome": "UBS Lagoa dos Tapebas",              "endereco": "Rua Coronel Alfredo Miranda – Capuan",         "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7118, "lon": -38.6901 },
+        { "nome": "UBS Antônio Brasileiro",             "endereco": "Caucaia – CE",                                 "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7329, "lon": -38.6534 },
+        { "nome": "UBS Dr. Joaquim Braga",              "endereco": "Planalto Caucaia",                             "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7365, "lon": -38.6578 },
+        { "nome": "UBS Dr. Renato Braga",               "endereco": "BR-020 km 28 – Bom Princípio",                 "horario": "Seg-Sex 7h às 17h", "telefone": null, "lat": -3.7412, "lon": -38.6348 }
+      ]
+    }
+  ]
+}
