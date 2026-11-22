@@ -20,9 +20,9 @@ import { RouterModule } from '@angular/router';
         <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🩺</div>
         <div>
           <p class="font-semibold text-gray-800">Corpo e Exames</p>
-          <p class="text-xs text-gray-500 mt-0.5">Doenças prevalentes e exames preventivos</p>
+          <p class="text-sm text-gray-500 mt-0.5">Doenças prevalentes e exames preventivos</p>
         </div>
-        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
         </svg>
       </a>
@@ -32,9 +32,9 @@ import { RouterModule } from '@angular/router';
         <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🎗️</div>
         <div>
           <p class="font-semibold text-gray-800">Saúde Sexual</p>
-          <p class="text-xs text-gray-500 mt-0.5">ISTs, PrEP, PEP e proteção</p>
+          <p class="text-sm text-gray-500 mt-0.5">ISTs, PrEP, PEP e proteção</p>
         </div>
-        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
         </svg>
       </a>
@@ -44,9 +44,9 @@ import { RouterModule } from '@angular/router';
         <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🏃</div>
         <div>
           <p class="font-semibold text-gray-800">Hábitos Saudáveis</p>
-          <p class="text-xs text-gray-500 mt-0.5">Tabagismo, álcool, atividade física</p>
+          <p class="text-sm text-gray-500 mt-0.5">Tabagismo, álcool, atividade física</p>
         </div>
-        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
         </svg>
       </a>
@@ -56,9 +56,9 @@ import { RouterModule } from '@angular/router';
         <div class="w-12 h-12 bg-rose-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🧠</div>
         <div>
           <p class="font-semibold text-gray-800">Mente e Emoções</p>
-          <p class="text-xs text-gray-500 mt-0.5">Saúde mental, estresse e bem-estar</p>
+          <p class="text-sm text-gray-500 mt-0.5">Saúde mental, estresse e bem-estar</p>
         </div>
-        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
         </svg>
       </a>
@@ -68,9 +68,9 @@ import { RouterModule } from '@angular/router';
         <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🛡️</div>
         <div>
           <p class="font-semibold text-gray-800">Prevenção de Violências</p>
-          <p class="text-xs text-gray-500 mt-0.5">Trânsito, trabalho, comunidade e ISTs</p>
+          <p class="text-sm text-gray-500 mt-0.5">Trânsito, trabalho, comunidade e ISTs</p>
         </div>
-        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
         </svg>
       </a>
@@ -80,9 +80,9 @@ import { RouterModule } from '@angular/router';
         <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">💬</div>
         <div>
           <p class="font-semibold">Assistente de Saúde</p>
-          <p class="text-blue-200 text-xs mt-0.5">Tire dúvidas com o Chico</p>
+          <p class="text-blue-200 text-sm mt-0.5">Tire dúvidas com o Chico</p>
         </div>
-        <svg class="w-5 h-5 text-blue-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-blue-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
         </svg>
       </a>

@@ -3,13 +3,13 @@
   <!-- Header -->
   <div class="bg-blue-700 text-white px-5 pt-12 pb-6">
     <a routerLink="/acompanhamento" class="inline-flex items-center gap-1.5 text-blue-200 text-sm mb-3 active:opacity-70">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
       </svg>
       Acompanhamento
     </a>
     <h1 class="text-xl font-bold">Minhas Vacinas</h1>
-    <p class="text-blue-200 text-xs mt-1">{{ vacinasService.calendario }} · revisado em {{ vacinasService.revisadoEm }}</p>
+    <p class="text-blue-200 text-sm mt-1">{{ vacinasService.calendario }} · revisado em {{ vacinasService.revisadoEm }}</p>
   </div>
 
   <!-- Loading -->
@@ -33,11 +33,11 @@
       <div class="mx-4 mt-6 bg-white rounded-2xl border border-gray-100 px-5 py-6 text-center">
         <p class="text-2xl mb-3">💉</p>
         <p class="font-semibold text-gray-800 text-sm">Nenhuma vacina para o seu perfil</p>
-        <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+        <p class="text-sm text-gray-500 mt-1 leading-relaxed">
           Preencha seu perfil de saúde para receber recomendações personalizadas.
         </p>
         <a routerLink="/perfil"
-          class="inline-block mt-4 bg-blue-600 text-white text-xs font-semibold px-5 py-2.5 rounded-xl active:scale-95 transition">
+          class="inline-block mt-4 bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl active:scale-95 transition">
           Preencher perfil
         </a>
       </div>
@@ -49,14 +49,14 @@
         <p class="text-sm font-semibold text-red-700">
           ⚠️ {{ atrasadas.length }} {{ atrasadas.length === 1 ? 'vacina atrasada' : 'vacinas atrasadas' }}
         </p>
-        <p class="text-xs text-red-500 mt-0.5">Procure a UBS para se atualizar.</p>
+        <p class="text-sm text-red-500 mt-0.5">Procure a UBS para se atualizar.</p>
       </div>
     }
 
     <!-- Seção: Atrasadas -->
     @if (atrasadas.length > 0) {
       <div class="px-4 pt-5">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-red-500 mb-3">Atrasadas</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-red-500 mb-3">Atrasadas</h2>
         <div class="space-y-2">
           @for (item of atrasadas; track item.chave) {
             <ng-container *ngTemplateOutlet="cartaoVacina; context: {$implicit: item, corBorda: 'border-red-100', corStatus: 'bg-red-100 text-red-700'}"></ng-container>
@@ -68,7 +68,7 @@
     <!-- Seção: Pendentes -->
     @if (pendentes.length > 0) {
       <div class="px-4 pt-5">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-yellow-600 mb-3">Pendentes / Nunca registradas</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-yellow-600 mb-3">Pendentes / Nunca registradas</h2>
         <div class="space-y-2">
           @for (item of pendentes; track item.chave) {
             <ng-container *ngTemplateOutlet="cartaoVacina; context: {$implicit: item, corBorda: 'border-yellow-100', corStatus: 'bg-yellow-100 text-yellow-700'}"></ng-container>
@@ -80,7 +80,7 @@
     <!-- Seção: Em dia -->
     @if (emDia.length > 0) {
       <div class="px-4 pt-5">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-green-600 mb-3">Em dia</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-green-600 mb-3">Em dia</h2>
         <div class="space-y-2">
           @for (item of emDia; track item.chave) {
             <div class="bg-white rounded-2xl border border-green-100 overflow-hidden">
@@ -91,10 +91,10 @@
                 <div class="flex-1 min-w-0">
                   <div class="flex items-start justify-between gap-2">
                     <p class="text-sm font-semibold text-gray-800 leading-snug">{{ item.nome }}</p>
-                    <span class="text-xs px-2 py-0.5 rounded-full flex-shrink-0 font-medium bg-green-100 text-green-700">Em dia</span>
+                    <span class="text-sm px-2 py-0.5 rounded-full flex-shrink-0 font-medium bg-green-100 text-green-700">Em dia</span>
                   </div>
-                  <p class="text-xs text-gray-400 mt-0.5">{{ item.descricao }}</p>
-                  <p class="text-xs text-gray-500 mt-1">{{ formatarData(item.ultimaData) }}</p>
+                  <p class="text-sm text-gray-400 mt-0.5">{{ item.descricao }}</p>
+                  <p class="text-sm text-gray-500 mt-1">{{ formatarData(item.ultimaData) }}</p>
                 </div>
               </div>
             </div>
@@ -105,7 +105,7 @@
 
     <!-- Nota de rodapé -->
     <div class="mx-4 mt-6 px-4 py-3 rounded-xl bg-blue-50 border border-blue-100">
-      <p class="text-xs text-blue-700 leading-relaxed">
+      <p class="text-sm text-blue-700 leading-relaxed">
         <strong>Importante:</strong> registre as vacinas que você já tomou para acompanhar sua situação.
         Para tomar vacinas, procure a Unidade Básica de Saúde (UBS) com seu Cartão SUS e caderneta de vacinação.
       </p>
@@ -125,30 +125,30 @@
       <div class="flex-1 min-w-0">
         <div class="flex items-start justify-between gap-2">
           <p class="text-sm font-semibold text-gray-800 leading-snug">{{ item.nome }}</p>
-          <span class="text-xs px-2 py-0.5 rounded-full flex-shrink-0 font-medium" [ngClass]="corStatus">
+          <span class="text-sm px-2 py-0.5 rounded-full flex-shrink-0 font-medium" [ngClass]="corStatus">
             {{ labelStatus(item.status) }}
           </span>
         </div>
-        <p class="text-xs text-gray-400 mt-0.5">{{ item.descricao }}</p>
-        <p class="text-xs text-gray-500 mt-0.5">{{ item.detalhes }}</p>
-        <p class="text-xs text-gray-500 mt-1">{{ formatarData(item.ultimaData) }}</p>
+        <p class="text-sm text-gray-400 mt-0.5">{{ item.descricao }}</p>
+        <p class="text-sm text-gray-500 mt-0.5">{{ item.detalhes }}</p>
+        <p class="text-sm text-gray-500 mt-1">{{ formatarData(item.ultimaData) }}</p>
       </div>
     </div>
     @if (inputAberto !== item.chave) {
       <div class="border-t border-gray-50 px-4 py-2.5">
-        <button (click)="toggleInput(item.chave)" class="text-xs font-semibold text-blue-600 active:opacity-70">
+        <button (click)="toggleInput(item.chave)" class="text-sm font-semibold text-blue-600 active:opacity-70">
           + Registrar vacinação
         </button>
       </div>
     } @else {
       <div class="border-t border-gray-100 px-4 py-3 space-y-2 bg-gray-50">
-        <label class="text-xs text-gray-500 block">Data de vacinação</label>
+        <label class="text-sm text-gray-500 block">Data de vacinação</label>
         <input type="date" [value]="dataRegistro" (change)="dataRegistro = $any($event.target).value"
           [max]="hoje"
           class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-blue-400">
         <div class="flex gap-2">
           <button (click)="confirmar(item)" [disabled]="!dataRegistro || salvando"
-            class="flex-1 py-2 rounded-xl text-xs font-semibold transition"
+            class="flex-1 py-2 rounded-xl text-sm font-semibold transition"
             [class.bg-blue-600]="dataRegistro && !salvando"
             [class.text-white]="dataRegistro && !salvando"
             [class.bg-gray-200]="!dataRegistro || salvando"
@@ -156,7 +156,7 @@
             {{ salvando ? 'Salvando...' : 'Confirmar' }}
           </button>
           <button (click)="toggleInput(item.chave)"
-            class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 bg-gray-200">
+            class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-500 bg-gray-200">
             Cancelar
           </button>
         </div>
