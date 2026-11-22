@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { NavBarComponent } from './shared/components/nav-bar/nav-bar';
 
-const PUBLIC_ROUTES = ['/login', '/acesso', '/boas-vindas'];
+const PUBLIC_ROUTES = ['/login', '/acesso', '/boas-vindas', '/termos', '/demo'];
 
 @Component({
   standalone: true,

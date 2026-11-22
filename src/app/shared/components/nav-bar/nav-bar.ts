@@ -37,10 +37,10 @@ interface NavItem {
 })
 export class NavBarComponent {
   items: NavItem[] = [
-    { route: '/',          label: 'Início',    icon: '🏠', exact: true  },
-    { route: '/lembretes', label: 'Alertas',   icon: '🔔', exact: false },
-    { route: '/lojinha',   label: 'Lojinha',   icon: '⭐', exact: false },
-    { route: '/minha-ubs', label: 'Minha UBS', icon: '🏥', exact: false },
-    { route: '/perfil',    label: 'Perfil',    icon: '👤', exact: false },
+    { route: '/',                label: 'Início',          icon: '🏠', exact: true  },
+    { route: '/acompanhamento',  label: 'Acompanhamento',  icon: '📋', exact: false },
+    { route: '/conteudo',        label: 'Conteúdo',        icon: '📚', exact: false },
+    { route: '/minha-ubs',       label: 'Minha UBS',       icon: '🏥', exact: false },
+    { route: '/perfil',          label: 'Perfil',          icon: '👤', exact: false },
   ];
 }
