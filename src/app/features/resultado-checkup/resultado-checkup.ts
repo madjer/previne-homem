@@ -74,8 +74,8 @@ export class ResultadoCheckupComponent implements OnInit {
     private game: GamificationService,
   ) {}
 
-  ngOnInit() {
-    this.checkupData = this.service.obter();
+  async ngOnInit() {
+    this.checkupData = await this.service.obter();
     if (this.checkupData) {
       this.gerarOrientacoes(this.checkupData);
       this.registrarHistorico();

@@ -27,9 +27,9 @@ export class HistoricoComponent implements OnInit {
     private game: GamificationService,
   ) {}
 
-  ngOnInit() {
+  async ngOnInit() {
     this.pontos = this.game.pontos;
-    this.grupos = this.historicoService.porData();
+    this.grupos = await this.historicoService.porData();
     this.vazio = this.grupos.length === 0;
   }
 

@@ -1,16 +1,28 @@
 import { Injectable } from '@angular/core';
+import { Auth } from '@angular/fire/auth';
+import { Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
 import { Checkup } from '../../shared/models/checkup.model';
 
 @Injectable({ providedIn: 'root' })
 export class CheckupService {
-  private KEY = 'ultimoCheckup';
 
-  salvar(checkup: Checkup) {
-    localStorage.setItem(this.KEY, JSON.stringify(checkup));
+  constructor(private auth: Auth, private fs: Firestore) {}
+
+  async salvar(checkup: Checkup): Promise<void> {
+    const user = this.auth.currentUser;
+    if (!user) return;
+    const ref = doc(this.fs, `usuarios/${user.uid}/checkup/ultimo`);
+    const data = checkup.data instanceof Date ? checkup.data.toISOString() : checkup.data;
+    await setDoc(ref, { ...checkup, data });
   }
 
-  obter(): Checkup | null {
-    const data = localStorage.getItem(this.KEY);
-    return data ? JSON.parse(data) : null;
+  async obter(): Promise<Checkup | null> {
+    const user = this.auth.currentUser;
+    if (!user) return null;
+    const ref = doc(this.fs, `usuarios/${user.uid}/checkup/ultimo`);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return null;
+    const raw = snap.data();
+    return { ...raw, data: new Date(raw['data']) } as Checkup;
   }
 }

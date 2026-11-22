@@ -77,8 +77,8 @@ export class CheckupComponent implements OnInit {
     private router: Router,
   ) {}
 
-  ngOnInit() {
-    this.checkupData = this.service.obter();
+  async ngOnInit() {
+    this.checkupData = await this.service.obter();
     if (this.checkupData) {
       this.modo = 'lista';
       this.gerarChecklists(this.checkupData);
@@ -108,9 +108,9 @@ export class CheckupComponent implements OnInit {
     }
   }
 
-  salvar() {
+  async salvar() {
     this.model.data = new Date();
-    this.service.salvar(this.model);
+    await this.service.salvar(this.model);
     this.game.add(50, 'Check-up diário concluído');
     this.historico.registrar({ tipo: 'checkup', descricao: 'Check-up atualizado', pontos: 50 });
     this.checkupData = { ...this.model };
