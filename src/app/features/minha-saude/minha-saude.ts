@@ -30,8 +30,8 @@ export class MinhaSaudeComponent implements OnInit {
 
   constructor(private checkupService: CheckupService) {}
 
-  ngOnInit() {
-    const checkup = this.checkupService.obter();
+  async ngOnInit() {
+    const checkup = await this.checkupService.obter();
 
     const peso = checkup?.peso ?? null;
     const altura = checkup?.altura ?? null;
