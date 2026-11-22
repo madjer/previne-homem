@@ -1,0 +1,85 @@
+{
+  "revisadoEm": "2026-01",
+  "episodios": [
+    {
+      "id": 1,
+      "titulo": "Por que homem não vai ao médico?",
+      "eixo": "Acesso e Acolhimento",
+      "duracao": "2:45",
+      "audioUrl": null,
+      "descricao": "Barreiras culturais, medo do diagnóstico e a ideia de que cuidar da saúde é coisa de fraco. Vamos falar sobre por que homens evitam o médico e o que isso custa.",
+      "transcricao": "Você já adiou uma consulta médica por achar que não era necessário? Ou teve vergonha de admitir um sintoma?\n\nUma pesquisa do Ministério da Saúde mostrou que homens procuram serviços de saúde 3 vezes menos do que mulheres. E isso tem um preço alto: doenças crônicas descobertas tardiamente, quando o tratamento é mais difícil e mais caro.\n\nAs razões são várias. A ideia de que homem não pode demonstrar fraqueza. O medo do que o médico pode encontrar. A falta de tempo — ou o que a gente chama de falta de tempo, quando na verdade é prioridade.\n\nMas pense assim: você leva o carro à revisão sem ele apresentar defeito. Por que não fazer o mesmo com o seu corpo?\n\nA UBS oferece consulta preventiva gratuita. Sem emergência, sem filas de hospital. Só você, o médico de família e um papo sobre a sua saúde. Marque uma consulta essa semana.",
+      "fonte": "Política Nacional de Atenção Integral à Saúde do Homem (PNAISH), MS 2008"
+    },
+    {
+      "id": 2,
+      "titulo": "Hipertensão: o inimigo silencioso",
+      "eixo": "Acesso e Acolhimento",
+      "duracao": "2:30",
+      "audioUrl": null,
+      "descricao": "A pressão alta não dói e não avisa. Ela só cobra a conta mais tarde, quando o coração, rim ou cérebro já estão comprometidos.",
+      "transcricao": "Hipertensão arterial. Um nome técnico para uma doença comum que a maioria das pessoas só descobre quando está avançada.\n\nMais de 36 milhões de brasileiros têm pressão alta. E muitos nem sabem. Por quê? Porque hipertensão não dói. Você pode ter a pressão alta agora mesmo e estar se sentindo bem.\n\nO problema é que ela vai silenciosamente danificando vasos sanguíneos, o coração, os rins e o cérebro. O resultado pode ser um infarto, um AVC ou insuficiência renal.\n\nA boa notícia: hipertensão tem diagnóstico simples — aferição da pressão — e tratamento eficaz, que inclui mudança de hábitos e, quando necessário, medicamento gratuito na UBS.\n\nA pressão ideal é abaixo de 120 por 80 mmHg. Se você não sabe a sua, vá à UBS esta semana. Leva cinco minutos e pode salvar a sua vida.\n\nSe você já tem diagnóstico de hipertensão, mantenha o acompanhamento regular. Não pare o remédio por conta própria.",
+      "fonte": "MS — Cadernos de Atenção Básica: Hipertensão Arterial, 2013"
+    },
+    {
+      "id": 3,
+      "titulo": "HIV em 2026: o que mudou",
+      "eixo": "Saúde Sexual e Reprodutiva",
+      "duracao": "2:50",
+      "audioUrl": null,
+      "descricao": "Hoje, uma pessoa com HIV que trata adequadamente vive tanto e tão bem quanto qualquer outra. O que mudou e o que ainda precisa mudar.",
+      "transcricao": "Se você cresceu nos anos 90, provavelmente aprendeu sobre HIV de um jeito que causa medo e estigma. É hora de atualizar esse conhecimento.\n\nHIV e AIDS são coisas diferentes. HIV é o vírus. AIDS é o estágio avançado da infecção, quando o sistema imune já está muito comprometido.\n\nHoje, com tratamento antirretroviral — gratuito no SUS — uma pessoa com HIV tem expectativa de vida igual à de qualquer outra. E mais: quando a carga viral é indetectável no sangue, o HIV é intransmissível. Isso se chama I=I: indetectável é igual a intransmissível.\n\nO diagnóstico precoce é essencial. Teste rápido na UBS, resultado em 30 minutos, sem custo.\n\nSe você teve algum risco recente — sexo sem preservativo, compartilhamento de agulhas — procure a UBS em até 72 horas para a PEP. Depois desse prazo, a profilaxia perde eficácia.\n\nO estigma em torno do HIV ainda existe. Mas ele não tem base médica. Ter HIV não define quem uma pessoa é.",
+      "fonte": "MS — PCDT HIV 2022; UNAIDS"
+    },
+    {
+      "id": 4,
+      "titulo": "Tabagismo: parar é possível",
+      "eixo": "Acesso e Acolhimento",
+      "duracao": "2:35",
+      "audioUrl": null,
+      "descricao": "O cigarro causa 12 tipos de câncer e mata 162 mil brasileiros por ano. O SUS tem tratamento gratuito para parar de fumar.",
+      "transcricao": "Você sabia que o cigarro causa 12 tipos diferentes de câncer? Pulmão, boca, laringe, esôfago, estômago, rim, bexiga — a lista é longa.\n\nNo Brasil, o tabagismo mata mais de 162 mil pessoas por ano. É a principal causa evitável de morte no país.\n\nMas parar de fumar não é fácil. A nicotina é uma droga com alto potencial de dependência. A maioria das pessoas que tenta parar sozinha não consegue na primeira tentativa. Isso não é fraqueza — é química.\n\nA boa notícia: o SUS oferece tratamento gratuito para parar de fumar. Inclui terapia em grupo, adesivos de nicotina e medicamentos como a bupropiona, que reduzem a fissura e os sintomas de abstinência.\n\nPara iniciar o tratamento, basta ir à sua UBS e pedir. Uma equipe de saúde vai te apoiar durante todo o processo.\n\nOs benefícios de parar começam em horas: em 20 minutos, a pressão e o ritmo cardíaco normalizam. Em 1 ano, o risco de infarto cai pela metade.\n\nSe você fuma, marque hoje uma consulta na UBS.",
+      "fonte": "INCA — Instituto Nacional de Câncer; MS — Programa Nacional de Controle do Tabagismo"
+    },
+    {
+      "id": 5,
+      "titulo": "Saúde mental também é coisa de homem",
+      "eixo": "Prevenção de Violências e Acidentes",
+      "duracao": "2:40",
+      "audioUrl": null,
+      "descricao": "Homens são ensinados a engolir sentimento. O resultado? Suicídio 3x maior em homens do que em mulheres. Vamos falar sobre isso.",
+      "transcricao": "Uma estatística que precisa ser dita: no Brasil, homens morrem por suicídio 3 vezes mais do que mulheres. Mas mulheres tentam mais. Por quê essa diferença?\n\nPorque homens usam métodos mais letais. Porque homens pedem menos ajuda. Porque culturalmente, homem é ensinado a ser forte, a não demonstrar vulnerabilidade, a resolver problemas sozinho.\n\nDepressão, ansiedade e outros transtornos mentais afetam homens da mesma forma que mulheres. Mas os homens demoram mais para buscar ajuda — em média 10 anos depois do início dos sintomas.\n\nE esperar demais tem consequências.\n\nSinais de alerta: irritabilidade aumentada, isolamento social, consumo excessivo de álcool ou drogas, dificuldade de concentração, sentimento de desesperança.\n\nO que fazer: conversar com alguém de confiança é o primeiro passo. A UBS tem psicólogo ou pode fazer encaminhamento. O CAPS oferece atendimento especializado gratuito.\n\nSe você está pensando em se machucar, ligue agora para o CVV: 188. É gratuito, sigiloso e funciona 24 horas.",
+      "fonte": "IPEA — Atlas da Violência 2024; MS — Política Nacional de Saúde Mental"
+    },
+    {
+      "id": 6,
+      "titulo": "Álcool: onde está o limite?",
+      "eixo": "Prevenção de Violências e Acidentes",
+      "duracao": "2:25",
+      "audioUrl": null,
+      "descricao": "Uso moderado, uso de risco, dependência. Como saber em qual categoria você está e o que fazer com essa informação.",
+      "transcricao": "Uma cerveja no fim de semana. Duas. Uma garrafa de cachaça por semana. É difícil perceber quando o hábito vira problema.\n\nA OMS define uso de risco de álcool como: mais de 14 doses padrão por semana para homens, ou mais de 4 doses em uma única ocasião. Uma dose padrão é um copo de cerveja, uma taça de vinho ou uma dose de destilado.\n\nAlcoolismo — hoje chamado de transtorno por uso de álcool — é uma doença. Não é falta de caráter. E tem tratamento.\n\nSinais de alerta: você pensa muito em álcool, bebe mais do que planejou, tentou parar e não conseguiu, beber está atrapalhando o trabalho ou as relações, você sente mal-estar físico quando não bebe.\n\nSe você reconhece pelo menos 2 desses sinais, procure ajuda.\n\nA UBS pode fazer avaliação com o questionário AUDIT — 10 perguntas, 2 minutos. Se necessário, o encaminhamento ao CAPS AD é gratuito.\n\nFalar sobre álcool não é julgamento. É saúde.",
+      "fonte": "OMS — AUDIT; MS — Política Nacional sobre Drogas"
+    },
+    {
+      "id": 7,
+      "titulo": "O pai presente desde o início",
+      "eixo": "Paternidade e Cuidado",
+      "duracao": "2:20",
+      "audioUrl": null,
+      "descricao": "Estar presente na gestação, no parto e nos primeiros meses muda a criança — e muda o pai. Ciência e prática.",
+      "transcricao": "Existe uma ideia de que o papel do pai começa depois que a criança nasce. A ciência mostra que não é assim.\n\nDesde a gestação, o envolvimento do pai está associado a menor ansiedade materna, parto com menos complicações e maior taxa de sucesso no aleitamento materno.\n\nDepois do nascimento, pais presentes contribuem para o desenvolvimento cognitivo e emocional da criança — e para a própria saúde mental paterna.\n\nO SUS tem um programa específico para isso: o Pré-Natal do Parceiro. É uma consulta exclusiva para o pai, gratuita na UBS, que inclui exames de ISTs, aferição de pressão e orientações sobre a gestação e o parto.\n\nO pai também tem direito de estar na sala de parto. É garantido por lei — Lei 11.108/2005 — e pode ser exercido em todos os serviços do SUS.\n\nPresença não significa fazer tudo certo desde o início. Significa estar disponível, aprender e mostrar que você se importa.",
+      "fonte": "MS — Pré-Natal do Parceiro; Lei 11.108/2005"
+    },
+    {
+      "id": 8,
+      "titulo": "Exames que todo homem deve fazer",
+      "eixo": "Acesso e Acolhimento",
+      "duracao": "2:55",
+      "audioUrl": null,
+      "descricao": "Glicemia, colesterol, pressão, PSA — o que é, quando fazer e onde fazer gratuitamente no SUS.",
+      "transcricao": "Exame preventivo não é só para quem está doente. É para saber o que está acontecendo antes de o problema aparecer.\n\nAlguns exames que todo homem adulto deve fazer:\n\nMedição de pressão arterial: a partir dos 18 anos, pelo menos uma vez por ano. Gratuita na UBS.\n\nGlicemia de jejum: detecta diabetes e pré-diabetes. A partir dos 45 anos, ou mais cedo se houver fatores de risco como obesidade ou histórico familiar. Gratuita com pedido médico na UBS.\n\nPerfil lipídico (colesterol e triglicerídeos): a partir dos 35 anos para homens sem fatores de risco, ou antes se houver. Gratuito com pedido médico.\n\nPSA (antígeno prostático específico): exame de sangue para rastreamento de câncer de próstata. Indicado a partir dos 50 anos, ou 45 se negro ou com histórico familiar. A decisão é compartilhada com o médico.\n\nISTs (HIV, sífilis, hepatite B e C): teste rápido disponível na UBS a qualquer momento, sem pedido médico.\n\nTodos esses exames são gratuitos no SUS. O primeiro passo é ir à UBS e marcar uma consulta com o médico de família.",
+      "fonte": "MS — Cadernos de Atenção Básica; INCA; Colégio Brasileiro de Urologia"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "revisadoEm": "2026-01",
+  "perguntas": [
+    {
+      "id": 1,
+      "eixo": "Saúde Sexual e Reprodutiva",
+      "afirmacao": "O teste rápido de HIV na UBS exige jejum de 8 horas.",
+      "verdadeiro": false,
+      "explicacao": "Falso. O teste rápido de HIV não exige nenhum tipo de preparo. Você pode realizá-lo a qualquer momento, mesmo após refeições, e o resultado sai em cerca de 30 minutos.",
+      "fonte": "MS — PCDT HIV 2022"
+    },
+    {
+      "id": 2,
+      "eixo": "Saúde Sexual e Reprodutiva",
+      "afirmacao": "A PrEP (profilaxia pré-exposição) é gratuita no SUS para populações com maior risco de HIV.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. A PrEP é distribuída gratuitamente nas Unidades de Saúde do SUS para homens que fazem sexo com homens, travestis, mulheres transexuais, profissionais do sexo e parceiros de pessoas com HIV.",
+      "fonte": "MS — PCDT PrEP 2022"
+    },
+    {
+      "id": 3,
+      "eixo": "Saúde Sexual e Reprodutiva",
+      "afirmacao": "A PEP (profilaxia pós-exposição) pode ser iniciada até 7 dias após o risco de HIV.",
+      "verdadeiro": false,
+      "explicacao": "Falso. A PEP deve ser iniciada em até 72 horas após a exposição ao HIV. Quanto antes for iniciada, maior a eficácia. Após 72 horas, o tratamento perde sua efetividade.",
+      "fonte": "MS — PCDT PEP 2022"
+    },
+    {
+      "id": 4,
+      "eixo": "Saúde Sexual e Reprodutiva",
+      "afirmacao": "A vasectomia é o único método contraceptivo disponível gratuitamente para homens no SUS.",
+      "verdadeiro": false,
+      "explicacao": "Falso. O SUS oferece preservativos masculinos gratuitamente em todas as UBS, além da vasectomia para homens com 25 anos ou mais, ou que já têm pelo menos 2 filhos vivos.",
+      "fonte": "Lei 9.263/1996 — Planejamento Familiar"
+    },
+    {
+      "id": 5,
+      "eixo": "Prevenção de Violências e Acidentes",
+      "afirmacao": "No Brasil, beber uma única dose de álcool e dirigir é permitido por lei desde que o bafômetro registre abaixo de 0,34 mg/L.",
+      "verdadeiro": false,
+      "explicacao": "Falso. Desde 2016, a Lei Seca prevê tolerância zero de álcool para motoristas. Qualquer quantidade de álcool no organismo configura infração, sujeita a multa, suspensão da CNH e até prisão.",
+      "fonte": "Lei 12.760/2012; Denatran"
+    },
+    {
+      "id": 6,
+      "eixo": "Prevenção de Violências e Acidentes",
+      "afirmacao": "Homens morrem em acidentes de trânsito em maior proporção do que mulheres no Brasil.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. Dados do Ministério da Saúde mostram que homens respondem por cerca de 75% das mortes em acidentes de trânsito no Brasil, frequentemente associadas ao consumo de álcool e excesso de velocidade.",
+      "fonte": "MS — Boletim Epidemiológico Acidentes de Trânsito 2023"
+    },
+    {
+      "id": 7,
+      "eixo": "Prevenção de Violências e Acidentes",
+      "afirmacao": "O uso de EPI (Equipamento de Proteção Individual) no trabalho é obrigação do trabalhador, não do empregador.",
+      "verdadeiro": false,
+      "explicacao": "Falso. A CLT (Consolidação das Leis do Trabalho) e a NR-6 estabelecem que é obrigação do empregador fornecer os EPIs gratuitamente. O trabalhador tem o dever de utilizá-los corretamente.",
+      "fonte": "CLT Art. 166; NR-6"
+    },
+    {
+      "id": 8,
+      "eixo": "Prevenção de Violências e Acidentes",
+      "afirmacao": "A dependência de álcool e drogas é classificada como doença pela OMS e tem tratamento gratuito no SUS.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. A dependência química é reconhecida como transtorno mental (CID-10: F10–F19). O SUS oferece tratamento gratuito nos Centros de Atenção Psicossocial Álcool e Drogas (CAPS AD).",
+      "fonte": "OMS — CID-10; MS Política Nacional sobre Drogas"
+    },
+    {
+      "id": 9,
+      "eixo": "Acesso e Acolhimento",
+      "afirmacao": "Para se consultar na UBS pela primeira vez, é obrigatório apresentar comprovante de residência.",
+      "verdadeiro": false,
+      "explicacao": "Falso. A UBS deve acolher qualquer pessoa, independentemente de documentação. Para cadastramento completo, RG e CPF ajudam, mas a ausência de documentos não pode ser motivo para negar atendimento.",
+      "fonte": "Política Nacional de Atenção Básica (PNAB) 2017"
+    },
+    {
+      "id": 10,
+      "eixo": "Acesso e Acolhimento",
+      "afirmacao": "O SUS oferece vacinação gratuita contra influenza (gripe) para homens com mais de 60 anos.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. A vacina contra influenza é oferecida gratuitamente pelo SUS durante a campanha anual para pessoas com 60 anos ou mais, além de outros grupos prioritários como profissionais de saúde e portadores de doenças crônicas.",
+      "fonte": "PNI — Programa Nacional de Imunizações, MS 2024"
+    },
+    {
+      "id": 11,
+      "eixo": "Acesso e Acolhimento",
+      "afirmacao": "A UBS apenas atende urgências; para acompanhamento de doenças crônicas é necessário ir a um hospital.",
+      "verdadeiro": false,
+      "explicacao": "Falso. A UBS é o principal serviço de acompanhamento de doenças crônicas como hipertensão e diabetes. Ela resolve mais de 85% das necessidades de saúde da população, sendo a porta de entrada preferencial do SUS.",
+      "fonte": "PNAB 2017; MS"
+    },
+    {
+      "id": 12,
+      "eixo": "Acesso e Acolhimento",
+      "afirmacao": "O SAMU (Serviço de Atendimento Móvel de Urgência) é gratuito e deve ser acionado pelo número 192.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. O SAMU atende emergências médicas 24 horas, 7 dias por semana, pelo telefone 192. O serviço é totalmente gratuito e realiza atendimento pré-hospitalar em situações de risco de vida.",
+      "fonte": "MS — SAMU 192; Portaria GM 1864/2003"
+    },
+    {
+      "id": 13,
+      "eixo": "Paternidade e Cuidado",
+      "afirmacao": "O Pré-Natal do Parceiro é uma consulta separada, exclusiva para o homem, e é gratuita na UBS.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. O Programa Pré-Natal do Parceiro foi criado pelo Ministério da Saúde para incluir o pai no acompanhamento da gestação. Inclui consulta médica, exames de ISTs e orientações sobre a paternidade.",
+      "fonte": "MS — Programa Pré-Natal do Parceiro, 2016"
+    },
+    {
+      "id": 14,
+      "eixo": "Paternidade e Cuidado",
+      "afirmacao": "A licença-paternidade no Brasil é de apenas 5 dias para todos os trabalhadores.",
+      "verdadeiro": false,
+      "explicacao": "Falso. A licença-paternidade é de 5 dias para o setor privado em geral. No entanto, empresas com o Programa Empresa Cidadã podem oferecer até 20 dias. Servidores públicos federais têm direito a 20 dias de licença-paternidade.",
+      "fonte": "CF/88 Art. 7º; Lei 11.770/2008 (Empresa Cidadã)"
+    },
+    {
+      "id": 15,
+      "eixo": "Paternidade e Cuidado",
+      "afirmacao": "O homem que participa ativamente do pré-natal tem menor risco de desenvolver depressão pós-parto.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. Estudos mostram que a participação ativa do pai na gestação fortalece o vínculo familiar e está associada à menor prevalência de depressão pós-parto paterna, que afeta entre 10% e 25% dos novos pais.",
+      "fonte": "Paulson & Bazemore, JAMA 2010; MS"
+    },
+    {
+      "id": 16,
+      "eixo": "Paternidade e Cuidado",
+      "afirmacao": "O aleitamento materno exclusivo até os 6 meses beneficia apenas a saúde da mãe.",
+      "verdadeiro": false,
+      "explicacao": "Falso. O leite materno exclusivo até os 6 meses beneficia a criança com imunização natural, desenvolvimento cognitivo e proteção contra infecções. O suporte do pai é fundamental para o sucesso do aleitamento.",
+      "fonte": "OMS; MS — Cadernos de Atenção Básica nº 23"
+    },
+    {
+      "id": 17,
+      "eixo": "Saúde Sexual e Reprodutiva",
+      "afirmacao": "A camisinha masculina protege contra HIV, sífilis, gonorreia, herpes e HPV.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. O uso correto e consistente do preservativo masculino é o método mais eficaz para prevenir a transmissão sexual de ISTs, incluindo HIV, sífilis, gonorreia, clamídia e reduz significativamente o risco de herpes e HPV.",
+      "fonte": "MS — PCDT ISTs 2022"
+    },
+    {
+      "id": 18,
+      "eixo": "Prevenção de Violências e Acidentes",
+      "afirmacao": "O CVV (Centro de Valorização da Vida) atende ligações 24 horas pelo número 188 e o serviço é gratuito.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. O CVV oferece apoio emocional e prevenção do suicídio 24 horas por dia pelo telefone 188, de forma gratuita e sigilosa. Também atende por chat no site cvv.org.br.",
+      "fonte": "CVV — Centro de Valorização da Vida; Lei 13.819/2019"
+    },
+    {
+      "id": 19,
+      "eixo": "Acesso e Acolhimento",
+      "afirmacao": "Homens têm taxa de mortalidade por causas evitáveis significativamente maior que mulheres no Brasil.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. Dados do DATASUS mostram que homens morrem precocemente por causas evitáveis (doenças cardiovasculares, violências, acidentes) em proporção muito maior que mulheres, em parte pela menor adesão a serviços preventivos.",
+      "fonte": "DATASUS; Política Nacional de Atenção Integral à Saúde do Homem (PNAISH)"
+    },
+    {
+      "id": 20,
+      "eixo": "Paternidade e Cuidado",
+      "afirmacao": "O homem que é parceiro de uma gestante pode solicitar exame de HIV na UBS gratuitamente.",
+      "verdadeiro": true,
+      "explicacao": "Verdadeiro. O parceiro sexual de gestante tem prioridade para realização de testes rápidos de HIV, sífilis, hepatite B e C na UBS, como parte do Programa Pré-Natal do Parceiro do Ministério da Saúde.",
+      "fonte": "MS — Programa Pré-Natal do Parceiro, 2016; PCDT ISTs 2022"
+    }
+  ]
+}

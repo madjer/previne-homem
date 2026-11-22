@@ -1,0 +1,93 @@
+<!-- LISTA DE SÉRIES -->
+<div *ngIf="!serieAtual" class="min-h-screen bg-gray-50">
+  <div class="bg-blue-700 text-white px-5 pt-12 pb-6">
+    <button routerLink="/conteudo" class="flex items-center gap-1 text-blue-200 text-sm mb-3 active:opacity-70">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+      </svg>
+      Conteúdo
+    </button>
+    <h1 class="text-xl font-bold">Cards de Saúde</h1>
+    <p class="text-blue-200 text-sm mt-1">Aprenda em pequenas doses · Revisado em {{revisadoEm}}</p>
+  </div>
+
+  <div class="px-4 py-5 space-y-3 pb-24">
+    <div *ngFor="let serie of series"
+      (click)="abrirSerie(serie)"
+      class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 active:scale-98 transition cursor-pointer">
+      <div class="h-2 w-full" [style.background]="serie.corHeader"></div>
+      <div class="p-4 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+          [style.background]="serie.corBg">
+          {{serie.icone}}
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-gray-800 text-sm">{{serie.titulo}}</p>
+          <p class="text-xs text-gray-500 mt-0.5">{{serie.eixo}} · {{serie.cards.length}} cards · {{serie.pontos}} pts</p>
+        </div>
+        <div class="flex-shrink-0">
+          <svg *ngIf="!concluidas.has(serie.chave)" class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+          </svg>
+          <svg *ngIf="concluidas.has(serie.chave)" class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARROSSEL DA SÉRIE -->
+<div *ngIf="serieAtual" class="min-h-screen flex flex-col" [style.background]="serieAtual.corBg">
+
+  <!-- Header -->
+  <div class="text-white px-5 pt-12 pb-5" [style.background]="serieAtual.corHeader">
+    <div class="flex items-center gap-3 mb-3">
+      <button (click)="fechar()" class="active:opacity-70" aria-label="Voltar">
+        <svg class="w-6 h-6 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+        </svg>
+      </button>
+      <div class="flex-1">
+        <p class="font-bold text-sm leading-tight">{{serieAtual.titulo}}</p>
+        <p class="text-white/70 text-xs mt-0.5">{{cardAtual + 1}} de {{serieAtual.cards.length}}</p>
+      </div>
+    </div>
+    <!-- Barra de progresso -->
+    <div class="h-1.5 bg-white/30 rounded-full overflow-hidden">
+      <div class="h-full bg-white rounded-full transition-all duration-300" [style.width]="progresso + '%'"></div>
+    </div>
+  </div>
+
+  <!-- Card central -->
+  <div class="flex-1 flex flex-col items-center justify-center px-6 py-8">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-lg p-8 text-center min-h-[200px] flex flex-col items-center justify-center">
+      <div class="text-4xl mb-5">{{serieAtual.icone}}</div>
+      <p class="text-gray-800 text-lg font-medium leading-relaxed">
+        {{serieAtual.cards[cardAtual].texto}}
+      </p>
+    </div>
+  </div>
+
+  <!-- Fonte -->
+  <p class="text-center text-xs text-gray-400 px-6 pb-2">Fonte: {{serieAtual.fonte}}</p>
+
+  <!-- Navegação -->
+  <div class="px-6 pb-10 flex gap-3">
+    <button *ngIf="cardAtual > 0"
+      (click)="anterior()"
+      class="flex-1 py-4 rounded-2xl border-2 font-semibold text-sm active:scale-95 transition"
+      [style.border-color]="serieAtual.corHeader"
+      [style.color]="serieAtual.corHeader">
+      Anterior
+    </button>
+    <div *ngIf="cardAtual === 0" class="flex-1"></div>
+
+    <button (click)="proximo()"
+      class="flex-1 py-4 rounded-2xl text-white font-semibold text-sm active:scale-95 transition shadow-sm"
+      [style.background]="serieAtual.corHeader">
+      {{cardAtual === serieAtual.cards.length - 1 ? 'Concluir ✓' : 'Próximo'}}
+    </button>
+  </div>
+</div>

@@ -75,6 +75,42 @@ import { RouterModule } from '@angular/router';
         </svg>
       </a>
 
+      <a routerLink="/cards"
+        class="flex items-center gap-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 active:scale-98 transition">
+        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🃏</div>
+        <div>
+          <p class="font-semibold text-gray-800">Cards de Saúde</p>
+          <p class="text-sm text-gray-500 mt-0.5">8 séries · aprenda em pequenas doses</p>
+        </div>
+        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+        </svg>
+      </a>
+
+      <a routerLink="/quiz"
+        class="flex items-center gap-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 active:scale-98 transition">
+        <div class="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">⭐</div>
+        <div>
+          <p class="font-semibold text-gray-800">Quiz de Saúde</p>
+          <p class="text-sm text-gray-500 mt-0.5">Pergunta do dia + modo treinar</p>
+        </div>
+        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+        </svg>
+      </a>
+
+      <a routerLink="/papo"
+        class="flex items-center gap-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 active:scale-98 transition">
+        <div class="w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🎙️</div>
+        <div>
+          <p class="font-semibold text-gray-800">Papo de Homem</p>
+          <p class="text-sm text-gray-500 mt-0.5">8 episódios curtos com transcrição</p>
+        </div>
+        <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+        </svg>
+      </a>
+
       <a routerLink="/chat"
         class="flex items-center gap-4 bg-blue-600 text-white rounded-2xl p-4 shadow-sm active:scale-98 transition">
         <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">💬</div>
