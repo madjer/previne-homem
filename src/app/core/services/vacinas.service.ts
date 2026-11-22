@@ -3,6 +3,7 @@ import { Auth } from '@angular/fire/auth';
 import { Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
 import { ItemVacina } from '../../shared/models/vacina.model';
 import VACINAS_DATA from '../../shared/data/vacinas.json';
+import { DemoService } from './demo.service';
 
 function calcularIdadeAnos(dataNascimento: string): number {
   if (!dataNascimento) return 0;
@@ -46,16 +47,19 @@ export class VacinasService {
   readonly calendario = VACINAS_DATA.calendario;
   readonly revisadoEm = VACINAS_DATA.revisadoEm;
 
-  constructor(private auth: Auth, private fs: Firestore) {}
+  constructor(private auth: Auth, private fs: Firestore, private demo: DemoService) {}
 
   async obter(perfil: any): Promise<ItemVacina[]> {
     const user = this.auth.currentUser;
     const vacinas = filtrarVacinas(perfil);
     const items: ItemVacina[] = [];
+    const demoRegs = this.demo.isDemoMode ? this.demo.vacinasRegistros : null;
 
     for (const v of vacinas) {
       let ultimaData: string | null = null;
-      if (user) {
+      if (demoRegs) {
+        ultimaData = demoRegs[v.chave] ?? null;
+      } else if (user) {
         const ref = doc(this.fs, `usuarios/${user.uid}/vacinas/${v.chave}`);
         const snap = await getDoc(ref);
         if (snap.exists()) ultimaData = snap.data()['ultimaData'] ?? null;
@@ -78,6 +82,7 @@ export class VacinasService {
   }
 
   async registrar(chave: string, data: string): Promise<void> {
+    if (this.demo.isDemoMode) return;
     const user = this.auth.currentUser;
     if (!user) return;
     const ref = doc(this.fs, `usuarios/${user.uid}/vacinas/${chave}`);
@@ -86,11 +91,17 @@ export class VacinasService {
 
   async contarAtrasadas(uid: string, perfil: any): Promise<number> {
     const vacinas = filtrarVacinas(perfil);
+    const demoRegs = this.demo.isDemoMode ? this.demo.vacinasRegistros : null;
     let count = 0;
     for (const v of vacinas) {
-      const ref = doc(this.fs, `usuarios/${uid}/vacinas/${v.chave}`);
-      const snap = await getDoc(ref);
-      const ultimaData = snap.exists() ? snap.data()['ultimaData'] ?? null : null;
+      let ultimaData: string | null = null;
+      if (demoRegs) {
+        ultimaData = demoRegs[v.chave] ?? null;
+      } else {
+        const ref = doc(this.fs, `usuarios/${uid}/vacinas/${v.chave}`);
+        const snap = await getDoc(ref);
+        ultimaData = snap.exists() ? snap.data()['ultimaData'] ?? null : null;
+      }
       if (computarStatus(ultimaData, (v as any).frequenciaDias ?? null) === 'atrasado') count++;
     }
     return count;

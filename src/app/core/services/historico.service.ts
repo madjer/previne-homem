@@ -2,13 +2,15 @@ import { Injectable } from '@angular/core';
 import { Auth } from '@angular/fire/auth';
 import { Firestore, collection, addDoc, getDocs, query, orderBy, limit } from '@angular/fire/firestore';
 import { EntradaHistorico } from '../../shared/models/historico.model';
+import { DemoService } from './demo.service';
 
 @Injectable({ providedIn: 'root' })
 export class HistoricoService {
 
-  constructor(private auth: Auth, private fs: Firestore) {}
+  constructor(private auth: Auth, private fs: Firestore, private demo: DemoService) {}
 
   async registrar(entrada: Omit<EntradaHistorico, 'data'>): Promise<void> {
+    if (this.demo.isDemoMode) return;
     const user = this.auth.currentUser;
     if (!user) return;
     const col = collection(this.fs, `usuarios/${user.uid}/historico`);

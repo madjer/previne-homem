@@ -3,7 +3,7 @@ import {
   Auth, GoogleAuthProvider,
   createUserWithEmailAndPassword, signInWithEmailAndPassword,
   signInWithPopup, signOut, onAuthStateChanged,
-  sendPasswordResetEmail, updateProfile,
+  sendPasswordResetEmail, updateProfile, signInAnonymously,
 } from '@angular/fire/auth';
 import { Router } from '@angular/router';
 
@@ -36,6 +36,10 @@ export class AuthService {
 
   sendPasswordReset(email: string) {
     return sendPasswordResetEmail(this.auth, email);
+  }
+
+  loginAnonimamente() {
+    return signInAnonymously(this.auth);
   }
 
   logout() {

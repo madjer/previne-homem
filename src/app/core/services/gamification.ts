@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Auth } from '@angular/fire/auth';
 import { Firestore, doc, getDoc, setDoc, collection, getDocs } from '@angular/fire/firestore';
 import { HistoricoService } from './historico.service';
+import { DemoService } from './demo.service';
 
 @Injectable({ providedIn: 'root' })
 export class GamificationService {
@@ -14,9 +15,10 @@ export class GamificationService {
     private auth: Auth,
     private fs: Firestore,
     private historico: HistoricoService,
+    private demo: DemoService,
   ) {
     this.auth.onAuthStateChanged(user => {
-      if (user) this.sincronizar(user.uid);
+      if (user && !this.demo.isDemoMode) this.sincronizar(user.uid);
     });
   }
 
@@ -29,7 +31,7 @@ export class GamificationService {
   }
 
   async add(chave: string, valor: number, descricao: string): Promise<void> {
-    if (this.jaFoi(chave)) return;
+    if (this.demo.isDemoMode || this.jaFoi(chave)) return;
 
     const user = this.auth.currentUser;
     if (!user) return;
@@ -59,6 +61,7 @@ export class GamificationService {
   }
 
   async gastar(valor: number, descricao: string): Promise<void> {
+    if (this.demo.isDemoMode) return;
     const total = Math.max(0, this.pontos - valor);
     localStorage.setItem(this.KEY, String(total));
 

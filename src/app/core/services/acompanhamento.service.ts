@@ -3,16 +3,18 @@ import { Auth } from '@angular/fire/auth';
 import { Firestore, collection, getDocs, doc, setDoc } from '@angular/fire/firestore';
 import { ItemAcompanhamento } from '../../shared/models/acompanhamento.model';
 import { filtrarRegras } from '../../shared/data/regras-clinicas';
+import { DemoService } from './demo.service';
 
 @Injectable({ providedIn: 'root' })
 export class AcompanhamentoService {
-  constructor(private auth: Auth, private fs: Firestore) {}
+  constructor(private auth: Auth, private fs: Firestore, private demo: DemoService) {}
 
   async obter(perfil: any): Promise<ItemAcompanhamento[]> {
-    const user = this.auth.currentUser;
-    if (!user) return [];
+    if (!this.auth.currentUser) return [];
     const regras = filtrarRegras(perfil);
-    const registros = await this.carregarRegistros(user.uid);
+    const registros = this.demo.isDemoMode
+      ? this.demo.acompanhamentoRegistros
+      : await this.carregarRegistros(this.auth.currentUser.uid);
     return regras.map(r => {
       const ultimaData = registros[r.chave] ?? null;
       return {
@@ -31,6 +33,7 @@ export class AcompanhamentoService {
   }
 
   async registrar(chave: string, data: string): Promise<void> {
+    if (this.demo.isDemoMode) return;
     const user = this.auth.currentUser;
     if (!user) return;
     const ref = doc(this.fs, `usuarios/${user.uid}/acompanhamento/${chave}`);
@@ -39,7 +42,9 @@ export class AcompanhamentoService {
 
   async contarAtrasados(uid: string, perfil: any): Promise<number> {
     const regras = filtrarRegras(perfil);
-    const registros = await this.carregarRegistros(uid);
+    const registros = this.demo.isDemoMode
+      ? this.demo.acompanhamentoRegistros
+      : await this.carregarRegistros(uid);
     return regras.filter(r => computarStatus(registros[r.chave] ?? null, r.frequenciaDias) === 'atrasado').length;
   }
 
