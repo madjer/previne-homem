@@ -21,6 +21,7 @@ import { LojinhaComponent } from './features/lojinha/lojinha';
 import { AcompanhamentoComponent } from './features/acompanhamento/acompanhamento';
 import { ConteudoComponent } from './features/conteudo/conteudo';
 import { TermosComponent } from './features/termos/termos';
+import { VacinasComponent } from './features/vacinas/vacinas';
 
 export const routes: Routes = [
   // Rotas públicas
@@ -48,4 +49,5 @@ export const routes: Routes = [
   { path: 'historico',         component: HistoricoComponent,        canActivate: [authGuard] },
   { path: 'prevencao',         component: PrevencaoComponent,        canActivate: [authGuard] },
   { path: 'lojinha',           component: LojinhaComponent,          canActivate: [authGuard] },
+  { path: 'vacinas',           component: VacinasComponent,          canActivate: [authGuard] },
 ];

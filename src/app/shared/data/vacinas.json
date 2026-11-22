@@ -1,0 +1,84 @@
+{
+  "calendario": "Calendário Nacional de Vacinação 2026",
+  "revisadoEm": "2026-01",
+  "fonte": "Ministério da Saúde — Programa Nacional de Imunizações (PNI)",
+  "vacinas": [
+    {
+      "chave": "hepatite_b",
+      "nome": "Hepatite B",
+      "descricao": "3 doses para quem ainda não tomou",
+      "detalhes": "Doses com intervalo de 1 e 6 meses após a primeira",
+      "totalDoses": 3,
+      "paraQuem": "todos",
+      "icone": "💉",
+      "corBg": "bg-blue-50",
+      "corTexto": "text-blue-700"
+    },
+    {
+      "chave": "dt_adulto",
+      "nome": "dT — Dupla Adulto",
+      "descricao": "Reforço a cada 10 anos",
+      "detalhes": "Protege contra difteria e tétano",
+      "frequenciaDias": 3650,
+      "paraQuem": "todos",
+      "icone": "💉",
+      "corBg": "bg-blue-50",
+      "corTexto": "text-blue-700"
+    },
+    {
+      "chave": "febre_amarela",
+      "nome": "Febre Amarela",
+      "descricao": "1 dose se nunca foi vacinado",
+      "detalhes": "Dose única com validade por toda a vida",
+      "totalDoses": 1,
+      "paraQuem": "todos",
+      "icone": "💉",
+      "corBg": "bg-yellow-50",
+      "corTexto": "text-yellow-700"
+    },
+    {
+      "chave": "triplice_viral",
+      "nome": "Tríplice Viral (SCR)",
+      "descricao": "Até 29 anos: 2 doses; 30–59 anos: 1 dose",
+      "detalhes": "Protege contra sarampo, caxumba e rubéola",
+      "totalDoses": null,
+      "paraQuem": "todos_ate_59",
+      "icone": "💉",
+      "corBg": "bg-blue-50",
+      "corTexto": "text-blue-700"
+    },
+    {
+      "chave": "triplice_viral_profissional",
+      "nome": "Tríplice Viral — Profissional de Saúde",
+      "descricao": "2 doses independente da idade",
+      "detalhes": "Obrigatória para trabalhadores da saúde",
+      "totalDoses": 2,
+      "paraQuem": "trabalhador_saude",
+      "icone": "💉",
+      "corBg": "bg-purple-50",
+      "corTexto": "text-purple-700"
+    },
+    {
+      "chave": "influenza",
+      "nome": "Influenza (Gripe)",
+      "descricao": "1 dose por ano",
+      "detalhes": "Campanha anual, geralmente de abril a maio",
+      "frequenciaDias": 365,
+      "paraQuem": "idoso",
+      "icone": "💉",
+      "corBg": "bg-orange-50",
+      "corTexto": "text-orange-700"
+    },
+    {
+      "chave": "covid_19",
+      "nome": "Covid-19",
+      "descricao": "1 dose a cada 6 meses",
+      "detalhes": "Esquema de reforço para pessoas com 60 anos ou mais",
+      "frequenciaDias": 180,
+      "paraQuem": "idoso",
+      "icone": "💉",
+      "corBg": "bg-orange-50",
+      "corTexto": "text-orange-700"
+    }
+  ]
+}
