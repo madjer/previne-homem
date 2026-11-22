@@ -1,0 +1,98 @@
+import { Injectable } from '@angular/core';
+import { Auth } from '@angular/fire/auth';
+import { Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
+import { ItemVacina } from '../../shared/models/vacina.model';
+import VACINAS_DATA from '../../shared/data/vacinas.json';
+
+function calcularIdadeAnos(dataNascimento: string): number {
+  if (!dataNascimento) return 0;
+  const [y, m, d] = dataNascimento.split('-').map(Number);
+  const nasc = new Date(y, m - 1, d);
+  const hoje = new Date();
+  let age = hoje.getFullYear() - nasc.getFullYear();
+  if (hoje.getMonth() < nasc.getMonth() || (hoje.getMonth() === nasc.getMonth() && hoje.getDate() < nasc.getDate())) age--;
+  return age;
+}
+
+function filtrarVacinas(perfil: any): typeof VACINAS_DATA.vacinas {
+  const idade = calcularIdadeAnos(perfil?.dataNascimento);
+  const isTrabSaude = perfil?.trabalhadorSaude === 'sim';
+  const isIdoso = idade >= 60;
+
+  return VACINAS_DATA.vacinas.filter(v => {
+    if (v.paraQuem === 'todos') return true;
+    if (v.paraQuem === 'todos_ate_59') return idade < 60;
+    if (v.paraQuem === 'idoso') return isIdoso;
+    if (v.paraQuem === 'trabalhador_saude') return isTrabSaude;
+    return false;
+  });
+}
+
+function computarStatus(ultimaData: string | null, frequenciaDias: number | null): 'em_dia' | 'pendente' | 'atrasado' {
+  if (!ultimaData) return 'pendente';
+  if (!frequenciaDias) return 'em_dia';
+  const proxima = new Date(ultimaData);
+  proxima.setDate(proxima.getDate() + frequenciaDias);
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const diff = Math.floor((proxima.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24));
+  if (diff > 30) return 'em_dia';
+  if (diff >= 0) return 'pendente';
+  return 'atrasado';
+}
+
+@Injectable({ providedIn: 'root' })
+export class VacinasService {
+  readonly calendario = VACINAS_DATA.calendario;
+  readonly revisadoEm = VACINAS_DATA.revisadoEm;
+
+  constructor(private auth: Auth, private fs: Firestore) {}
+
+  async obter(perfil: any): Promise<ItemVacina[]> {
+    const user = this.auth.currentUser;
+    const vacinas = filtrarVacinas(perfil);
+    const items: ItemVacina[] = [];
+
+    for (const v of vacinas) {
+      let ultimaData: string | null = null;
+      if (user) {
+        const ref = doc(this.fs, `usuarios/${user.uid}/vacinas/${v.chave}`);
+        const snap = await getDoc(ref);
+        if (snap.exists()) ultimaData = snap.data()['ultimaData'] ?? null;
+      }
+      items.push({
+        chave: v.chave,
+        nome: v.nome,
+        descricao: v.descricao,
+        detalhes: v.detalhes,
+        icone: v.icone,
+        corBg: v.corBg,
+        corTexto: v.corTexto,
+        totalDoses: (v as any).totalDoses ?? null,
+        frequenciaDias: (v as any).frequenciaDias ?? null,
+        ultimaData,
+        status: computarStatus(ultimaData, (v as any).frequenciaDias ?? null),
+      });
+    }
+    return items;
+  }
+
+  async registrar(chave: string, data: string): Promise<void> {
+    const user = this.auth.currentUser;
+    if (!user) return;
+    const ref = doc(this.fs, `usuarios/${user.uid}/vacinas/${chave}`);
+    await setDoc(ref, { ultimaData: data, atualizadoEm: new Date().toISOString() }, { merge: true });
+  }
+
+  async contarAtrasadas(uid: string, perfil: any): Promise<number> {
+    const vacinas = filtrarVacinas(perfil);
+    let count = 0;
+    for (const v of vacinas) {
+      const ref = doc(this.fs, `usuarios/${uid}/vacinas/${v.chave}`);
+      const snap = await getDoc(ref);
+      const ultimaData = snap.exists() ? snap.data()['ultimaData'] ?? null : null;
+      if (computarStatus(ultimaData, (v as any).frequenciaDias ?? null) === 'atrasado') count++;
+    }
+    return count;
+  }
+}
