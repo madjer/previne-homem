@@ -15,21 +15,21 @@
           }
         </div>
         <div>
-          <p class="text-blue-200 text-xs">Olá{{ nomeUsuario ? ', ' + nomeUsuario : '' }}!</p>
+          <p class="text-blue-200 text-sm">Olá{{ nomeUsuario ? ', ' + nomeUsuario : '' }}!</p>
           <p class="font-bold text-sm leading-tight">{{ fraseDiaria }}</p>
         </div>
       </div>
       <!-- Botão sair -->
       <button (click)="logout()"
-        class="text-blue-300 text-xs border border-blue-500 px-2.5 py-1.5 rounded-xl active:bg-blue-600 transition">
+        class="text-blue-300 text-sm border border-blue-500 px-2.5 py-1.5 rounded-xl active:bg-blue-600 transition">
         Sair
       </button>
     </div>
 
     <!-- Badge pontos -->
     <a routerLink="/lojinha"
-      class="inline-flex items-center gap-1.5 bg-yellow-400 text-yellow-900 font-bold text-xs px-3 py-1.5 rounded-full mt-3 active:scale-95 transition">
-      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+      class="inline-flex items-center gap-1.5 bg-yellow-400 text-yellow-900 font-bold text-sm px-3 py-1.5 rounded-full mt-3 active:scale-95 transition">
+      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/>
       </svg>
       {{ pontos }} PREVINE PONTOS
@@ -45,9 +45,9 @@
         <p class="text-sm font-semibold text-red-700">
           {{ itensAtrasados }} {{ itensAtrasados === 1 ? 'item atrasado' : 'itens atrasados' }} no acompanhamento
         </p>
-        <p class="text-xs text-red-400">Toque para registrar</p>
+        <p class="text-sm text-red-400">Toque para registrar</p>
       </div>
-      <svg class="w-4 h-4 text-red-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-red-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
       </svg>
     </a>
@@ -67,7 +67,7 @@
   @if (!isLoading && !perfilPreenchido) {
     <div class="flex-1 flex flex-col items-center justify-center px-8 text-center gap-5 pb-20">
       <div class="w-24 h-24 bg-blue-50 rounded-full flex items-center justify-center border-4 border-blue-50">
-        <svg class="w-12 h-12 text-blue-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <svg class="w-12 h-12 text-blue-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
         </svg>
       </div>
@@ -81,7 +81,7 @@
         class="w-full bg-blue-600 text-white py-4 rounded-2xl font-semibold active:scale-95 transition shadow-lg text-sm text-center">
         Preencher meu perfil agora
       </a>
-      <p class="text-xs text-gray-400">Você ganha <strong>50 pontos</strong> ao completar o perfil</p>
+      <p class="text-sm text-gray-400">Você ganha <strong>50 pontos</strong> ao completar o perfil</p>
     </div>
   }
 
@@ -136,11 +136,12 @@
           (keydown.enter)="$event.preventDefault(); enviar()"
           placeholder="Pergunte sobre saúde masculina..."
           rows="1"
-          class="flex-1 border border-gray-200 bg-gray-50 rounded-2xl px-4 py-3 text-sm outline-none focus:border-blue-500 focus:bg-white transition resize-none leading-snug max-h-28 overflow-y-auto">
+          class="flex-1 border border-gray-200 bg-gray-50 rounded-2xl px-4 py-3 text-base outline-none focus:border-blue-500 focus:bg-white transition resize-none leading-snug max-h-28 overflow-y-auto">
         </textarea>
         <button (click)="enviar()" [disabled]="carregando || !inputTexto.trim()"
+          aria-label="Enviar mensagem"
           class="w-11 h-11 bg-blue-600 text-white rounded-2xl flex items-center justify-center active:scale-95 transition disabled:opacity-40 flex-shrink-0 shadow-md">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/>
           </svg>
         </button>
