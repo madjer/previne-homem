@@ -47,12 +47,12 @@ export class PerfilComponent implements OnInit, OnDestroy {
     authState(this.auth).pipe(filter(u => !!u), take(1), takeUntil(this.destroy$)).subscribe(async user => {
       if (!user) { this.isLoading = false; this.cdr.detectChanges(); return; }
       this.currentUser = user;
+      this.isLoginGoogle = user.providerData.some(p => p.providerId === 'google.com');
+      this.userName = user.displayName || '';
+      this.userEmail = user.email || '';
       this.isLoading = true;
       try {
         const data: any = await this.service.obterPorUid(user.uid);
-        this.isLoginGoogle = user.providerData.some(p => p.providerId === 'google.com');
-        this.userName = user.displayName || '';
-        this.userEmail = user.email || '';
         this.primeiroSalvamento = !data;
         this.perfil = data
           ? { ...data, dataNascimento: this.normalizeDateInput(data.dataNascimento) }
