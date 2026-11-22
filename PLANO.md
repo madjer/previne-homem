@@ -34,7 +34,7 @@ Referência do PDF: commit 809c844. O repositório está 2 commits à frente. J�
 | Fase 10 — Acessibilidade | ✅ Concluída |
 | Fase 11 — Minha UBS verificada | ✅ Concluída |
 | Fase 12 — Modo de demonstração | ✅ Concluída |
-| Fase 6 — Cards, Quiz e Papo de Homem | ⬜ Pendente |
+| Fase 6 — Cards, Quiz e Papo de Homem | ✅ Concluída |
 | Fase 13 — Painel da Enfermeira | ⬜ Pendente (exige comitê de ética) |
 
 ## Ordem de execução recomendada
