@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { PerfilService } from '../../core/services/perfil.service';
 import { GamificationService } from '../../core/services/gamification';
-import { Auth, authState } from '@angular/fire/auth';
+import { Auth, authState, updateProfile } from '@angular/fire/auth';
 import { Subject, takeUntil, take, filter } from 'rxjs';
 
 @Component({
@@ -18,6 +18,7 @@ export class PerfilComponent implements OnInit, OnDestroy {
   perfil: any = {};
   userName = '';
   userEmail = '';
+  isLoginGoogle = false;
   isLoading = true;
   successMessage = '';
   private primeiroSalvamento = false;
@@ -46,6 +47,7 @@ export class PerfilComponent implements OnInit, OnDestroy {
       this.isLoading = true;
       try {
         const data: any = await this.service.obterPorUid(user.uid);
+        this.isLoginGoogle = user.providerData.some(p => p.providerId === 'google.com');
         this.userName = user.displayName || '';
         this.userEmail = user.email || '';
         this.primeiroSalvamento = !data;
@@ -72,7 +74,11 @@ export class PerfilComponent implements OnInit, OnDestroy {
   }
 
   async salvar() {
-    await this.service.salvar(this.perfil);
+    const user = this.auth.currentUser;
+    if (user && !this.isLoginGoogle && this.userName !== (user.displayName || '')) {
+      await updateProfile(user, { displayName: this.userName });
+    }
+    await this.service.salvar({ ...this.perfil, nome: this.userName });
     const mesAtual = new Date().toISOString().slice(0, 7);
     const chave = this.primeiroSalvamento ? 'perfil_primeira_vez' : 'perfil_update_' + mesAtual;
     const pontos = this.primeiroSalvamento ? 50 : 10;
