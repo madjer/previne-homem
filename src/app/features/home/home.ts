@@ -212,6 +212,9 @@ Perfil do usuário logado:
 
   private async chamarGemini(): Promise<string> {
     const apiKey = environment.geminiApiKey;
+    if (!apiKey) {
+      return 'O assistente de saúde está temporariamente indisponível. Em breve voltará a funcionar. Enquanto isso, utilize as outras seções do app: Alertas, Check-up e Minha UBS.';
+    }
     const systemPrompt = this.buildSystemPrompt();
     // Gemini exige que o histórico comece com uma mensagem do usuário
     const firstUser = this.mensagens.findIndex(m => m.role === 'user');
