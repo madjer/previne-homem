@@ -23,6 +23,9 @@ import { ConteudoComponent } from './features/conteudo/conteudo';
 import { TermosComponent } from './features/termos/termos';
 import { VacinasComponent } from './features/vacinas/vacinas';
 import { DemoComponent } from './features/demo/demo';
+import { CardsComponent } from './features/cards/cards';
+import { QuizComponent } from './features/quiz/quiz';
+import { PapoComponent } from './features/papo/papo';
 
 export const routes: Routes = [
   // Rotas públicas
@@ -51,4 +54,7 @@ export const routes: Routes = [
   { path: 'prevencao',         component: PrevencaoComponent,        canActivate: [authGuard] },
   { path: 'lojinha',           component: LojinhaComponent,          canActivate: [authGuard] },
   { path: 'vacinas',           component: VacinasComponent,          canActivate: [authGuard] },
+  { path: 'cards',             component: CardsComponent,            canActivate: [authGuard] },
+  { path: 'quiz',              component: QuizComponent,             canActivate: [authGuard] },
+  { path: 'papo',              component: PapoComponent,             canActivate: [authGuard] },
 ];

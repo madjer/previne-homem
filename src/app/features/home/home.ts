@@ -8,6 +8,16 @@ import { FormsModule } from '@angular/forms';
 import { GamificationService } from '../../core/services/gamification';
 import { PerfilService } from '../../core/services/perfil.service';
 import { AcompanhamentoService } from '../../core/services/acompanhamento.service';
+import QUIZ_DATA from '../../shared/data/quiz.json';
+
+interface QuizPergunta {
+  id: number;
+  eixo: string;
+  afirmacao: string;
+  verdadeiro: boolean;
+  explicacao: string;
+  fonte: string;
+}
 
 interface Mensagem {
   role: 'user' | 'model';
@@ -55,6 +65,17 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
   mensagens: Mensagem[] = [];
   inputTexto = '';
   carregando = false;
+
+  quizRespostaHoje: boolean | null = null;
+  quizAcertou = false;
+  get quizJaRespondeuHoje(): boolean {
+    return !!localStorage.getItem(`quiz_dia_${new Date().toISOString().slice(0, 10)}`);
+  }
+  get quizPerguntaDia(): QuizPergunta {
+    const perguntas = QUIZ_DATA.perguntas as QuizPergunta[];
+    const idx = Math.floor(Date.now() / 86400000) % perguntas.length;
+    return perguntas[idx];
+  }
 
   private perfil: any = null;
   private deveRolar = false;
@@ -148,6 +169,22 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
       this.deveRolar = true;
       this.cdr.detectChanges();
     }
+  }
+
+  responderQuizDia(resposta: boolean) {
+    if (this.quizRespostaHoje !== null || this.quizJaRespondeuHoje) return;
+    const p = this.quizPerguntaDia;
+    this.quizRespostaHoje = resposta;
+    this.quizAcertou = resposta === p.verdadeiro;
+    const hoje = new Date().toISOString().slice(0, 10);
+    if (this.quizAcertou) {
+      this.game.add(`quiz_dia_${hoje}`, 10, 'Pergunta do dia — acertou!');
+    } else {
+      this.game.add(`quiz_dia_${hoje}_part`, 3, 'Pergunta do dia — participou');
+    }
+    localStorage.setItem(`quiz_dia_${hoje}`, '1');
+    this.pontos = this.game.pontos;
+    this.cdr.detectChanges();
   }
 
   logout() {
