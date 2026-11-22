@@ -5,7 +5,7 @@ import { RouterModule, Router } from '@angular/router';
 import { PerfilService } from '../../core/services/perfil.service';
 import { GamificationService } from '../../core/services/gamification';
 import { Auth, authState } from '@angular/fire/auth';
-import { Subject, takeUntil, take } from 'rxjs';
+import { Subject, takeUntil, take, filter } from 'rxjs';
 
 @Component({
   standalone: true,
@@ -41,7 +41,7 @@ export class PerfilComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    authState(this.auth).pipe(take(1), takeUntil(this.destroy$)).subscribe(async user => {
+    authState(this.auth).pipe(filter(u => !!u), take(1), takeUntil(this.destroy$)).subscribe(async user => {
       if (!user) { this.isLoading = false; this.cdr.detectChanges(); return; }
       this.isLoading = true;
       try {
