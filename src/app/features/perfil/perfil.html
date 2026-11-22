@@ -80,6 +80,11 @@
             <input type="text" [(ngModel)]="perfil.ubsReferencia" placeholder="Nome da sua UBS"
               class="w-full border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-300 transition text-gray-800"/>
           </div>
+          <div>
+            <p class="text-xs text-gray-500 mb-1">Código da equipe (opcional)</p>
+            <input type="text" [(ngModel)]="perfil.codigoEquipe" placeholder="Ex: 0001234"
+              class="w-full border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-300 transition text-gray-800"/>
+          </div>
           <label class="flex items-center gap-3 cursor-pointer">
             <div class="w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition"
               [class.bg-blue-500]="perfil.temMedicoNaUbs"
@@ -194,6 +199,95 @@
               </div>
             </div>
           }
+
+        </div>
+      </div>
+
+      <!-- ═══ DADOS SOCIAIS (opcionais) ═══ -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="px-4 py-3 bg-gray-50 border-b border-gray-100">
+          <p class="font-bold text-sm text-gray-600">Dados Sociais <span class="font-normal text-gray-400">(opcionais)</span></p>
+          <p class="text-xs text-gray-400 mt-0.5">Ajudam a personalizar orientações para grupos específicos</p>
+        </div>
+        <div class="px-4 py-4 space-y-5">
+
+          <!-- Identidade de gênero -->
+          <div>
+            <p class="text-sm font-semibold text-gray-800 mb-2">Identidade de gênero</p>
+            <div class="space-y-2">
+              @for (op of [{v:'cis',l:'Cisgênero'},{v:'trans',l:'Transgênero'},{v:'nao_binario',l:'Não-binário'},{v:'prefNaoInformar',l:'Prefiro não informar'}]; track op.v) {
+                <label class="flex items-center gap-3 border rounded-xl px-4 py-3 cursor-pointer transition"
+                  [class.border-blue-400]="perfil.identidade === op.v"
+                  [class.bg-blue-50]="perfil.identidade === op.v"
+                  [class.border-gray-200]="perfil.identidade !== op.v">
+                  <input type="radio" name="identidade" [value]="op.v" [(ngModel)]="perfil.identidade" class="accent-blue-500"/>
+                  <span class="text-sm text-gray-800">{{ op.l }}</span>
+                </label>
+              }
+            </div>
+          </div>
+
+          <!-- Cor/raça -->
+          <div>
+            <p class="text-sm font-semibold text-gray-800 mb-2">Cor ou raça</p>
+            <div class="space-y-2">
+              @for (op of [{v:'branca',l:'Branca'},{v:'preta',l:'Preta'},{v:'parda',l:'Parda'},{v:'amarela',l:'Amarela'},{v:'indigena',l:'Indígena'},{v:'prefNaoInformar',l:'Prefiro não informar'}]; track op.v) {
+                <label class="flex items-center gap-3 border rounded-xl px-4 py-3 cursor-pointer transition"
+                  [class.border-blue-400]="perfil.corRaca === op.v"
+                  [class.bg-blue-50]="perfil.corRaca === op.v"
+                  [class.border-gray-200]="perfil.corRaca !== op.v">
+                  <input type="radio" name="corRaca" [value]="op.v" [(ngModel)]="perfil.corRaca" class="accent-blue-500"/>
+                  <span class="text-sm text-gray-800">{{ op.l }}</span>
+                </label>
+              }
+            </div>
+            @if (perfil.corRaca === 'indigena') {
+              <div class="mt-3">
+                <p class="text-xs text-gray-500 mb-1">Povo indígena (opcional)</p>
+                <input type="text" [(ngModel)]="perfil.povoIndigena" placeholder="Ex: Guarani, Tupinambá…"
+                  class="w-full border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-300 transition text-gray-800"/>
+              </div>
+            }
+          </div>
+
+          <!-- Ocupação -->
+          <div>
+            <p class="text-xs text-gray-500 mb-1">Ocupação (opcional)</p>
+            <input type="text" [(ngModel)]="perfil.ocupacao" placeholder="Ex: Motorista, Agricultor…"
+              class="w-full border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-300 transition text-gray-800"/>
+          </div>
+
+          <!-- Trabalhador de saúde -->
+          <div>
+            <p class="text-sm font-semibold text-gray-800 mb-2">Trabalha na área da saúde?</p>
+            <div class="flex gap-2">
+              @for (op of [{v:'sim',l:'Sim'},{v:'nao',l:'Não'},{v:'prefNaoInformar',l:'Prefiro não informar'}]; track op.v) {
+                <label class="flex-1 flex items-center justify-center border rounded-xl px-2 py-2.5 cursor-pointer transition text-center"
+                  [class.border-blue-400]="perfil.trabalhadorSaude === op.v"
+                  [class.bg-blue-50]="perfil.trabalhadorSaude === op.v"
+                  [class.border-gray-200]="perfil.trabalhadorSaude !== op.v">
+                  <input type="radio" [name]="'trabalhadorSaude'" [value]="op.v" [(ngModel)]="perfil.trabalhadorSaude" class="hidden"/>
+                  <span class="text-xs font-medium" [class.text-blue-700]="perfil.trabalhadorSaude === op.v" [class.text-gray-700]="perfil.trabalhadorSaude !== op.v">{{ op.l }}</span>
+                </label>
+              }
+            </div>
+          </div>
+
+          <!-- Pai/parceiro de gestante -->
+          <div>
+            <p class="text-sm font-semibold text-gray-800 mb-2">É pai ou parceiro de uma gestante?</p>
+            <div class="flex gap-2">
+              @for (op of [{v:'sim',l:'Sim'},{v:'nao',l:'Não'},{v:'prefNaoInformar',l:'Prefiro não informar'}]; track op.v) {
+                <label class="flex-1 flex items-center justify-center border rounded-xl px-2 py-2.5 cursor-pointer transition text-center"
+                  [class.border-blue-400]="perfil.paiParceiroGestante === op.v"
+                  [class.bg-blue-50]="perfil.paiParceiroGestante === op.v"
+                  [class.border-gray-200]="perfil.paiParceiroGestante !== op.v">
+                  <input type="radio" [name]="'paiParceiroGestante'" [value]="op.v" [(ngModel)]="perfil.paiParceiroGestante" class="hidden"/>
+                  <span class="text-xs font-medium" [class.text-blue-700]="perfil.paiParceiroGestante === op.v" [class.text-gray-700]="perfil.paiParceiroGestante !== op.v">{{ op.l }}</span>
+                </label>
+              }
+            </div>
+          </div>
 
         </div>
       </div>

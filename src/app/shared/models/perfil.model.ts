@@ -7,6 +7,7 @@ export interface Perfil {
   altura?: number;
   municipio?: string;
   ubsReferencia?: string;
+  codigoEquipe?: string;
   temMedicoNaUbs?: boolean;
   // Hábitos de vida
   tabagismo?: 'fumante' | 'exFumante' | 'nuncaFumou';
@@ -20,4 +21,11 @@ export interface Perfil {
   colesterolElevado?: 'sim' | 'nao' | 'naoSei';
   depressaoAnsiedade?: 'sim' | 'nao' | 'naoSei';
   cancer?: 'sim' | 'nao';
+  // Dados sociodemográficos (todos opcionais)
+  identidade?: 'cis' | 'trans' | 'nao_binario' | 'prefNaoInformar';
+  corRaca?: 'branca' | 'preta' | 'parda' | 'amarela' | 'indigena' | 'prefNaoInformar';
+  povoIndigena?: string;
+  trabalhadorSaude?: 'sim' | 'nao' | 'prefNaoInformar';
+  ocupacao?: string;
+  paiParceiroGestante?: 'sim' | 'nao' | 'prefNaoInformar';
 }
