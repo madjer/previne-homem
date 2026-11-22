@@ -111,10 +111,12 @@ export class HabitosComponent {
     info.aberto = !info.aberto;
   }
 
-  concluir(desafio: Desafio) {
+  async concluir(desafio: Desafio) {
     if (desafio.concluido) return;
     desafio.concluido = true;
-    this.game.add(desafio.pontos, desafio.label);
+    const hoje = new Date().toISOString().slice(0, 10);
+    const chave = 'desafio_' + desafio.categoria.replace(/[^a-zA-Z0-9]/g, '') + '_' + hoje;
+    await this.game.add(chave, desafio.pontos, desafio.label);
     this.pontos = this.game.pontos;
     this.successMessage = `+${desafio.pontos} pontos! "${desafio.label}" concluído!`;
     setTimeout(() => { this.successMessage = ''; }, 2500);

@@ -70,11 +70,11 @@ export class LembretesComponent implements OnInit {
     this.salvarLembretes();
   }
 
-  confirmarAlerta(alerta: AlertaAuto) {
+  async confirmarAlerta(alerta: AlertaAuto) {
     if (alerta.confirmado) return;
     alerta.confirmado = true;
-    this.game.add(alerta.pontos, `Alerta confirmado: ${alerta.texto}`);
-    this.salvarConfirmacoes();
+    const mesAtual = new Date().toISOString().slice(0, 7);
+    await this.game.add('alerta_' + alerta.id + '_' + mesAtual, alerta.pontos, `Alerta confirmado: ${alerta.texto}`);
     this.successMessage = `+${alerta.pontos} pontos! Parabéns por cuidar da sua saúde.`;
     setTimeout(() => { this.successMessage = ''; }, 3000);
   }
@@ -139,21 +139,9 @@ export class LembretesComponent implements OnInit {
   }
 
   private carregarConfirmacoes() {
-    try {
-      const ids: string[] = JSON.parse(localStorage.getItem('alertas_confirmados_hoje') || '[]');
-      const hoje = new Date().toDateString();
-      const chave = `alertas_conf_${hoje}`;
-      const confirmadosHoje: string[] = JSON.parse(localStorage.getItem(chave) || '[]');
-      for (const alerta of this.alertasAuto) {
-        alerta.confirmado = confirmadosHoje.includes(alerta.id);
-      }
-    } catch { /* ignore */ }
-  }
-
-  private salvarConfirmacoes() {
-    const hoje = new Date().toDateString();
-    const chave = `alertas_conf_${hoje}`;
-    const confirmados = this.alertasAuto.filter(a => a.confirmado).map(a => a.id);
-    localStorage.setItem(chave, JSON.stringify(confirmados));
+    const mesAtual = new Date().toISOString().slice(0, 7);
+    for (const alerta of this.alertasAuto) {
+      alerta.confirmado = this.game.jaFoi('alerta_' + alerta.id + '_' + mesAtual);
+    }
   }
 }

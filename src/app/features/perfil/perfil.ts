@@ -73,8 +73,10 @@ export class PerfilComponent implements OnInit, OnDestroy {
 
   async salvar() {
     await this.service.salvar(this.perfil);
+    const mesAtual = new Date().toISOString().slice(0, 7);
+    const chave = this.primeiroSalvamento ? 'perfil_primeira_vez' : 'perfil_update_' + mesAtual;
     const pontos = this.primeiroSalvamento ? 50 : 10;
-    this.game.add(pontos, this.primeiroSalvamento ? 'Perfil de saúde preenchido pela primeira vez' : 'Perfil de saúde atualizado');
+    await this.game.add(chave, pontos, this.primeiroSalvamento ? 'Perfil de saúde preenchido pela primeira vez' : 'Perfil de saúde atualizado');
     this.primeiroSalvamento = false;
     this.successMessage = 'Perfil salvo com sucesso!';
     this.cdr.detectChanges();

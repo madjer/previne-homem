@@ -54,7 +54,6 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
   inputTexto = '';
   carregando = false;
 
-  private pontosAdicionadosHoje = false;
   private perfil: any = null;
   private deveRolar = false;
   private unsubscribeAuth?: () => void;
@@ -87,7 +86,6 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
   ) {}
 
   ngOnInit() {
-    this.pontosAdicionadosHoje = !!localStorage.getItem('chatbot_pontos_' + new Date().toDateString());
     this.registrarAcessoDiario();
     this.unsubscribeAuth = onAuthStateChanged(this.auth, async user => {
       try {
@@ -128,11 +126,8 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
     this.deveRolar = true;
     this.carregando = true;
 
-    if (!this.pontosAdicionadosHoje) {
-      this.game.add(5, 'Interação com assistente de saúde');
-      localStorage.setItem('chatbot_pontos_' + new Date().toDateString(), '1');
-      this.pontosAdicionadosHoje = true;
-    }
+    const hoje = new Date().toISOString().slice(0, 10);
+    this.game.add('chatbot_' + hoje, 5, 'Interação com assistente de saúde');
 
     try {
       const resposta = await this.chamarChat(texto);
@@ -164,7 +159,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewChecked {
       d.setDate(d.getDate() - 1);
     }
     if (streak >= 6) {
-      this.game.add(25, 'Sequência de 7 dias de acesso');
+      this.game.add('streak_7dias_' + new Date().toISOString().slice(0, 10), 25, 'Sequência de 7 dias de acesso');
     }
   }
 

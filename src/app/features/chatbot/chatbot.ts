@@ -47,8 +47,6 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
   mensagens: Mensagem[] = [];
   inputTexto = '';
   carregando = false;
-  pontosAdicionadosHoje = false;
-
   private perfil: any = null;
   private destroy$ = new Subject<void>();
   private deveRolar = false;
@@ -62,8 +60,6 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
   ) {}
 
   ngOnInit() {
-    this.pontosAdicionadosHoje = !!localStorage.getItem('chatbot_pontos_' + new Date().toDateString());
-
     authState(this.auth).pipe(take(1), takeUntil(this.destroy$)).subscribe(async user => {
       if (!user) return;
       const data = await this.perfilService.obterPorUid(user.uid);
@@ -92,11 +88,8 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
     this.deveRolar = true;
     this.carregando = true;
 
-    if (!this.pontosAdicionadosHoje) {
-      this.game.add(5, 'Interação com assistente de saúde');
-      localStorage.setItem('chatbot_pontos_' + new Date().toDateString(), '1');
-      this.pontosAdicionadosHoje = true;
-    }
+    const hoje = new Date().toISOString().slice(0, 10);
+    this.game.add('chatbot_' + hoje, 5, 'Interação com assistente de saúde');
 
     try {
       const resposta = await this.chamarChat(texto);
