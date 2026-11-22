@@ -303,17 +303,15 @@ export class CheckupComponent implements OnInit {
 
     this.checklists.push({
       id: 'prostata',
-      titulo: 'Câncer de Próstata',
+      titulo: 'Próstata',
       icone: '🎗️',
       cor: 'text-indigo-700',
       corBg: 'bg-indigo-50',
       corBorda: 'border-indigo-300',
-      proximoPasso: 'Se ainda não fez, leve este checklist à sua próxima consulta na UBS.',
+      proximoPasso: 'Converse com o profissional da UBS sobre a próstata se tiver sintomas urinários.',
       itens: [
-        { id: 'pr1', texto: 'PSA solicitado nos últimos 12 meses (a partir de 50 anos, ou 45 se negro ou histórico familiar)', marcado: false },
-        { id: 'pr2', texto: 'Toque retal realizado na última consulta', marcado: false },
-        { id: 'pr3', texto: 'Consulta com médico agendada para discutir resultados', marcado: false },
-        { id: 'pr4', texto: 'Sintomas urinários relatados ao profissional de saúde', marcado: false },
+        { id: 'pr1', texto: 'Conversei com o profissional de saúde sobre sintomas urinários (dificuldade para urinar, jato fraco, urgência)', marcado: false },
+        { id: 'pr2', texto: 'Entendo que o exame de próstata (PSA) não é recomendado de rotina pelo Ministério da Saúde — a decisão é compartilhada com o profissional', marcado: false },
       ],
     });
   }

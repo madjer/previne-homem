@@ -103,9 +103,6 @@ export class LembretesComponent implements OnInit {
     if (perfil.tabagismo === 'fumante') {
       alertas.push({ id: 'fum_prog',  texto: 'Participar do programa de cessação do tabagismo na UBS', condicao: 'Tabagismo',  pontos: 20, confirmado: false, corBg: 'bg-gray-50',   corTexto: 'text-gray-700',  icone: '🚬' });
     }
-    if (idade !== null && idade >= 50) {
-      alertas.push({ id: 'psa',       texto: 'Realizar exame de PSA — próstata (1x ao ano)',          condicao: '50+ anos',     pontos: 20, confirmado: false, corBg: 'bg-indigo-50', corTexto: 'text-indigo-700', icone: '🎗️' });
-    }
     if (idade !== null && idade >= 40) {
       alertas.push({ id: 'colest',    texto: 'Realizar exame de colesterol e triglicerídeos (1x ao ano)', condicao: '40+ anos', pontos: 15, confirmado: false, corBg: 'bg-orange-50', corTexto: 'text-orange-700', icone: '🔬' });
     }
