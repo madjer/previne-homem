@@ -1,0 +1,292 @@
+<div class="min-h-screen pb-20 bg-gray-50 flex flex-col">
+
+  <!-- Header -->
+  <div class="bg-blue-700 text-white px-5 pt-12 pb-5">
+    <div class="flex items-center gap-3 mb-1">
+      <a routerLink="/" class="p-1 -ml-1 rounded-xl active:bg-blue-600 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+        </svg>
+      </a>
+      <div>
+        <h1 class="text-xl font-bold leading-tight">Painel da Equipe de Saúde</h1>
+        <p class="text-blue-200 text-xs">Estratificação de risco · Visita domiciliar</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner dados fictícios -->
+  <div class="bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center gap-2">
+    <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+    </svg>
+    <p class="text-xs text-amber-700 font-medium">
+      Dados fictícios para demonstração — autorrelato para triagem. Aguardando aprovação do comitê de ética para dados reais.
+    </p>
+  </div>
+
+  <!-- Abas -->
+  <div class="flex border-b border-gray-200 bg-white sticky top-0 z-10">
+    @for (aba of [{id:'resumo',label:'Resumo'},{id:'pacientes',label:'Pacientes'},{id:'exportar',label:'Exportar'}]; track aba.id) {
+      <button (click)="abaAtiva.set($any(aba.id))"
+        class="flex-1 py-3 text-sm font-medium transition border-b-2"
+        [class.border-blue-600]="abaAtiva() === aba.id"
+        [class.text-blue-600]="abaAtiva() === aba.id"
+        [class.border-transparent]="abaAtiva() !== aba.id"
+        [class.text-gray-500]="abaAtiva() !== aba.id">
+        {{ aba.label }}
+      </button>
+    }
+    @if (pacienteSelecionado()) {
+      <button (click)="abaAtiva.set('detalhe')"
+        class="flex-1 py-3 text-sm font-medium transition border-b-2"
+        [class.border-blue-600]="abaAtiva() === 'detalhe'"
+        [class.text-blue-600]="abaAtiva() === 'detalhe'"
+        [class.border-transparent]="abaAtiva() !== 'detalhe'"
+        [class.text-gray-500]="abaAtiva() !== 'detalhe'">
+        Detalhe
+      </button>
+    }
+  </div>
+
+  <div class="px-4 py-5 space-y-4">
+
+    <!-- ABA RESUMO -->
+    @if (abaAtiva() === 'resumo') {
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+          <p class="text-3xl font-bold text-blue-700">{{ resumo().total }}</p>
+          <p class="text-sm text-gray-500 mt-1">Pacientes cadastrados</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+          <p class="text-3xl font-bold text-red-600">{{ resumo().ivcfAlto }}</p>
+          <p class="text-sm text-gray-500 mt-1">IVCF-20 risco alto</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+          <p class="text-3xl font-bold text-orange-500">{{ resumo().hipertenso }}</p>
+          <p class="text-sm text-gray-500 mt-1">Hipertensão arterial</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+          <p class="text-3xl font-bold text-orange-500">{{ resumo().diabetico }}</p>
+          <p class="text-sm text-gray-500 mt-1">Diabetes mellitus</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+          <p class="text-3xl font-bold text-yellow-500">{{ resumo().ivcfMod }}</p>
+          <p class="text-sm text-gray-500 mt-1">IVCF-20 risco moderado</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+          <p class="text-3xl font-bold text-gray-600">{{ resumo().semCheckup }}</p>
+          <p class="text-sm text-gray-500 mt-1">Sem check-up registrado</p>
+        </div>
+      </div>
+
+      <!-- Legenda prioridade -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-2">
+        <p class="text-sm font-semibold text-gray-700 mb-3">Critério de priorização</p>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <p class="text-sm text-gray-600">IVCF-20 risco alto (≥ 15 pts)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-orange-400"></div>
+          <p class="text-sm text-gray-600">IVCF-20 risco moderado (7–14 pts)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-orange-300"></div>
+          <p class="text-sm text-gray-600">Hipertensão + Diabetes (comorbidade dupla)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+          <p class="text-sm text-gray-600">Hipertensão ou Diabetes</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-gray-300"></div>
+          <p class="text-sm text-gray-600">Sem condições crônicas identificadas</p>
+        </div>
+        <p class="text-xs text-gray-400 pt-1">IVCF-20 aplicado a pacientes com 60 anos ou mais. Rótulo: autorrelato para triagem.</p>
+      </div>
+
+      <button (click)="abaAtiva.set('pacientes')"
+        class="w-full bg-blue-600 text-white py-3 rounded-2xl font-semibold text-sm">
+        Ver lista de pacientes
+      </button>
+    }
+
+    <!-- ABA PACIENTES -->
+    @if (abaAtiva() === 'pacientes') {
+      <!-- Filtros -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-3">
+        <p class="text-sm font-semibold text-gray-700">Filtros</p>
+        <div>
+          <label class="text-xs text-gray-500">Microárea</label>
+          <div class="flex gap-2 flex-wrap mt-1">
+            @for (m of microareas; track m) {
+              <button (click)="filtroMicroarea.set(m)"
+                class="px-3 py-1 rounded-full text-xs font-medium border transition"
+                [class.bg-blue-600]="filtroMicroarea() === m"
+                [class.text-white]="filtroMicroarea() === m"
+                [class.border-blue-600]="filtroMicroarea() === m"
+                [class.bg-white]="filtroMicroarea() !== m"
+                [class.text-gray-600]="filtroMicroarea() !== m"
+                [class.border-gray-200]="filtroMicroarea() !== m">
+                {{ m }}
+              </button>
+            }
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">Condição</label>
+          <div class="flex gap-2 flex-wrap mt-1">
+            <button (click)="filtroCondicao.set('')"
+              class="px-3 py-1 rounded-full text-xs font-medium border transition"
+              [class.bg-blue-600]="filtroCondicao() === ''"
+              [class.text-white]="filtroCondicao() === ''"
+              [class.border-blue-600]="filtroCondicao() === ''"
+              [class.bg-white]="filtroCondicao() !== ''"
+              [class.text-gray-600]="filtroCondicao() !== ''"
+              [class.border-gray-200]="filtroCondicao() !== ''">
+              Todas
+            </button>
+            @for (c of condicoesFiltro; track c.campo) {
+              <button (click)="filtroCondicao.set(c.campo)"
+                class="px-3 py-1 rounded-full text-xs font-medium border transition"
+                [class.bg-blue-600]="filtroCondicao() === c.campo"
+                [class.text-white]="filtroCondicao() === c.campo"
+                [class.border-blue-600]="filtroCondicao() === c.campo"
+                [class.bg-white]="filtroCondicao() !== c.campo"
+                [class.text-gray-600]="filtroCondicao() !== c.campo"
+                [class.border-gray-200]="filtroCondicao() !== c.campo">
+                {{ c.label }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-gray-400">{{ pacientesFiltrados().length }} pacientes · ordenados por prioridade</p>
+
+      <!-- Lista -->
+      @for (p of pacientesFiltrados(); track p.id) {
+        <button (click)="abrirDetalhe(p)"
+          class="w-full bg-white rounded-2xl shadow-sm border border-gray-100 border-l-4 p-4 text-left transition active:scale-98"
+          [class]="prioridadeCor(p)">
+          <div class="flex justify-between items-start">
+            <div class="flex-1 min-w-0">
+              <p class="font-semibold text-gray-800 text-sm truncate">{{ p.nome }}</p>
+              <p class="text-xs text-gray-500 mt-0.5">{{ p.idade }} anos · Microárea {{ p.microarea }}</p>
+              @if (p.condicoes.length) {
+                <div class="flex flex-wrap gap-1 mt-2">
+                  @for (c of p.condicoes; track c) {
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium" [class]="condicaoCor(c)">
+                      {{ condicaoLabel(c) }}
+                    </span>
+                  }
+                </div>
+              }
+            </div>
+            @if (p.ivcf20 !== null) {
+              <div class="ml-3 text-center shrink-0">
+                <p class="text-lg font-bold" [class]="IVCF_LABELS[ivcfCategoria(p.ivcf20)].cor">{{ p.ivcf20 }}</p>
+                <p class="text-xs" [class]="IVCF_LABELS[ivcfCategoria(p.ivcf20)].cor">IVCF</p>
+              </div>
+            }
+          </div>
+          @if (!p.ultimoCheckup) {
+            <p class="text-xs text-red-500 mt-2 font-medium">⚠ Sem check-up registrado</p>
+          }
+        </button>
+      }
+    }
+
+    <!-- ABA DETALHE -->
+    @if (abaAtiva() === 'detalhe' && pacienteSelecionado(); as p) {
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 space-y-4">
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-wide">Paciente</p>
+          <p class="text-xl font-bold text-gray-800 mt-0.5">{{ p.nome }}</p>
+          <p class="text-sm text-gray-500">{{ p.idade }} anos · Microárea {{ p.microarea }}</p>
+        </div>
+
+        @if (p.condicoes.length) {
+          <div>
+            <p class="text-xs text-gray-500 font-semibold mb-2">Condições registradas</p>
+            <div class="flex flex-wrap gap-2">
+              @for (c of p.condicoes; track c) {
+                <span class="px-3 py-1 rounded-full text-sm font-medium" [class]="condicaoCor(c)">
+                  {{ condicaoLabel(c) }}
+                </span>
+              }
+            </div>
+          </div>
+        }
+
+        <div>
+          <p class="text-xs text-gray-500 font-semibold mb-1">Último check-up</p>
+          @if (p.ultimoCheckup) {
+            <p class="text-sm text-gray-700">{{ p.ultimoCheckup | date:'dd/MM/yyyy':'':'pt-BR' }}</p>
+          } @else {
+            <p class="text-sm text-red-600 font-medium">Nenhum registrado</p>
+          }
+        </div>
+
+        @if (p.ivcf20 !== null) {
+          <div class="rounded-xl p-4 border" [class]="IVCF_LABELS[ivcfCategoria(p.ivcf20)].bg">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-semibold" [class]="IVCF_LABELS[ivcfCategoria(p.ivcf20)].cor">
+                IVCF-20 · {{ IVCF_LABELS[ivcfCategoria(p.ivcf20)].label }}
+              </p>
+              <p class="text-2xl font-bold" [class]="IVCF_LABELS[ivcfCategoria(p.ivcf20)].cor">
+                {{ p.ivcf20 }}<span class="text-sm font-normal">/40</span>
+              </p>
+            </div>
+            <!-- Barra de progresso -->
+            <div class="h-2 bg-white/60 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500"
+                [style.width.%]="(p.ivcf20 / 40) * 100"
+                [class.bg-green-500]="ivcfCategoria(p.ivcf20) === 'baixo'"
+                [class.bg-yellow-500]="ivcfCategoria(p.ivcf20) === 'moderado'"
+                [class.bg-red-500]="ivcfCategoria(p.ivcf20) === 'alto'">
+              </div>
+            </div>
+            <div class="flex justify-between mt-1">
+              <span class="text-xs opacity-60">0 · Baixo</span>
+              <span class="text-xs opacity-60">7 · Moderado</span>
+              <span class="text-xs opacity-60">15 · Alto · 40</span>
+            </div>
+            <p class="text-xs mt-2 opacity-70">Índice de Vulnerabilidade Clínico-Funcional. Autorrelato para triagem.</p>
+          </div>
+        }
+
+        @if (p.observacao) {
+          <div>
+            <p class="text-xs text-gray-500 font-semibold mb-1">Observação</p>
+            <p class="text-sm text-gray-700">{{ p.observacao }}</p>
+          </div>
+        }
+      </div>
+
+      <button (click)="abaAtiva.set('pacientes')"
+        class="w-full border border-gray-200 text-gray-600 py-3 rounded-2xl text-sm font-medium">
+        ← Voltar para a lista
+      </button>
+    }
+
+    <!-- ABA EXPORTAR -->
+    @if (abaAtiva() === 'exportar') {
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 space-y-3">
+        <p class="text-sm font-semibold text-gray-700">Lista de visitas — prévia</p>
+        <p class="text-xs text-gray-500">Exporta a lista atual (com os filtros ativos da aba Pacientes).</p>
+        <pre class="text-xs bg-gray-50 rounded-xl p-3 overflow-x-auto whitespace-pre-wrap text-gray-600 border border-gray-100">{{ textoExportar() }}</pre>
+      </div>
+
+      <button (click)="copiarExportar()"
+        class="w-full py-4 rounded-2xl font-semibold text-sm transition"
+        [class.bg-green-500]="copiado" [class.text-white]="copiado"
+        [class.bg-blue-600]="!copiado" [class.text-white]="!copiado">
+        @if (copiado) { ✓ Copiado para a área de transferência }
+        @else { Copiar lista }
+      </button>
+    }
+
+  </div>
+</div>
