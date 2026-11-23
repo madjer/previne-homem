@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { PerfilService } from '../../core/services/perfil.service';
 import { GamificationService } from '../../core/services/gamification';
-import { Auth, authState, updateProfile } from '@angular/fire/auth';
+import { Auth, authState, updateProfile, User } from '@angular/fire/auth';
 import { Subject, takeUntil, take, filter } from 'rxjs';
 
 @Component({
@@ -20,8 +20,11 @@ export class PerfilComponent implements OnInit, OnDestroy {
   userEmail = '';
   isLoginGoogle = false;
   isLoading = true;
+  isSaving = false;
   successMessage = '';
+  errorMessage = '';
   private primeiroSalvamento = false;
+  private currentUser: User | null = null;
   private destroy$ = new Subject<void>();
 
   condicoesSaude = [
@@ -44,12 +47,13 @@ export class PerfilComponent implements OnInit, OnDestroy {
   ngOnInit() {
     authState(this.auth).pipe(filter(u => !!u), take(1), takeUntil(this.destroy$)).subscribe(async user => {
       if (!user) { this.isLoading = false; this.cdr.detectChanges(); return; }
+      this.currentUser = user;
+      this.isLoginGoogle = user.providerData.some(p => p.providerId === 'google.com');
+      this.userName = user.displayName || '';
+      this.userEmail = user.email || '';
       this.isLoading = true;
       try {
         const data: any = await this.service.obterPorUid(user.uid);
-        this.isLoginGoogle = user.providerData.some(p => p.providerId === 'google.com');
-        this.userName = user.displayName || '';
-        this.userEmail = user.email || '';
         this.primeiroSalvamento = !data;
         this.perfil = data
           ? { ...data, dataNascimento: this.normalizeDateInput(data.dataNascimento) }
@@ -74,23 +78,51 @@ export class PerfilComponent implements OnInit, OnDestroy {
   }
 
   async salvar() {
-    const user = this.auth.currentUser;
-    if (user && !this.isLoginGoogle && this.userName !== (user.displayName || '')) {
-      await updateProfile(user, { displayName: this.userName });
-    }
-    await this.service.salvar({ ...this.perfil, nome: this.userName });
-    const mesAtual = new Date().toISOString().slice(0, 7);
-    const chave = this.primeiroSalvamento ? 'perfil_primeira_vez' : 'perfil_update_' + mesAtual;
-    const pontos = this.primeiroSalvamento ? 50 : 10;
-    await this.game.add(chave, pontos, this.primeiroSalvamento ? 'Perfil de saúde preenchido pela primeira vez' : 'Perfil de saúde atualizado');
-    this.primeiroSalvamento = false;
-    this.successMessage = 'Perfil salvo com sucesso!';
+    if (this.isSaving) return;
+    this.isSaving = true;
+    this.errorMessage = '';
     this.cdr.detectChanges();
-    setTimeout(() => {
-      this.successMessage = '';
+    try {
+      const user = this.currentUser ?? this.auth.currentUser;
+      if (!user) {
+        this.errorMessage = 'Sessão expirada. Faça login novamente.';
+        return;
+      }
+      if (!this.isLoginGoogle && this.userName !== (user.displayName || '')) {
+        await updateProfile(user, { displayName: this.userName });
+      }
+      await this.service.salvar({ ...this.perfil, nome: this.userName });
+      const mesAtual = new Date().toISOString().slice(0, 7);
+      const chave = this.primeiroSalvamento ? 'perfil_primeira_vez' : 'perfil_update_' + mesAtual;
+      const pontos = this.primeiroSalvamento ? 50 : 10;
+      await this.game.add(chave, pontos, this.primeiroSalvamento ? 'Perfil de saúde preenchido pela primeira vez' : 'Perfil de saúde atualizado');
+      this.primeiroSalvamento = false;
+      this.successMessage = 'Perfil salvo com sucesso!';
+      setTimeout(() => {
+        this.successMessage = '';
+        this.cdr.detectChanges();
+        this.router.navigate(['/']);
+      }, 2000);
+    } catch (err: any) {
+      this.errorMessage = this.traduzirErro(err);
+    } finally {
+      this.isSaving = false;
       this.cdr.detectChanges();
-      this.router.navigate(['/']);
-    }, 2000);
+    }
+  }
+
+  private traduzirErro(err: any): string {
+    const msg: string = err?.message || err?.code || '';
+    if (msg.includes('permission') || msg.includes('insufficient')) {
+      return 'Sem permissão para salvar. Tente sair e entrar novamente.';
+    }
+    if (msg.includes('network') || msg.includes('unavailable')) {
+      return 'Sem conexão. Verifique sua internet e tente novamente.';
+    }
+    if (msg.includes('not-found') || msg.includes('unauthenticated')) {
+      return 'Sessão expirada. Faça login novamente.';
+    }
+    return 'Erro ao salvar perfil. Tente novamente.';
   }
 
   private calcularIdade(dataNascimento: string): number | null {

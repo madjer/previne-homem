@@ -310,10 +310,28 @@
         </div>
       </div>
 
+      <!-- Mensagem de erro -->
+      @if (errorMessage) {
+        <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm">
+          {{ errorMessage }}
+        </div>
+      }
+
       <!-- Salvar -->
-      <button (click)="salvar()"
-        class="w-full bg-blue-500 text-white py-4 rounded-2xl font-semibold active:scale-95 transition shadow-md">
-        Salvar perfil
+      <button (click)="salvar()" [disabled]="isSaving"
+        class="w-full py-4 rounded-2xl font-semibold transition shadow-md flex items-center justify-center gap-2"
+        [class.bg-blue-500]="!isSaving" [class.text-white]="!isSaving"
+        [class.active:scale-95]="!isSaving"
+        [class.bg-blue-300]="isSaving" [class.text-blue-100]="isSaving" [class.cursor-not-allowed]="isSaving">
+        @if (isSaving) {
+          <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+          </svg>
+          Salvando...
+        } @else {
+          Salvar perfil
+        }
       </button>
 
     </div>
