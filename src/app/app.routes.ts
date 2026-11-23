@@ -26,14 +26,16 @@ import { DemoComponent } from './features/demo/demo';
 import { CardsComponent } from './features/cards/cards';
 import { QuizComponent } from './features/quiz/quiz';
 import { PapoComponent } from './features/papo/papo';
+import { PainelEnfermeiraComponent } from './features/painel-enfermeira/painel-enfermeira';
 
 export const routes: Routes = [
   // Rotas públicas
-  { path: 'boas-vindas', component: BoasVindasComponent },
-  { path: 'acesso',      component: AcessoComponent },
-  { path: 'login',       component: LoginComponent },
-  { path: 'termos',      component: TermosComponent },
-  { path: 'demo',        component: DemoComponent },
+  { path: 'boas-vindas',        component: BoasVindasComponent },
+  { path: 'acesso',             component: AcessoComponent },
+  { path: 'login',              component: LoginComponent },
+  { path: 'termos',             component: TermosComponent },
+  { path: 'demo',               component: DemoComponent },
+  { path: 'painel-enfermeira',  component: PainelEnfermeiraComponent },
 
   // Rotas protegidas
   { path: '',                  component: HomeComponent,             canActivate: [authGuard] },
