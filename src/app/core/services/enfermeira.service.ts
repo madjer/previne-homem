@@ -5,6 +5,17 @@ import {
   arrayUnion, arrayRemove,
 } from '@angular/fire/firestore';
 
+export interface Convite {
+  codigo: string;
+  equipeId: string;
+  role: 'enfermeira' | 'acs';
+  usado: boolean;
+  criadoPor: string;
+  criadoEm: string;
+  usadoPor?: string;
+  usadoEm?: string;
+}
+
 export interface PacienteReal {
   uid: string;
   nome: string;
@@ -43,16 +54,34 @@ export class EnfermeiraService {
     return { role: d['role'] || 'usuario', equipeId: d['equipeId'] || null };
   }
 
-  async registrarProfissional(codigoEquipe: string, nomeEquipe: string, role: 'enfermeira' | 'acs'): Promise<void> {
+  /** Verifica se a equipe já existe (exige convite) ou é nova (auto-cadastro). */
+  async equipeExiste(codigoEquipe: string): Promise<boolean> {
+    const snap = await getDoc(doc(this.fs, `equipes/${codigoEquipe}`));
+    return snap.exists();
+  }
+
+  async registrarProfissional(
+    codigoEquipe: string,
+    nomeEquipe: string,
+    role: 'enfermeira' | 'acs',
+    codigoConvite?: string,
+  ): Promise<void> {
     const user = this.auth.currentUser;
     if (!user) throw new Error('Não autenticado');
 
-    const equipeRef = doc(this.fs, `equipes/${codigoEquipe}`);
+    const equipeRef  = doc(this.fs, `equipes/${codigoEquipe}`);
     const equipeSnap = await getDoc(equipeRef);
-    if (!equipeSnap.exists()) {
+
+    if (equipeSnap.exists()) {
+      // Equipe já existe → obrigatório convite válido
+      if (!codigoConvite?.trim()) throw new Error('Essa equipe já existe. Informe um código de convite.');
+      await this.validarEUsarConvite(codigoConvite.trim(), codigoEquipe);
+    } else {
+      // Equipe nova → primeiro profissional, sem convite
       await setDoc(equipeRef, {
-        nome: nomeEquipe,
+        nome: nomeEquipe || `Equipe ${codigoEquipe}`,
         criadaEm: new Date().toISOString(),
+        criadoPor: user.uid,
         pacientesUids: [],
       });
     }
@@ -61,6 +90,46 @@ export class EnfermeiraService {
       role,
       equipeId: codigoEquipe,
     }, { merge: true });
+  }
+
+  private async validarEUsarConvite(codigo: string, equipeId: string): Promise<void> {
+    const user = this.auth.currentUser!;
+    const ref  = doc(this.fs, `convites/${codigo}`);
+    const snap = await getDoc(ref);
+
+    if (!snap.exists())          throw new Error('Código de convite inválido.');
+    const c = snap.data() as Convite;
+    if (c.usado)                 throw new Error('Esse convite já foi utilizado.');
+    if (c.equipeId !== equipeId) throw new Error('Este convite pertence a outra equipe.');
+
+    await setDoc(ref, {
+      usado: true,
+      usadoPor: user.uid,
+      usadoEm: new Date().toISOString(),
+    }, { merge: true });
+  }
+
+  async gerarConvite(role: 'enfermeira' | 'acs' = 'enfermeira'): Promise<string> {
+    const user = this.auth.currentUser;
+    if (!user) throw new Error('Não autenticado');
+    const { equipeId } = await this.getRole();
+    if (!equipeId) throw new Error('Profissional sem equipe registrada.');
+
+    const codigo = this.gerarCodigo();
+    await setDoc(doc(this.fs, `convites/${codigo}`), {
+      codigo,
+      equipeId,
+      role,
+      usado: false,
+      criadoPor: user.uid,
+      criadoEm: new Date().toISOString(),
+    });
+    return codigo;
+  }
+
+  private gerarCodigo(): string {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    return Array.from({ length: 8 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
   }
 
   async getEquipe(equipeId: string): Promise<Equipe | null> {

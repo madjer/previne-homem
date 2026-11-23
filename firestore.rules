@@ -49,6 +49,26 @@ service cloud.firestore {
       }
     }
 
+    // ── Convites ──────────────────────────────────────────────────────────────
+    match /convites/{codigo} {
+      // Qualquer autenticado pode ler (para validar antes de usar)
+      allow read: if request.auth != null;
+
+      // Apenas profissional registrado pode criar convite para a própria equipe
+      allow create: if isProfissional()
+        && request.resource.data.equipeId == equipeIdDoProfissional()
+        && request.resource.data.criadoPor == request.auth.uid
+        && request.resource.data.usado == false;
+
+      // Qualquer autenticado pode marcar como usado (ao se cadastrar)
+      allow update: if request.auth != null
+        && resource.data.usado == false
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['usado', 'usadoPor', 'usadoEm'])
+        && request.resource.data.usado == true
+        && request.resource.data.usadoPor == request.auth.uid;
+    }
+
     // ── Negar todo o resto ────────────────────────────────────────────────────
     match /{document=**} {
       allow read, write: if false;

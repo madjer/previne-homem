@@ -44,10 +44,17 @@ export class PainelEnfermeiraComponent implements OnInit {
   erroMsg = '';
 
   // Onboarding
-  codigoEquipe = '';
-  nomeEquipe   = '';
+  codigoEquipe    = '';
+  nomeEquipe      = '';
+  codigoConvite   = '';
   roleSelecionada: 'enfermeira' | 'acs' = 'enfermeira';
-  salvandoRole = false;
+  salvandoRole    = false;
+  equipeJaExiste  = false;
+  verificandoEquipe = false;
+
+  // Geração de convite
+  conviteGerado   = '';
+  gerandoConvite  = false;
 
   // Dados do painel
   nomeEquipeAtual = '';
@@ -104,15 +111,32 @@ export class PainelEnfermeiraComponent implements OnInit {
     }
   }
 
+  async verificarEquipe() {
+    if (!this.codigoEquipe.trim()) return;
+    this.verificandoEquipe = true;
+    this.cdr.detectChanges();
+    try {
+      this.equipeJaExiste = await this.svc.equipeExiste(this.codigoEquipe.trim());
+    } finally {
+      this.verificandoEquipe = false;
+      this.cdr.detectChanges();
+    }
+  }
+
   async registrar() {
     if (!this.codigoEquipe.trim()) { this.erroMsg = 'Informe o código da equipe.'; return; }
+    if (this.equipeJaExiste && !this.codigoConvite.trim()) {
+      this.erroMsg = 'Essa equipe já existe. Informe o código de convite.';
+      return;
+    }
     this.salvandoRole = true;
     this.erroMsg = '';
     try {
       await this.svc.registrarProfissional(
         this.codigoEquipe.trim(),
-        this.nomeEquipe.trim() || `Equipe ${this.codigoEquipe.trim()}`,
+        this.nomeEquipe.trim(),
         this.roleSelecionada,
+        this.codigoConvite.trim() || undefined,
       );
       await this.carregarPainel(this.codigoEquipe.trim());
     } catch (e: any) {
@@ -121,6 +145,25 @@ export class PainelEnfermeiraComponent implements OnInit {
       this.salvandoRole = false;
       this.cdr.detectChanges();
     }
+  }
+
+  async gerarConvite() {
+    this.gerandoConvite = true;
+    this.conviteGerado  = '';
+    this.erroMsg        = '';
+    this.cdr.detectChanges();
+    try {
+      this.conviteGerado = await this.svc.gerarConvite('enfermeira');
+    } catch (e: any) {
+      this.erroMsg = e?.message || 'Erro ao gerar convite.';
+    } finally {
+      this.gerandoConvite = false;
+      this.cdr.detectChanges();
+    }
+  }
+
+  copiarConvite() {
+    navigator.clipboard.writeText(this.conviteGerado).catch(() => {});
   }
 
   get pacientesFiltrados(): PacienteReal[] {
