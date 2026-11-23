@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { PerfilService } from '../../core/services/perfil.service';
 import { GamificationService } from '../../core/services/gamification';
+import { EnfermeiraService } from '../../core/services/enfermeira.service';
 import { Auth, authState, updateProfile, User } from '@angular/fire/auth';
 import { Subject, takeUntil, take, filter } from 'rxjs';
 
@@ -23,6 +24,8 @@ export class PerfilComponent implements OnInit, OnDestroy {
   isSaving = false;
   successMessage = '';
   errorMessage = '';
+  consentimentoAtivo = false;
+  erroConsentimento = '';
   private primeiroSalvamento = false;
   private currentUser: User | null = null;
   private destroy$ = new Subject<void>();
@@ -39,6 +42,7 @@ export class PerfilComponent implements OnInit, OnDestroy {
   constructor(
     private service: PerfilService,
     private game: GamificationService,
+    private enfermeiraService: EnfermeiraService,
     private router: Router,
     private auth: Auth,
     private cdr: ChangeDetectorRef,
@@ -58,6 +62,7 @@ export class PerfilComponent implements OnInit, OnDestroy {
         this.perfil = data
           ? { ...data, dataNascimento: this.normalizeDateInput(data.dataNascimento) }
           : { dataNascimento: '', peso: null, altura: null };
+        this.consentimentoAtivo = data?.consentimento?.ativo === true;
       } finally {
         this.isLoading = false;
         this.cdr.detectChanges();
@@ -123,6 +128,18 @@ export class PerfilComponent implements OnInit, OnDestroy {
       return 'Sessão expirada. Faça login novamente.';
     }
     return 'Erro ao salvar perfil. Tente novamente.';
+  }
+
+  async toggleConsentimento() {
+    this.erroConsentimento = '';
+    const novoEstado = !this.consentimentoAtivo;
+    try {
+      await this.enfermeiraService.consentir(novoEstado);
+      this.consentimentoAtivo = novoEstado;
+    } catch (e: any) {
+      this.erroConsentimento = e?.message || 'Erro ao atualizar consentimento.';
+    }
+    this.cdr.detectChanges();
   }
 
   private calcularIdade(dataNascimento: string): number | null {
