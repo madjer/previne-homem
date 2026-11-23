@@ -310,6 +310,42 @@
         </div>
       </div>
 
+      <!-- Consentimento para equipe de saúde -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="px-4 py-3 bg-gray-50 border-b border-gray-100">
+          <p class="text-sm font-semibold text-gray-700">Compartilhamento com a equipe de saúde</p>
+        </div>
+        <div class="p-4 space-y-3">
+          @if (!perfil.codigoEquipe) {
+            <p class="text-xs text-gray-400">Preencha o <strong>código da equipe</strong> acima para habilitar o compartilhamento.</p>
+          } @else {
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1">
+                <p class="text-sm text-gray-700 font-medium">Autorizo compartilhar meus dados</p>
+                <p class="text-xs text-gray-500 mt-0.5">Equipe {{ perfil.codigoEquipe }} · somente para triagem e cuidado</p>
+              </div>
+              <button (click)="toggleConsentimento()"
+                class="relative w-12 h-6 rounded-full transition-colors shrink-0 mt-0.5"
+                [class.bg-blue-500]="consentimentoAtivo"
+                [class.bg-gray-200]="!consentimentoAtivo">
+                <span class="absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
+                  [class.left-7]="consentimentoAtivo"
+                  [class.left-1]="!consentimentoAtivo">
+                </span>
+              </button>
+            </div>
+            @if (consentimentoAtivo) {
+              <p class="text-xs text-green-700 bg-green-50 rounded-lg px-3 py-2">
+                Ativo · sua equipe de saúde pode ver seus dados de triagem. Você pode revogar a qualquer momento.
+              </p>
+            }
+            @if (erroConsentimento) {
+              <p class="text-xs text-red-600">{{ erroConsentimento }}</p>
+            }
+          }
+        </div>
+      </div>
+
       <!-- Mensagem de erro -->
       @if (errorMessage) {
         <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm">
