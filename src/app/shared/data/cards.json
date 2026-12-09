@@ -112,7 +112,7 @@
       "corBg": "#eef2ff",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "Homens respondem por 80% das vítimas de homicídio no Brasil — especialmente homens negros e jovens da periferia." },
+        { "id": 1, "texto": "Cerca de 9 em cada 10 pessoas assassinadas no Brasil são homens (Atlas da Violência, Ipea).", "revisadoEm": "2026-12" },
         { "id": 2, "texto": "Violência doméstica acontece com homens também. Se você sofre agressão, pode registrar boletim de ocorrência." },
         { "id": 3, "texto": "Bullying e humilhação constante no trabalho configuram assédio moral. Você tem direito de denunciar." },
         { "id": 4, "texto": "Dependência de álcool e drogas é uma doença, não fraqueza. O CAPS AD oferece tratamento gratuito." },

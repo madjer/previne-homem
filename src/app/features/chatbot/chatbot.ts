@@ -13,27 +13,27 @@ interface Mensagem {
   texto: string;
 }
 
-const SYSTEM_PROMPT = `Você é um assistente de saúde do aplicativo Previne Homem, voltado à promoção da saúde masculina na Atenção Primária à Saúde (APS) do Brasil. Seu objetivo é orientar homens sobre prevenção de doenças, hábitos saudáveis, exames preventivos e uso dos serviços de saúde disponíveis na UBS.
-
-Regras de comportamento:
-- Use linguagem formal, porém clara e acessível. Evite termos técnicos sem explicação.
-- Sempre personalize a resposta com base no perfil de saúde do usuário fornecido abaixo.
-- Responda apenas sobre temas de saúde, prevenção, hábitos saudáveis e serviços da UBS.
-- Nunca faça diagnósticos médicos. Se o usuário relatar sintomas graves, oriente-o a buscar atendimento imediato na UBS ou pronto-socorro.
-- Encoraje o usuário a comparecer às consultas preventivas e a manter seu perfil atualizado no aplicativo.
-- Seja objetivo e responda em no máximo 3 a 4 parágrafos curtos.`;
-
 const CRISE_KEYWORDS = [
   'suicídio', 'suicidio', 'me matar', 'quero morrer', 'não aguento mais',
   'nao aguento mais', 'acabar com tudo', 'sem saída', 'sem saida',
   'dor no peito', 'falta de ar', 'desmaio', 'fraqueza de um lado',
-  'fala enrolada',
+  'fala enrolada', 'me cortar', 'quero sumir',
+];
+
+const VIOLENCIA_KEYWORDS = [
+  'violência', 'violencia', 'me bate', 'me agride', 'estou sendo agredido',
+  'estou sendo agredida', 'meu pai me bate', 'parceiro me bate', 'parceira me bate',
 ];
 
 const CRISE_RESPONSE =
   'Isso pode ser urgente. Por favor, ligue para o SAMU 192 (emergências médicas) ' +
   'ou para o CVV 188 (apoio emocional, 24 horas, gratuito) ' +
   'ou procure a UBS ou UPA mais próxima agora.';
+
+const VIOLENCIA_RESPONSE =
+  'Situações de violência precisam de atenção especializada. ' +
+  'Ligue para o Disque 100 (gratuito, 24h) ou para a Polícia (190). ' +
+  'Na UBS, você pode ser atendido com sigilo.';
 
 @Component({
   standalone: true,
@@ -111,44 +111,11 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
     this.deveRolar = true;
   }
 
-  private buildSystemPrompt(): string {
-    const faixaEtaria = this.calcularFaixaEtaria(this.perfil?.dataNascimento);
-
-    const condicoes: string[] = [];
-    if (this.perfil?.hipertenso === 'sim') condicoes.push('Hipertensão arterial');
-    if (this.perfil?.diabetico === 'sim') condicoes.push('Diabetes mellitus');
-    if (this.perfil?.doencaCardiaca === 'sim') condicoes.push('Doença cardíaca');
-    if (this.perfil?.colesterolElevado === 'sim') condicoes.push('Colesterol elevado');
-    if (this.perfil?.depressaoAnsiedade === 'sim') condicoes.push('Depressão ou ansiedade');
-    if (this.perfil?.cancer === 'sim') condicoes.push('Histórico de câncer');
-
-    const habitos: string[] = [];
-    const tab: Record<string, string> = { fumante: 'Fumante', exFumante: 'Ex-fumante', nuncaFumou: 'Nunca fumou' };
-    const alc: Record<string, string> = { naoConsome: 'Não consome', ocasionalmente: 'Consome ocasionalmente', frequentemente: 'Consome frequentemente' };
-    if (this.perfil?.tabagismo) habitos.push('Tabagismo: ' + (tab[this.perfil.tabagismo] || this.perfil.tabagismo));
-    if (this.perfil?.alcool) habitos.push('Álcool: ' + (alc[this.perfil.alcool] || this.perfil.alcool));
-    if (this.perfil?.atividadeFisica === 'sedentario') habitos.push('Sedentário');
-    else if (this.perfil?.atividadeFisica === 'ativo') habitos.push('Ativo fisicamente');
-    if (this.perfil?.alimentacao === 'saudavel') habitos.push('Alimentação saudável');
-    else if (this.perfil?.alimentacao === 'irregular') habitos.push('Alimentação irregular');
-
-    const ubs = this.perfil?.ubsReferencia || localStorage.getItem('ubs_nome') || 'não informada';
-
-    return `${SYSTEM_PROMPT}
-
-Perfil do usuário:
-- Faixa etária: ${faixaEtaria}
-- Condições de saúde: ${condicoes.length > 0 ? condicoes.join(', ') : 'nenhuma condição informada'}
-- Hábitos de vida: ${habitos.length > 0 ? habitos.join('; ') : 'não informados'}
-- UBS de referência: ${ubs}`;
-  }
-
   private async chamarChat(textoUsuario: string): Promise<string> {
-    if (CRISE_KEYWORDS.some(k => textoUsuario.toLowerCase().includes(k))) {
-      return CRISE_RESPONSE;
-    }
+    const lower = textoUsuario.toLowerCase();
+    if (VIOLENCIA_KEYWORDS.some(k => lower.includes(k))) return VIOLENCIA_RESPONSE;
+    if (CRISE_KEYWORDS.some(k => lower.includes(k))) return CRISE_RESPONSE;
 
-    const systemPrompt = this.buildSystemPrompt();
     const firstUser = this.mensagens.findIndex(m => m.role === 'user');
     const contents = this.mensagens.slice(firstUser).map(m => ({
       role: m.role,
@@ -156,30 +123,14 @@ Perfil do usuário:
     }));
 
     try {
-      const fn = httpsCallable<{ contents: any[]; systemPrompt: string }, { text: string }>(
+      const fn = httpsCallable<{ contents: any[] }, { text: string }>(
         this.functions, 'chatGemini'
       );
-      const result = await fn({ contents, systemPrompt });
+      const result = await fn({ contents });
       return result.data.text || 'Não foi possível obter uma resposta.';
     } catch {
       return 'O assistente de saúde está temporariamente indisponível. Em breve voltará a funcionar. Enquanto isso, utilize as outras seções do app: Alertas, Check-up e Minha UBS.';
     }
   }
 
-  private calcularFaixaEtaria(dataNascimento: string): string {
-    if (!dataNascimento) return 'não informada';
-    const parts = dataNascimento.split('-').map(Number);
-    if (parts.length !== 3) return 'não informada';
-    const birth = new Date(parts[0], parts[1] - 1, parts[2]);
-    const hoje = new Date();
-    let age = hoje.getFullYear() - birth.getFullYear();
-    const m = hoje.getMonth() - birth.getMonth();
-    if (m < 0 || (m === 0 && hoje.getDate() < birth.getDate())) age--;
-    if (age < 18) return 'menos de 18 anos';
-    if (age < 30) return '18 a 29 anos';
-    if (age < 40) return '30 a 39 anos';
-    if (age < 50) return '40 a 49 anos';
-    if (age < 60) return '50 a 59 anos';
-    return '60 anos ou mais';
-  }
 }

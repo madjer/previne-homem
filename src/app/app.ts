@@ -6,7 +6,7 @@ import { NavBarComponent } from './shared/components/nav-bar/nav-bar';
 import { DemoBannerComponent } from './shared/components/demo-banner/demo-banner';
 import { DemoService } from './core/services/demo.service';
 
-const PUBLIC_ROUTES = ['/login', '/acesso', '/boas-vindas', '/termos', '/demo', '/painel-enfermeira'];
+const PUBLIC_ROUTES = ['/login', '/acesso', '/boas-vindas', '/termos', '/demo'];
 
 @Component({
   standalone: true,

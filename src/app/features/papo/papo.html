@@ -116,6 +116,12 @@
       </div>
     </div>
 
+    <!-- Aviso voz sintética (quando há áudio) -->
+    <div *ngIf="episodioAtual.audioUrl"
+      class="text-xs text-gray-400 text-center mb-3">
+      Voz gerada por computador · Revisado em {{episodioAtual.revisadoEm || revisadoEm}}
+    </div>
+
     <!-- Transcrição -->
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
       <button (click)="mostrarTranscricao = !mostrarTranscricao"

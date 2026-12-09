@@ -159,8 +159,8 @@
                 {{ glicemias[0].valor }}
                 <span class="text-sm font-normal text-gray-500">mg/dL</span>
               </p>
-              <p class="text-sm mt-0.5" [ngClass]="classificarGlicemia(glicemias[0].valor).cor">
-                {{ classificarGlicemia(glicemias[0].valor).label }}
+              <p class="text-sm mt-0.5" [ngClass]="classificarGlicemia(glicemias[0].valor, glicemias[0].jejum).cor">
+                {{ classificarGlicemia(glicemias[0].valor, glicemias[0].jejum).label }}
               </p>
             </div>
             <p class="text-sm text-gray-400">{{ formatarData(glicemias[0].data) }}</p>
@@ -168,9 +168,18 @@
         }
 
         <!-- Formulário -->
+        <div class="flex gap-2 items-center mb-2">
+          <span class="text-sm text-gray-500">Foi em jejum?</span>
+          <label class="flex items-center gap-1 text-sm cursor-pointer">
+            <input type="radio" name="glicJejum" [value]="true" [(ngModel)]="novaGlicemiaJejum"/> Sim
+          </label>
+          <label class="flex items-center gap-1 text-sm cursor-pointer">
+            <input type="radio" name="glicJejum" [value]="false" [(ngModel)]="novaGlicemiaJejum"/> Não
+          </label>
+        </div>
         <div class="flex gap-2">
           <div class="flex-1">
-            <p class="text-sm text-gray-500 mb-1">Glicemia em jejum (mg/dL)</p>
+            <p class="text-sm text-gray-500 mb-1">Glicemia (mg/dL)</p>
             <input type="number" [(ngModel)]="novaGlicemia" placeholder="Ex: 95"
               class="w-full border border-gray-200 bg-gray-50 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-blue-300 transition"/>
           </div>
@@ -194,7 +203,7 @@
           </div>
         }
 
-        <p class="text-sm text-gray-400 mt-3">Normal em jejum: abaixo de 100 mg/dL</p>
+        <p class="text-sm text-gray-400 mt-3">Normal: &lt;100 mg/dL (jejum) · &lt;140 mg/dL (sem jejum)</p>
       </div>
     </div>
 

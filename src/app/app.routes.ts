@@ -35,7 +35,7 @@ export const routes: Routes = [
   { path: 'login',              component: LoginComponent },
   { path: 'termos',             component: TermosComponent },
   { path: 'demo',               component: DemoComponent },
-  { path: 'painel-enfermeira',  component: PainelEnfermeiraComponent },
+  { path: 'painel-enfermeira',  component: PainelEnfermeiraComponent, canActivate: [authGuard] },
 
   // Rotas protegidas
   { path: '',                  component: HomeComponent,             canActivate: [authGuard] },
