@@ -5,6 +5,7 @@ import { RouterModule } from '@angular/router';
 import { Auth, authState } from '@angular/fire/auth';
 import { EnfermeiraService, PacienteReal } from '../../core/services/enfermeira.service';
 import { filter, take } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 type Aba = 'resumo' | 'pacientes' | 'detalhe' | 'exportar';
 type Tela = 'carregando' | 'login' | 'onboarding' | 'painel';
@@ -42,6 +43,7 @@ export class PainelEnfermeiraComponent implements OnInit {
   tela: Tela = 'carregando';
   aba: Aba = 'resumo';
   erroMsg = '';
+  readonly dadosReais = environment.dadosReaisPainel;
 
   // Onboarding
   codigoEquipe    = '';

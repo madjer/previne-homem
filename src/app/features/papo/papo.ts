@@ -12,6 +12,7 @@ interface Episodio {
   descricao: string;
   transcricao: string;
   fonte: string;
+  revisadoEm?: string;
 }
 
 @Component({

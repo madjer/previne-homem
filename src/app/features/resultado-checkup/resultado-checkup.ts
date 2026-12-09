@@ -15,6 +15,7 @@ interface PressaoMedicao {
 interface Medicao {
   data: string;
   valor: number;
+  jejum?: boolean;
 }
 
 interface HumorMedicao {
@@ -56,6 +57,7 @@ export class ResultadoCheckupComponent implements OnInit {
   novaDiastolica: number | undefined;
   novoPeso: number | undefined;
   novaGlicemia: number | undefined;
+  novaGlicemiaJejum = true;
 
   humorOpcoes = [
     { nivel: 1, emoji: '😞', label: 'Mal' },
@@ -111,10 +113,17 @@ export class ResultadoCheckupComponent implements OnInit {
     };
   }
 
-  classificarGlicemia(v: number): { label: string; cor: string; aviso?: string } {
-    if (v < 70)   return { label: 'Valor abaixo do esperado', cor: 'text-blue-700', aviso: 'Se estiver com tremor, suor frio ou confusão, trate agora e procure atendimento.' };
-    if (v < 100)  return { label: 'Valor dentro do esperado (jejum)', cor: 'text-blue-500' };
-    return { label: 'Valor acima do esperado — converse com a UBS', cor: 'text-orange-600' };
+  classificarGlicemia(v: number, jejum = true): { label: string; cor: string; aviso?: string } {
+    if (v < 70) return { label: 'Valor abaixo do esperado', cor: 'text-blue-700', aviso: 'Se estiver com tremor, suor frio ou confusão, trate agora e procure atendimento.' };
+    if (jejum) {
+      if (v < 100) return { label: 'Normal (jejum)', cor: 'text-blue-500' };
+      if (v < 126) return { label: 'Atenção: pré-diabetes — converse com a UBS', cor: 'text-orange-600' };
+      return { label: 'Acima do esperado em jejum — procure a UBS', cor: 'text-red-600' };
+    } else {
+      if (v < 140) return { label: 'Normal (sem jejum)', cor: 'text-blue-500' };
+      if (v < 200) return { label: 'Atenção: valor elevado sem jejum — converse com a UBS', cor: 'text-orange-600' };
+      return { label: 'Muito elevado sem jejum — procure a UBS', cor: 'text-red-600' };
+    }
   }
 
   private get pesoBase(): number {
@@ -158,11 +167,12 @@ export class ResultadoCheckupComponent implements OnInit {
 
   registrarGlicemia() {
     if (!this.novaGlicemia) return;
-    const m: Medicao = { data: new Date().toISOString(), valor: this.novaGlicemia };
+    const m: Medicao = { data: new Date().toISOString(), valor: this.novaGlicemia, jejum: this.novaGlicemiaJejum };
     this.glicemias.unshift(m);
     if (this.glicemias.length > 10) this.glicemias = this.glicemias.slice(0, 10);
     localStorage.setItem('resultado_glicemias', JSON.stringify(this.glicemias));
     this.novaGlicemia = undefined;
+    this.novaGlicemiaJejum = true;
   }
 
   registrarHumor(nivel: number) {

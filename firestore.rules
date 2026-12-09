@@ -15,6 +15,9 @@ service cloud.firestore {
     // ── Usuários ─────────────────────────────────────────────────────────────
     match /usuarios/{uid} {
       // Usuário acessa os próprios dados
+      // TODO (pós-Blaze): bloquear escrita de role/equipeId aqui e migrar para
+      // Custom Claims via Admin SDK (scripts/set-claims.js). Enquanto o plano for Spark,
+      // registrarProfissional() grava esses campos diretamente.
       allow read, write: if request.auth != null && request.auth.uid == uid;
 
       // Profissional lê pacientes que consentiram com a mesma equipe
@@ -32,14 +35,24 @@ service cloud.firestore {
       // Profissional da equipe lê
       allow read: if isProfissional() && equipeIdDoProfissional() == equipeId;
 
-      // Qualquer autenticado cria (primeiro registro da equipe)
+      // Qualquer autenticado cria (primeiro registro — role ainda não está protegido por claim)
       allow create: if request.auth != null;
 
-      // Profissional da equipe atualiza tudo;
-      // pacientes podem atualizar apenas o array pacientesUids (consentimento)
+      // Profissional da equipe atualiza; paciente pode alterar APENAS seu próprio uid em pacientesUids
       allow update: if request.auth != null && (
         (isProfissional() && equipeIdDoProfissional() == equipeId) ||
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pacientesUids'])
+        (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pacientesUids']) &&
+          (
+            // Adicionar somente o próprio uid
+            (request.resource.data.pacientesUids.hasAll(resource.data.pacientesUids) &&
+             request.resource.data.pacientesUids.removeAll(resource.data.pacientesUids).hasOnly([request.auth.uid]))
+            ||
+            // Remover somente o próprio uid
+            (resource.data.pacientesUids.hasAll(request.resource.data.pacientesUids) &&
+             resource.data.pacientesUids.removeAll(request.resource.data.pacientesUids).hasOnly([request.auth.uid]))
+          )
+        )
       );
 
       // Auditoria: profissional da equipe cria e lê

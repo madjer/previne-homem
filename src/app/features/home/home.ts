@@ -38,13 +38,23 @@ const CRISE_KEYWORDS = [
   'suicídio', 'suicidio', 'me matar', 'quero morrer', 'não aguento mais',
   'nao aguento mais', 'acabar com tudo', 'sem saída', 'sem saida',
   'dor no peito', 'falta de ar', 'desmaio', 'fraqueza de um lado',
-  'fala enrolada',
+  'fala enrolada', 'me cortar', 'quero sumir',
+];
+
+const VIOLENCIA_KEYWORDS = [
+  'violência', 'violencia', 'me bate', 'me agride', 'estou sendo agredido',
+  'estou sendo agredida', 'meu pai me bate', 'parceiro me bate', 'parceira me bate',
 ];
 
 const CRISE_RESPONSE =
   'Isso pode ser urgente. Por favor, ligue para o SAMU 192 (emergências médicas) ' +
   'ou para o CVV 188 (apoio emocional, 24 horas, gratuito) ' +
   'ou procure a UBS ou UPA mais próxima agora.';
+
+const VIOLENCIA_RESPONSE =
+  'Situações de violência precisam de atenção especializada. ' +
+  'Ligue para o Disque 100 (gratuito, 24h) ou para a Polícia (190). ' +
+  'Na UBS, você pode ser atendido com sigilo.';
 
 @Component({
   standalone: true,
@@ -251,11 +261,10 @@ Perfil do usuário:
   }
 
   private async chamarChat(textoUsuario: string): Promise<string> {
-    if (CRISE_KEYWORDS.some(k => textoUsuario.toLowerCase().includes(k))) {
-      return CRISE_RESPONSE;
-    }
+    const lower = textoUsuario.toLowerCase();
+    if (VIOLENCIA_KEYWORDS.some(k => lower.includes(k))) return VIOLENCIA_RESPONSE;
+    if (CRISE_KEYWORDS.some(k => lower.includes(k))) return CRISE_RESPONSE;
 
-    const systemPrompt = this.buildSystemPrompt();
     const firstUser = this.mensagens.findIndex(m => m.role === 'user');
     const contents = this.mensagens.slice(firstUser).map(m => ({
       role: m.role,
@@ -263,10 +272,10 @@ Perfil do usuário:
     }));
 
     try {
-      const fn = httpsCallable<{ contents: any[]; systemPrompt: string }, { text: string }>(
+      const fn = httpsCallable<{ contents: any[] }, { text: string }>(
         this.functions, 'chatGemini'
       );
-      const result = await fn({ contents, systemPrompt });
+      const result = await fn({ contents });
       return result.data.text || 'Não foi possível obter uma resposta.';
     } catch {
       return 'O assistente de saúde está temporariamente indisponível. Em breve voltará a funcionar. Enquanto isso, utilize as outras seções do app: Alertas, Check-up e Minha UBS.';

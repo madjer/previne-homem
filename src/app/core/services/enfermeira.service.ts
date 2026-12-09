@@ -4,6 +4,8 @@ import {
   Firestore, doc, getDoc, setDoc, addDoc, collection,
   arrayUnion, arrayRemove,
 } from '@angular/fire/firestore';
+import { environment } from '../../../environments/environment';
+import { DEMO_PERFIS } from './demo.service';
 
 export interface Convite {
   codigo: string;
@@ -139,6 +141,10 @@ export class EnfermeiraService {
   }
 
   async getPacientes(equipeId: string): Promise<PacienteReal[]> {
+    if (!environment.dadosReaisPainel) {
+      return this.demoPacientes();
+    }
+
     const equipe = await this.getEquipe(equipeId);
     if (!equipe || !equipe.pacientesUids?.length) return [];
 
@@ -169,6 +175,29 @@ export class EnfermeiraService {
 
     await this.registrarAuditoria(equipeId, 'listagem_pacientes', pacientes.length);
     return pacientes;
+  }
+
+  private demoPacientes(): PacienteReal[] {
+    return DEMO_PERFIS.map(dp => {
+      const p = dp.perfil;
+      const idade = this.calcularIdade(p.dataNascimento);
+      return {
+        uid: p.uid,
+        nome: dp.nome + ' (demonstração)',
+        email: '',
+        idade,
+        dataNascimento: p.dataNascimento,
+        hipertenso: p.hipertenso,
+        diabetico: p.diabetico,
+        tabagista: p.tabagismo === 'fumante' ? 'sim' : 'nao',
+        sedentario: p.atividadeFisica === 'sedentario' ? 'sim' : 'nao',
+        depressaoAnsiedade: undefined,
+        peso: undefined,
+        altura: undefined,
+        municipio: p.municipio,
+        consentimento: { equipeId: 'demo', ativo: true, dataConsentimento: new Date().toISOString() },
+      };
+    });
   }
 
   async consentir(ativo: boolean): Promise<void> {
