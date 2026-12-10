@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  dadosReaisPainel: false,
   firebase: {
     apiKey: "YOUR_API_KEY",
     authDomain: "YOUR_PROJECT.firebaseapp.com",
