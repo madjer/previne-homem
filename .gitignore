@@ -52,3 +52,9 @@ Thumbs.db
 # Cloud Functions
 functions/node_modules/
 functions/lib/
+
+# Service accounts nunca no repo
+*service-account*.json
+*-sa.json
+firebase-debug.log
+firestore-debug.log
