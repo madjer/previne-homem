@@ -1,6 +1,6 @@
 // Testes das regras do Firestore (emulador). Rodar: npm run test:rules
 const { initializeTestEnvironment, assertFails, assertSucceeds } = require('@firebase/rules-unit-testing');
-const { doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove } = require('firebase/firestore');
+const { doc, collection, getDocs, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove } = require('firebase/firestore');
 const fs = require('fs');
 const path = require('path');
 
@@ -115,6 +115,14 @@ describe('auditoria e convites', () => {
     await assertSucceeds(setDoc(doc(prof(), 'convites/ABC'), c));
     await assertFails(setDoc(doc(comum(), 'convites/DEF'), { ...c, criadoPor: 'comum' }));
     await assertFails(setDoc(doc(prof('y'), 'convites/GHI'), c));
+  });
+  it('comum lê um convite pelo código (get) → permitido; lista convites → negado', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'convites/ABC'), { equipeId: 'x', criadoPor: 'prof', usado: false });
+    });
+    await assertSucceeds(getDoc(doc(comum(), 'convites/ABC')));
+    await assertFails(getDocs(collection(comum(), 'convites')));
+    await assertFails(getDocs(collection(prof(), 'convites')));
   });
   it('autenticado marca convite como usado', async () => {
     await env.withSecurityRulesDisabled(async (ctx) => {

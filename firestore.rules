@@ -81,8 +81,10 @@ service cloud.firestore {
 
     // ── Convites ──────────────────────────────────────────────────────────────
     match /convites/{codigo} {
-      // Qualquer autenticado pode ler (para validar antes de usar)
-      allow read: if request.auth != null;
+      // Qualquer autenticado pode ler UM convite pelo código (validar antes de usar),
+      // mas ninguém pode listar a coleção (impede enumerar códigos)
+      allow get: if request.auth != null;
+      allow list: if false;
 
       // Apenas profissional pode criar convite para a própria equipe
       allow create: if isProfissional()
