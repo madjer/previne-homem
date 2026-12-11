@@ -3,6 +3,7 @@
   "perguntas": [
     {
       "id": 1,
+      "revisadoEm": "2026-12",
       "eixo": "Saúde Sexual e Reprodutiva",
       "afirmacao": "O teste rápido de HIV na UBS exige jejum de 8 horas.",
       "verdadeiro": false,
@@ -11,6 +12,7 @@
     },
     {
       "id": 2,
+      "revisadoEm": "2026-12",
       "eixo": "Saúde Sexual e Reprodutiva",
       "afirmacao": "A PrEP (profilaxia pré-exposição) é gratuita no SUS para populações com maior risco de HIV.",
       "verdadeiro": true,
@@ -19,6 +21,7 @@
     },
     {
       "id": 3,
+      "revisadoEm": "2026-12",
       "eixo": "Saúde Sexual e Reprodutiva",
       "afirmacao": "A PEP (profilaxia pós-exposição) pode ser iniciada até 7 dias após o risco de HIV.",
       "verdadeiro": false,
@@ -27,6 +30,7 @@
     },
     {
       "id": 4,
+      "revisadoEm": "2026-12",
       "eixo": "Saúde Sexual e Reprodutiva",
       "afirmacao": "A vasectomia é o único método contraceptivo disponível gratuitamente para homens no SUS.",
       "verdadeiro": false,
@@ -35,6 +39,7 @@
     },
     {
       "id": 5,
+      "revisadoEm": "2026-12",
       "eixo": "Prevenção de Violências e Acidentes",
       "afirmacao": "No Brasil, beber uma única dose de álcool e dirigir é permitido por lei desde que o bafômetro registre abaixo de 0,34 mg/L.",
       "verdadeiro": false,
@@ -43,6 +48,7 @@
     },
     {
       "id": 6,
+      "revisadoEm": "2026-12",
       "eixo": "Prevenção de Violências e Acidentes",
       "afirmacao": "Homens morrem em acidentes de trânsito em maior proporção do que mulheres no Brasil.",
       "verdadeiro": true,
@@ -51,6 +57,7 @@
     },
     {
       "id": 7,
+      "revisadoEm": "2026-12",
       "eixo": "Prevenção de Violências e Acidentes",
       "afirmacao": "O uso de EPI (Equipamento de Proteção Individual) no trabalho é obrigação do trabalhador, não do empregador.",
       "verdadeiro": false,
@@ -59,6 +66,7 @@
     },
     {
       "id": 8,
+      "revisadoEm": "2026-12",
       "eixo": "Prevenção de Violências e Acidentes",
       "afirmacao": "A dependência de álcool e drogas é classificada como doença pela OMS e tem tratamento gratuito no SUS.",
       "verdadeiro": true,
@@ -67,6 +75,7 @@
     },
     {
       "id": 9,
+      "revisadoEm": "2026-12",
       "eixo": "Acesso e Acolhimento",
       "afirmacao": "Para se consultar na UBS pela primeira vez, é obrigatório apresentar comprovante de residência.",
       "verdadeiro": false,
@@ -75,6 +84,7 @@
     },
     {
       "id": 10,
+      "revisadoEm": "2026-12",
       "eixo": "Acesso e Acolhimento",
       "afirmacao": "O SUS oferece vacinação gratuita contra influenza (gripe) para homens com mais de 60 anos.",
       "verdadeiro": true,
@@ -83,6 +93,7 @@
     },
     {
       "id": 11,
+      "revisadoEm": "2026-12",
       "eixo": "Acesso e Acolhimento",
       "afirmacao": "A UBS apenas atende urgências; para acompanhamento de doenças crônicas é necessário ir a um hospital.",
       "verdadeiro": false,
@@ -91,6 +102,7 @@
     },
     {
       "id": 12,
+      "revisadoEm": "2026-12",
       "eixo": "Acesso e Acolhimento",
       "afirmacao": "O SAMU (Serviço de Atendimento Móvel de Urgência) é gratuito e deve ser acionado pelo número 192.",
       "verdadeiro": true,
@@ -99,6 +111,7 @@
     },
     {
       "id": 13,
+      "revisadoEm": "2026-12",
       "eixo": "Paternidade e Cuidado",
       "afirmacao": "O Pré-Natal do Parceiro é uma consulta separada, exclusiva para o homem, e é gratuita na UBS.",
       "verdadeiro": true,
@@ -107,6 +120,7 @@
     },
     {
       "id": 14,
+      "revisadoEm": "2026-12",
       "eixo": "Paternidade e Cuidado",
       "afirmacao": "A licença-paternidade no Brasil é de apenas 5 dias para todos os trabalhadores.",
       "verdadeiro": false,
@@ -115,6 +129,7 @@
     },
     {
       "id": 15,
+      "revisadoEm": "2026-12",
       "eixo": "Paternidade e Cuidado",
       "afirmacao": "O homem que participa ativamente do pré-natal tem menor risco de desenvolver depressão pós-parto.",
       "verdadeiro": true,
@@ -123,6 +138,7 @@
     },
     {
       "id": 16,
+      "revisadoEm": "2026-12",
       "eixo": "Paternidade e Cuidado",
       "afirmacao": "O aleitamento materno exclusivo até os 6 meses beneficia apenas a saúde da mãe.",
       "verdadeiro": false,
@@ -131,6 +147,7 @@
     },
     {
       "id": 17,
+      "revisadoEm": "2026-12",
       "eixo": "Saúde Sexual e Reprodutiva",
       "afirmacao": "A camisinha masculina protege contra HIV, sífilis, gonorreia, herpes e HPV.",
       "verdadeiro": true,
@@ -139,6 +156,7 @@
     },
     {
       "id": 18,
+      "revisadoEm": "2026-12",
       "eixo": "Prevenção de Violências e Acidentes",
       "afirmacao": "O CVV (Centro de Valorização da Vida) atende ligações 24 horas pelo número 188 e o serviço é gratuito.",
       "verdadeiro": true,
@@ -147,6 +165,7 @@
     },
     {
       "id": 19,
+      "revisadoEm": "2026-12",
       "eixo": "Acesso e Acolhimento",
       "afirmacao": "Homens têm taxa de mortalidade por causas evitáveis significativamente maior que mulheres no Brasil.",
       "verdadeiro": true,
@@ -155,6 +174,7 @@
     },
     {
       "id": 20,
+      "revisadoEm": "2026-12",
       "eixo": "Paternidade e Cuidado",
       "afirmacao": "O homem que é parceiro de uma gestante pode solicitar exame de HIV na UBS gratuitamente.",
       "verdadeiro": true,

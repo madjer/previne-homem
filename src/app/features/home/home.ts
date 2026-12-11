@@ -8,7 +8,8 @@ import { FormsModule } from '@angular/forms';
 import { GamificationService } from '../../core/services/gamification';
 import { PerfilService } from '../../core/services/perfil.service';
 import { AcompanhamentoService } from '../../core/services/acompanhamento.service';
-import QUIZ_DATA from '../../shared/data/quiz.json';
+import QUIZ_DATA from '../../shared/data/quiz.json';
+import { respostaDeCrise } from '../../shared/utils/crise';
 
 interface QuizPergunta {
   id: number;
@@ -33,28 +34,6 @@ Regras de comportamento:
 - Nunca faça diagnósticos médicos. Se o usuário relatar sintomas graves, oriente-o a buscar atendimento imediato na UBS ou pronto-socorro.
 - Encoraje o usuário a comparecer às consultas preventivas e a manter seu perfil atualizado no aplicativo.
 - Seja objetivo e responda em no máximo 3 a 4 parágrafos curtos.`;
-
-const CRISE_KEYWORDS = [
-  'suicídio', 'suicidio', 'me matar', 'quero morrer', 'não aguento mais',
-  'nao aguento mais', 'acabar com tudo', 'sem saída', 'sem saida',
-  'dor no peito', 'falta de ar', 'desmaio', 'fraqueza de um lado',
-  'fala enrolada', 'me cortar', 'quero sumir',
-];
-
-const VIOLENCIA_KEYWORDS = [
-  'violência', 'violencia', 'me bate', 'me agride', 'estou sendo agredido',
-  'estou sendo agredida', 'meu pai me bate', 'parceiro me bate', 'parceira me bate',
-];
-
-const CRISE_RESPONSE =
-  'Isso pode ser urgente. Por favor, ligue para o SAMU 192 (emergências médicas) ' +
-  'ou para o CVV 188 (apoio emocional, 24 horas, gratuito) ' +
-  'ou procure a UBS ou UPA mais próxima agora.';
-
-const VIOLENCIA_RESPONSE =
-  'Situações de violência precisam de atenção especializada. ' +
-  'Ligue para o Disque 100 (gratuito, 24h) ou para a Polícia (190). ' +
-  'Na UBS, você pode ser atendido com sigilo.';
 
 @Component({
   standalone: true,
@@ -261,9 +240,8 @@ Perfil do usuário:
   }
 
   private async chamarChat(textoUsuario: string): Promise<string> {
-    const lower = textoUsuario.toLowerCase();
-    if (VIOLENCIA_KEYWORDS.some(k => lower.includes(k))) return VIOLENCIA_RESPONSE;
-    if (CRISE_KEYWORDS.some(k => lower.includes(k))) return CRISE_RESPONSE;
+    const crise = respostaDeCrise(textoUsuario);
+    if (crise) return crise;
 
     const firstUser = this.mensagens.findIndex(m => m.role === 'user');
     const contents = this.mensagens.slice(firstUser).map(m => ({

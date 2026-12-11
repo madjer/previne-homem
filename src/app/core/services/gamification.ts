@@ -4,6 +4,11 @@ import { Firestore, doc, getDoc, setDoc, collection, getDocs } from '@angular/fi
 import { HistoricoService } from './historico.service';
 import { DemoService } from './demo.service';
 
+/** Pontos que ainda cabem no teto diário. */
+export function calcularValorEfetivo(valor: number, capHoje: number, tetoDiario: number): number {
+  return Math.max(0, Math.min(valor, tetoDiario - capHoje));
+}
+
 @Injectable({ providedIn: 'root' })
 export class GamificationService {
   private readonly KEY = 'previne_homem_pontos';
@@ -48,7 +53,7 @@ export class GamificationService {
       return;
     }
 
-    const valorEfetivo = Math.min(valor, this.DAILY_CAP - capHoje);
+    const valorEfetivo = calcularValorEfetivo(valor, capHoje, this.DAILY_CAP);
     const novoTotal = this.pontos + valorEfetivo;
 
     localStorage.setItem(this.KEY, String(novoTotal));

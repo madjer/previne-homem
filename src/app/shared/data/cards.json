@@ -10,11 +10,11 @@
       "corBg": "#fdf2f8",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "O parceiro pode e deve participar das consultas pré-natais. Sua presença reduz ansiedade da gestante e fortalece o vínculo com o bebê." },
-        { "id": 2, "texto": "O Pré-Natal do Parceiro é gratuito na UBS e inclui exames de ISTs, pressão e orientações sobre a chegada do bebê." },
-        { "id": 3, "texto": "Pais que acompanham o pré-natal têm filhos com melhor desenvolvimento emocional nos primeiros anos de vida." },
-        { "id": 4, "texto": "No pré-natal, o parceiro pode fazer teste rápido de HIV, sífilis e hepatite B gratuitamente." },
-        { "id": 5, "texto": "Participe das consultas, das escolhas do nome, da preparação do quarto. Estar presente desde o início faz diferença." }
+        { "id": 1, "texto": "O parceiro pode e deve participar das consultas pré-natais. Sua presença reduz ansiedade da gestante e fortalece o vínculo com o bebê.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "O Pré-Natal do Parceiro é gratuito na UBS e inclui exames de ISTs, pressão e orientações sobre a chegada do bebê.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Pais que acompanham o pré-natal têm filhos com melhor desenvolvimento emocional nos primeiros anos de vida.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "No pré-natal, o parceiro pode fazer teste rápido de HIV, sífilis e hepatite B gratuitamente.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "Participe das consultas, das escolhas do nome, da preparação do quarto. Estar presente desde o início faz diferença.", "revisadoEm": "2026-12" }
       ],
       "fonte": "Ministério da Saúde — Programa Pré-Natal do Parceiro, 2016"
     },
@@ -27,11 +27,11 @@
       "corBg": "#eff6ff",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "Vasectomia é simples, ambulatorial e dura cerca de 20 minutos. Eficácia de 99,9%." },
-        { "id": 2, "texto": "O SUS oferece vasectomia gratuita a homens com 25 anos ou mais, ou que já têm 2 filhos vivos." },
-        { "id": 3, "texto": "A vasectomia não afeta a libido, a ereção nem a produção de testosterona. Só impede a passagem de espermatozoides." },
-        { "id": 4, "texto": "Não funciona imediatamente: use outro método por 3 meses e confirme com espermograma." },
-        { "id": 5, "texto": "Arrependimento é mais comum em homens jovens sem filhos. A reversão existe, mas não é garantida." }
+        { "id": 1, "texto": "Vasectomia é simples, ambulatorial e dura cerca de 20 minutos. Eficácia de 99,9%.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "O SUS oferece vasectomia gratuita a homens com 25 anos ou mais, ou que já têm 2 filhos vivos.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "A vasectomia não afeta a libido, a ereção nem a produção de testosterona. Só impede a passagem de espermatozoides.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "Não funciona imediatamente: use outro método por 3 meses e confirme com espermograma.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "Arrependimento é mais comum em homens jovens sem filhos. A reversão existe, mas não é garantida.", "revisadoEm": "2026-12" }
       ],
       "fonte": "Lei nº 9.263/1996 — Planejamento Familiar; MS, Nota Técnica 2022"
     },
@@ -44,11 +44,11 @@
       "corBg": "#f5f3ff",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "HIV, sífilis, hepatite B e C têm teste rápido gratuito na UBS — resultado em 30 minutos, sem jejum." },
-        { "id": 2, "texto": "Você pode pedir o teste mesmo sem sintomas. Diagnóstico precoce significa tratamento mais eficaz." },
-        { "id": 3, "texto": "Homens gays, bissexuais, usuários de drogas injetáveis e parceiros de pessoas com HIV são prioridade para o teste." },
-        { "id": 4, "texto": "Resultado reagente não é sentença: com tratamento, pessoas com HIV têm vida longa e saudável." },
-        { "id": 5, "texto": "PEP (profilaxia de emergência) deve ser iniciada em até 72h após risco de HIV. Procure a UBS ou UPA imediatamente." }
+        { "id": 1, "texto": "HIV, sífilis, hepatite B e C têm teste rápido gratuito na UBS — resultado em 30 minutos, sem jejum.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "Você pode pedir o teste mesmo sem sintomas. Diagnóstico precoce significa tratamento mais eficaz.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Homens gays, bissexuais, usuários de drogas injetáveis e parceiros de pessoas com HIV são prioridade para o teste.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "Resultado reagente não é sentença: com tratamento, pessoas com HIV têm vida longa e saudável.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "PEP (profilaxia de emergência) deve ser iniciada em até 72h após risco de HIV. Procure a UBS ou UPA imediatamente.", "revisadoEm": "2026-12" }
       ],
       "fonte": "PCDT HIV — Ministério da Saúde, 2022"
     },
@@ -61,11 +61,11 @@
       "corBg": "#ecfeff",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "PrEP é um comprimido diário que reduz em até 99% o risco de HIV em pessoas com alto risco." },
-        { "id": 2, "texto": "PrEP é gratuita no SUS para homens gays, travestis, profissionais do sexo e parceiros de pessoas com HIV." },
-        { "id": 3, "texto": "PEP é usada depois de um risco: sexo sem camisinha ou violência sexual. Procure o serviço em até 72h." },
-        { "id": 4, "texto": "PEP e PrEP não protegem contra sífilis, gonorreia ou herpes. Use camisinha junto para proteção completa." },
-        { "id": 5, "texto": "Interesse em PrEP? Vá à UBS e peça avaliação. O médico verifica se é indicado para o seu caso." }
+        { "id": 1, "texto": "PrEP é um comprimido diário que reduz em até 99% o risco de HIV em pessoas com alto risco.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "PrEP é gratuita no SUS para homens gays, travestis, profissionais do sexo e parceiros de pessoas com HIV.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "PEP é usada depois de um risco: sexo sem camisinha ou violência sexual. Procure o serviço em até 72h.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "PEP e PrEP não protegem contra sífilis, gonorreia ou herpes. Use camisinha junto para proteção completa.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "Interesse em PrEP? Vá à UBS e peça avaliação. O médico verifica se é indicado para o seu caso.", "revisadoEm": "2026-12" }
       ],
       "fonte": "PCDT PrEP e PEP — Ministério da Saúde, 2022"
     },
@@ -78,11 +78,11 @@
       "corBg": "#fef2f2",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "No Brasil, qualquer quantidade de álcool no sangue é proibida para dirigir. Zero é zero." },
-        { "id": 2, "texto": "O fígado metaboliza aproximadamente 1 dose padrão por hora. Café e banho frio não aceleram isso." },
-        { "id": 3, "texto": "Homens morrem 3x mais em acidentes de trânsito do que mulheres. Álcool está em 60% dos casos fatais." },
-        { "id": 4, "texto": "Use app de carona, beba em casa ou escale um motorista sóbrio antes de beber fora de casa." },
-        { "id": 5, "texto": "Blitz da lei seca pode resultar em multa, suspensão da CNH e até prisão em flagrante." }
+        { "id": 1, "texto": "No Brasil, qualquer quantidade de álcool no sangue é proibida para dirigir. Zero é zero.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "O fígado metaboliza aproximadamente 1 dose padrão por hora. Café e banho frio não aceleram isso.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Homens morrem 3x mais em acidentes de trânsito do que mulheres. Álcool está em 60% dos casos fatais.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "Use app de carona, beba em casa ou escale um motorista sóbrio antes de beber fora de casa.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "Blitz da lei seca pode resultar em multa, suspensão da CNH e até prisão em flagrante.", "revisadoEm": "2026-12" }
       ],
       "fonte": "Lei nº 12.760/2012 — Lei Seca; Denatran, dados 2024"
     },
@@ -95,11 +95,11 @@
       "corBg": "#fffbeb",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "Acidentes de trabalho tiram a vida de mais de 2.500 homens por ano no Brasil. A maioria é evitável." },
-        { "id": 2, "texto": "EPI (Equipamento de Proteção Individual) é obrigação do empregador fornecer e do trabalhador usar." },
-        { "id": 3, "texto": "Ruído acima de 85 dB causa surdez progressiva e permanente. Proteja seus ouvidos antes que seja tarde." },
-        { "id": 4, "texto": "Lombalgias (dores nas costas) são a segunda causa de afastamento no Brasil. Aprenda a postura correta." },
-        { "id": 5, "texto": "Acidente no trabalho: registre na empresa, busque atendimento e comunique ao INSS. São seus direitos." }
+        { "id": 1, "texto": "Acidentes de trabalho tiram a vida de mais de 2.500 homens por ano no Brasil. A maioria é evitável.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "EPI (Equipamento de Proteção Individual) é obrigação do empregador fornecer e do trabalhador usar.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Ruído acima de 85 dB causa surdez progressiva e permanente. Proteja seus ouvidos antes que seja tarde.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "Lombalgias (dores nas costas) são a segunda causa de afastamento no Brasil. Aprenda a postura correta.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "Acidente no trabalho: registre na empresa, busque atendimento e comunique ao INSS. São seus direitos.", "revisadoEm": "2026-12" }
       ],
       "fonte": "CLT — Normas Regulamentadoras; Smartlab/MTE, 2024"
     },
@@ -113,10 +113,10 @@
       "pontos": 10,
       "cards": [
         { "id": 1, "texto": "Cerca de 9 em cada 10 pessoas assassinadas no Brasil são homens (Atlas da Violência, Ipea).", "revisadoEm": "2026-12" },
-        { "id": 2, "texto": "Violência doméstica acontece com homens também. Se você sofre agressão, pode registrar boletim de ocorrência." },
-        { "id": 3, "texto": "Bullying e humilhação constante no trabalho configuram assédio moral. Você tem direito de denunciar." },
-        { "id": 4, "texto": "Dependência de álcool e drogas é uma doença, não fraqueza. O CAPS AD oferece tratamento gratuito." },
-        { "id": 5, "texto": "Buscar ajuda é coragem, não fraqueza. CVV: 188 (24h, gratuito). CAPS: acesso gratuito na sua cidade." }
+        { "id": 2, "texto": "Violência doméstica acontece com homens também. Se você sofre agressão, pode registrar boletim de ocorrência.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Bullying e humilhação constante no trabalho configuram assédio moral. Você tem direito de denunciar.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "Dependência de álcool e drogas é uma doença, não fraqueza. O CAPS AD oferece tratamento gratuito.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "Buscar ajuda é coragem, não fraqueza. CVV: 188 (24h, gratuito). CAPS: acesso gratuito na sua cidade.", "revisadoEm": "2026-12" }
       ],
       "fonte": "IPEA — Atlas da Violência 2024; Ministério da Saúde"
     },
@@ -129,11 +129,11 @@
       "corBg": "#f0fdf4",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "Para se cadastrar na UBS, leve RG e CPF. Sem documentos? A UBS ajuda a obter o Cartão SUS." },
-        { "id": 2, "texto": "Na primeira consulta, o médico de família faz avaliação geral e pede exames de rotina." },
-        { "id": 3, "texto": "Diga tudo que sente, incluindo o que parece sem importância. Detalhe ajuda no diagnóstico." },
-        { "id": 4, "texto": "A UBS acompanha você por anos: exames, vacinas, doenças crônicas, saúde mental. É seu ponto no SUS." },
-        { "id": 5, "texto": "Fora do horário da UBS, a UPA atende urgências. Para emergência com risco de vida: SAMU 192." }
+        { "id": 1, "texto": "Para se cadastrar na UBS, leve RG e CPF. Sem documentos? A UBS ajuda a obter o Cartão SUS.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "Na primeira consulta, o médico de família faz avaliação geral e pede exames de rotina.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Diga tudo que sente, incluindo o que parece sem importância. Detalhe ajuda no diagnóstico.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "A UBS acompanha você por anos: exames, vacinas, doenças crônicas, saúde mental. É seu ponto no SUS.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "Fora do horário da UBS, a UPA atende urgências. Para emergência com risco de vida: SAMU 192.", "revisadoEm": "2026-12" }
       ],
       "fonte": "Ministério da Saúde — Guia do SUS, 2023; Política Nacional de Atenção Básica (PNAB)"
     }

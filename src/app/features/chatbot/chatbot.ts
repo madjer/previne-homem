@@ -6,34 +6,13 @@ import { Auth, authState } from '@angular/fire/auth';
 import { Functions, httpsCallable } from '@angular/fire/functions';
 import { PerfilService } from '../../core/services/perfil.service';
 import { GamificationService } from '../../core/services/gamification';
-import { Subject, takeUntil, take } from 'rxjs';
+import { Subject, takeUntil, take } from 'rxjs';
+import { respostaDeCrise } from '../../shared/utils/crise';
 
 interface Mensagem {
   role: 'user' | 'model';
   texto: string;
 }
-
-const CRISE_KEYWORDS = [
-  'suicídio', 'suicidio', 'me matar', 'quero morrer', 'não aguento mais',
-  'nao aguento mais', 'acabar com tudo', 'sem saída', 'sem saida',
-  'dor no peito', 'falta de ar', 'desmaio', 'fraqueza de um lado',
-  'fala enrolada', 'me cortar', 'quero sumir',
-];
-
-const VIOLENCIA_KEYWORDS = [
-  'violência', 'violencia', 'me bate', 'me agride', 'estou sendo agredido',
-  'estou sendo agredida', 'meu pai me bate', 'parceiro me bate', 'parceira me bate',
-];
-
-const CRISE_RESPONSE =
-  'Isso pode ser urgente. Por favor, ligue para o SAMU 192 (emergências médicas) ' +
-  'ou para o CVV 188 (apoio emocional, 24 horas, gratuito) ' +
-  'ou procure a UBS ou UPA mais próxima agora.';
-
-const VIOLENCIA_RESPONSE =
-  'Situações de violência precisam de atenção especializada. ' +
-  'Ligue para o Disque 100 (gratuito, 24h) ou para a Polícia (190). ' +
-  'Na UBS, você pode ser atendido com sigilo.';
 
 @Component({
   standalone: true,
@@ -112,9 +91,8 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
   }
 
   private async chamarChat(textoUsuario: string): Promise<string> {
-    const lower = textoUsuario.toLowerCase();
-    if (VIOLENCIA_KEYWORDS.some(k => lower.includes(k))) return VIOLENCIA_RESPONSE;
-    if (CRISE_KEYWORDS.some(k => lower.includes(k))) return CRISE_RESPONSE;
+    const crise = respostaDeCrise(textoUsuario);
+    if (crise) return crise;
 
     const firstUser = this.mensagens.findIndex(m => m.role === 'user');
     const contents = this.mensagens.slice(firstUser).map(m => ({
