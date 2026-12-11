@@ -48,3 +48,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Cloud Functions
+functions/node_modules/
+functions/lib/
