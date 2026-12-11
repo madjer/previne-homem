@@ -1,13 +1,13 @@
 {
   "calendario": "Calendário Nacional de Vacinação 2026",
-  "revisadoEm": "2026-01",
+  "revisadoEm": "2026-12",
   "fonte": "Ministério da Saúde — Programa Nacional de Imunizações (PNI)",
   "vacinas": [
     {
       "chave": "hepatite_b",
       "nome": "Hepatite B",
-      "descricao": "3 doses para quem ainda não tomou",
-      "detalhes": "Doses com intervalo de 1 e 6 meses após a primeira",
+      "descricao": "3 doses para quem não completou o esquema",
+      "detalhes": "Doses com intervalo de 1 e 6 meses após a primeira; verificar caderneta",
       "totalDoses": 3,
       "paraQuem": "todos",
       "icone": "💉",
@@ -28,10 +28,21 @@
     {
       "chave": "febre_amarela",
       "nome": "Febre Amarela",
-      "descricao": "1 dose se nunca foi vacinado",
-      "detalhes": "Dose única com validade por toda a vida",
+      "descricao": "1 dose para quem ainda não tomou (até 59 anos)",
+      "detalhes": "Dose única vitalícia; verificar se já foi vacinado antes de 2017",
       "totalDoses": 1,
-      "paraQuem": "todos",
+      "paraQuem": "todos_ate_59",
+      "icone": "💉",
+      "corBg": "bg-yellow-50",
+      "corTexto": "text-yellow-700"
+    },
+    {
+      "chave": "febre_amarela_idoso",
+      "nome": "Febre Amarela — 60 anos ou mais",
+      "descricao": "1 dose se nunca foi vacinado ou sem caderneta",
+      "detalhes": "Converse com a equipe da UBS antes de vacinar; avaliação individual de risco e benefício",
+      "totalDoses": 1,
+      "paraQuem": "febre_amarela_idoso_indicado",
       "icone": "💉",
       "corBg": "bg-yellow-50",
       "corTexto": "text-yellow-700"
@@ -39,8 +50,8 @@
     {
       "chave": "triplice_viral",
       "nome": "Tríplice Viral (SCR)",
-      "descricao": "Até 29 anos: 2 doses; 30–59 anos: 1 dose",
-      "detalhes": "Protege contra sarampo, caxumba e rubéola",
+      "descricao": "Até 29 anos: 2 doses; 30–59 anos: 1 dose (se não vacinado)",
+      "detalhes": "Protege contra sarampo, caxumba e rubéola; verificar caderneta",
       "totalDoses": null,
       "paraQuem": "todos_ate_59",
       "icone": "💉",
@@ -51,12 +62,67 @@
       "chave": "triplice_viral_profissional",
       "nome": "Tríplice Viral — Profissional de Saúde",
       "descricao": "2 doses independente da idade",
-      "detalhes": "Obrigatória para trabalhadores da saúde",
+      "detalhes": "Indicada para trabalhadores da saúde sem comprovação de imunidade",
       "totalDoses": 2,
       "paraQuem": "trabalhador_saude",
       "icone": "💉",
       "corBg": "bg-purple-50",
       "corTexto": "text-purple-700"
+    },
+    {
+      "chave": "hpv",
+      "nome": "HPV",
+      "descricao": "2 ou 3 doses para homens até 26 anos",
+      "detalhes": "Protege contra o vírus HPV; disponível no SUS para homens de 9 a 26 anos",
+      "totalDoses": null,
+      "paraQuem": "hpv_indicado",
+      "icone": "💉",
+      "corBg": "bg-green-50",
+      "corTexto": "text-green-700"
+    },
+    {
+      "chave": "pneumo_vpc20",
+      "nome": "Pneumocócica VPC20",
+      "descricao": "1 dose para 60 anos ou mais",
+      "detalhes": "Protege contra pneumonia e meningite pneumocócica; nova no calendário SUS 2024",
+      "totalDoses": 1,
+      "paraQuem": "idoso",
+      "icone": "💉",
+      "corBg": "bg-orange-50",
+      "corTexto": "text-orange-700"
+    },
+    {
+      "chave": "pneumo_vpp23",
+      "nome": "Pneumocócica VPP23",
+      "descricao": "1 dose para 60 anos ou mais",
+      "detalhes": "Pode ser aplicada sequencialmente à VPC20; converse com a equipe da UBS",
+      "totalDoses": 1,
+      "paraQuem": "idoso",
+      "icone": "💉",
+      "corBg": "bg-orange-50",
+      "corTexto": "text-orange-700"
+    },
+    {
+      "chave": "varicela",
+      "nome": "Varicela (Catapora)",
+      "descricao": "2 doses para adultos sem histórico de varicela",
+      "detalhes": "Indicada para trabalhadores da saúde sem comprovação de imunidade",
+      "totalDoses": 2,
+      "paraQuem": "varicela_adulto_indicado",
+      "icone": "💉",
+      "corBg": "bg-purple-50",
+      "corTexto": "text-purple-700"
+    },
+    {
+      "chave": "herpes_zoster",
+      "nome": "Herpes Zoster (Cobreiro)",
+      "descricao": "1 dose para 60 anos ou mais",
+      "detalhes": "Reduz risco de cobreiro e dor pós-herpética; verificar disponibilidade na UBS",
+      "totalDoses": 1,
+      "paraQuem": "varicela_idoso_indicado",
+      "icone": "💉",
+      "corBg": "bg-orange-50",
+      "corTexto": "text-orange-700"
     },
     {
       "chave": "influenza",

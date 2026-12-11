@@ -21,11 +21,17 @@ function filtrarVacinas(perfil: any): typeof VACINAS_DATA.vacinas {
   const isIdoso = idade >= 60;
 
   return VACINAS_DATA.vacinas.filter(v => {
-    if (v.paraQuem === 'todos') return true;
-    if (v.paraQuem === 'todos_ate_59') return idade < 60;
-    if (v.paraQuem === 'idoso') return isIdoso;
-    if (v.paraQuem === 'trabalhador_saude') return isTrabSaude;
-    return false;
+    switch (v.paraQuem) {
+      case 'todos':                      return true;
+      case 'todos_ate_59':               return idade < 60;
+      case 'idoso':                      return isIdoso;
+      case 'trabalhador_saude':          return isTrabSaude;
+      case 'hpv_indicado':              return idade > 0 && idade <= 26;
+      case 'febre_amarela_idoso_indicado': return isIdoso;
+      case 'varicela_adulto_indicado':   return isTrabSaude;
+      case 'varicela_idoso_indicado':    return isIdoso;
+      default:                           return false;
+    }
   });
 }
 
