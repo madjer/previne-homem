@@ -102,8 +102,8 @@ export class HomeComponent implements OnInit, OnDestroy {
           const data = await this.perfilService.obterPorUid(user.uid);
           this.perfilPreenchido = !!data;
           if (data) {
-            this.acompanhamentoService.contarAtrasados(user.uid, data).then(n => {
-              this.itensAtrasados = n;
+            this.acompanhamentoService.obter(data).then(itens => {
+              this.itensAtrasados = itens.filter(i => i.status !== 'em_dia').length;
               this.cdr.detectChanges();
             });
           }

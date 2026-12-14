@@ -1,8 +1,8 @@
 <div class="flex flex-col bg-gray-50" style="min-height: 100dvh">
 
   <!-- Header -->
-  <div class="bg-blue-900 text-white px-5 pt-12 pb-4 flex-shrink-0"
-    style="background: linear-gradient(160deg, #0c1a2e 0%, #1e3a5f 60%, #1565c0 100%)">
+  <div class="text-white px-5 pt-12 pb-4 flex-shrink-0"
+    style="background: linear-gradient(160deg, #1565c0 0%, #1976d2 50%, #42a5f5 100%)">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3">
         <!-- Avatar -->
@@ -45,21 +45,26 @@
 
   @if (!isLoading) {
 
-    <!-- Banner itens atrasados -->
+    <!-- Card pendências -->
     @if (perfilPreenchido && itensAtrasados > 0) {
-      <a routerLink="/acompanhamento"
-        class="flex items-center gap-3 mx-4 mt-3 px-4 py-3 rounded-2xl bg-red-50 border border-red-100 active:scale-98 transition">
-        <span class="text-xl flex-shrink-0">⚠️</span>
-        <div class="flex-1 min-w-0">
-          <p class="text-sm font-semibold text-red-700">
-            {{ itensAtrasados }} {{ itensAtrasados === 1 ? 'item atrasado' : 'itens atrasados' }} no acompanhamento
-          </p>
-          <p class="text-sm text-red-400">Toque para registrar</p>
+      <div class="mx-4 mt-3 bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden">
+        <div class="bg-orange-50 px-4 py-2 flex items-center gap-2">
+          <span class="text-base">📋</span>
+          <span class="text-xs font-semibold text-orange-700">Pendências no acompanhamento</span>
         </div>
-        <svg class="w-4 h-4 text-red-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
-        </svg>
-      </a>
+        <div class="px-4 py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-gray-800">
+              {{ itensAtrasados }} {{ itensAtrasados === 1 ? 'item para registrar' : 'itens para registrar' }}
+            </p>
+            <p class="text-xs text-gray-500 mt-0.5">Pressão, glicemia, vacinas e mais</p>
+          </div>
+          <a routerLink="/acompanhamento"
+            class="flex-shrink-0 bg-orange-500 text-white text-xs font-bold px-3 py-2 rounded-xl active:scale-95 transition">
+            Registrar
+          </a>
+        </div>
+      </div>
     }
 
     <!-- CTA: preencher perfil -->
