@@ -28,4 +28,6 @@ export interface Perfil {
   trabalhadorSaude?: 'sim' | 'nao' | 'prefNaoInformar';
   ocupacao?: string;
   paiParceiroGestante?: 'sim' | 'nao' | 'prefNaoInformar';
+  grupoPrioritarioHPV?: 'sim' | 'nao' | 'prefNaoInformar';
+  acamadoInstitucionalizado?: 'sim' | 'nao' | 'prefNaoInformar';
 }
