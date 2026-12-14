@@ -16,7 +16,7 @@
   </div>
 
   <!-- Chat -->
-  <div class="flex-1 overflow-y-auto px-4 py-4 space-y-4" style="padding-bottom: 90px">
+  <div class="flex-1 overflow-y-auto px-4 py-4 space-y-4" style="padding-bottom: 140px">
 
     @for (msg of mensagens; track $index) {
 
@@ -62,8 +62,8 @@
     <div #chatFim></div>
   </div>
 
-  <!-- Input fixo no rodapé -->
-  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-4 py-3">
+  <!-- Input fixo no rodapé (acima da nav bar ~64px) -->
+  <div class="fixed left-0 right-0 bg-white border-t border-gray-100 px-4 py-3" style="bottom: 64px">
     <div class="flex gap-2 items-end max-w-lg mx-auto">
       <textarea [(ngModel)]="inputTexto"
         (keydown.enter)="$event.preventDefault(); enviar()"
