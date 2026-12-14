@@ -27,6 +27,7 @@ import { CardsComponent } from './features/cards/cards';
 import { QuizComponent } from './features/quiz/quiz';
 import { PapoComponent } from './features/papo/papo';
 import { PainelEnfermeiraComponent } from './features/painel-enfermeira/painel-enfermeira';
+import { RoteiroComponent } from './features/roteiro/roteiro';
 
 export const routes: Routes = [
   // Rotas públicas
@@ -59,4 +60,5 @@ export const routes: Routes = [
   { path: 'cards',             component: CardsComponent,            canActivate: [authGuard] },
   { path: 'quiz',              component: QuizComponent,             canActivate: [authGuard] },
   { path: 'papo',              component: PapoComponent,             canActivate: [authGuard] },
+  { path: 'roteiro',           component: RoteiroComponent,          canActivate: [authGuard] },
 ];

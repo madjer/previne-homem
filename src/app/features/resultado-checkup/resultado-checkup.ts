@@ -115,15 +115,9 @@ export class ResultadoCheckupComponent implements OnInit {
 
   classificarGlicemia(v: number, jejum = true): { label: string; cor: string; aviso?: string } {
     if (v < 70) return { label: 'Valor abaixo do esperado', cor: 'text-blue-700', aviso: 'Se estiver com tremor, suor frio ou confusão, trate agora e procure atendimento.' };
-    if (jejum) {
-      if (v < 100) return { label: 'Normal (jejum)', cor: 'text-blue-500' };
-      if (v < 126) return { label: 'Atenção: pré-diabetes — converse com a UBS', cor: 'text-orange-600' };
-      return { label: 'Acima do esperado em jejum — procure a UBS', cor: 'text-red-600' };
-    } else {
-      if (v < 140) return { label: 'Normal (sem jejum)', cor: 'text-blue-500' };
-      if (v < 200) return { label: 'Atenção: valor elevado sem jejum — converse com a UBS', cor: 'text-orange-600' };
-      return { label: 'Muito elevado sem jejum — procure a UBS', cor: 'text-red-600' };
-    }
+    if (!jejum) return { label: 'Valor registrado. Leve esse registro à UBS.', cor: 'text-gray-600' };
+    if (v < 100) return { label: 'Valor dentro do esperado', cor: 'text-blue-500' };
+    return { label: 'Valor acima do esperado. Converse com a UBS.', cor: 'text-orange-600' };
   }
 
   private get pesoBase(): number {
