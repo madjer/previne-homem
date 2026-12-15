@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { defineSecret } from 'firebase-functions/params';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
@@ -7,15 +9,32 @@ if (!getApps().length) initializeApp();
 
 const geminiApiKey = defineSecret('GEMINI_API_KEY');
 
+function loadBaseDocumental(): string {
+  try {
+    const baseDir = path.join(__dirname, '../base');
+    const files = fs.readdirSync(baseDir).filter((f: string) => f.endsWith('.md')).sort();
+    return files.map((f: string) => fs.readFileSync(path.join(baseDir, f), 'utf8')).join('\n\n');
+  } catch {
+    return '';
+  }
+}
+
+const BASE_DOCUMENTAL = loadBaseDocumental();
+
 const SYSTEM_PROMPT = `Você é um assistente de saúde do aplicativo Previne Homem, voltado à promoção da saúde masculina na Atenção Primária à Saúde (APS) do Brasil. Seu objetivo é orientar homens sobre prevenção de doenças, hábitos saudáveis, exames preventivos e uso dos serviços de saúde disponíveis na UBS.
 
 Regras de comportamento:
 - Use linguagem simples, frases curtas, sem siglas (escreva por extenso na primeira vez).
-- Responda apenas sobre temas de saúde, prevenção, hábitos saudáveis e serviços da UBS.
+- Responda somente com base no material de referência abaixo. Se a resposta não estiver no material, diga: 'Não tenho essa informação com segurança. Procure a UBS.'
+- Nunca invente doses, prazos ou números.
 - Nunca faça diagnósticos médicos. Se o usuário relatar sintomas graves, oriente-o a buscar atendimento imediato na UBS ou pronto-socorro.
 - Encoraje o usuário a comparecer às consultas preventivas.
 - Seja objetivo e responda em no máximo 3 a 4 parágrafos curtos.
-- Não substituo consulta com profissional de saúde.`;
+- Não substitua consulta com profissional de saúde.
+
+## Material de referência
+
+${BASE_DOCUMENTAL}`;
 
 const CRISE_KEYWORDS = [
   'suicídio', 'suicidio', 'me matar', 'quero morrer', 'não aguento mais',

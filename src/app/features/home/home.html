@@ -148,7 +148,13 @@
             [class.bg-white]="!item.destaque"
             [class.border-gray-100]="!item.destaque"
             [class.shadow-sm]="!item.destaque">
-            <span class="text-2xl leading-none">{{ item.icone }}</span>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"
+              [class.text-white]="item.destaque"
+              [class.text-blue-600]="!item.destaque">
+              @for (p of item.iconPaths; track $index) {
+                <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="p"/>
+              }
+            </svg>
             <span class="text-[11px] font-semibold leading-tight text-center"
               [class.text-white]="item.destaque"
               [class.text-gray-700]="!item.destaque">

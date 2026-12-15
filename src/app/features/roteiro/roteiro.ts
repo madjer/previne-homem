@@ -25,5 +25,6 @@ export class RoteiroComponent {
     { num: 8,  descricao: 'Em Minha UBS, encontre a UBS de referência e leia "Como usar a UBS".', onde: 'Minha UBS' },
     { num: 9,  descricao: 'Pergunte ao Chico: "Como eu posso parar de fumar?" e leia a resposta.', onde: 'Início › Chat' },
     { num: 10, descricao: 'Em Perfil, veja seus pontos e suas conquistas.', onde: 'Perfil' },
+    { num: 11, descricao: 'Saia, entre no modo de demonstração com o perfil "Enfermeira" e abra o Painel da Enfermeira. Veja os usuários por categoria de risco.', onde: 'Acesso › Painel' },
   ];
 }

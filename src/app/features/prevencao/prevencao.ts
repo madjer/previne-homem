@@ -86,7 +86,7 @@ export class PrevencaoComponent {
       itens: [
         'Use camisinha em todas as relações sexuais',
         'Faça o teste de HIV e sífilis gratuitamente na UBS',
-        'Hepatite B: gratuita no SUS para todos. HPV: veja a tela Vacinas ou pergunte na UBS se você se encaixa nos grupos prioritários.',
+        'Hepatite B: gratuita no SUS, procure a UBS. Outras vacinas podem ser indicadas para o seu caso. Pergunte na UBS.',
         'PrEP: previne o HIV — disponível gratuitamente no SUS',
         'PEP: após situação de risco, inicie em até 72 horas nas UBS/UPA',
       ],

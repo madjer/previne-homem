@@ -17,25 +17,14 @@ function calcularIdadeAnos(dataNascimento: string): number {
 
 function filtrarVacinas(perfil: any): typeof VACINAS_DATA.vacinas {
   const idade = calcularIdadeAnos(perfil?.dataNascimento);
-  const isTrabSaude = perfil?.trabalhadorSaude === 'sim';
+  if (idade > 0 && idade < 18) return [];
   const isIdoso = idade >= 60;
-  const isIndigena = perfil?.corRaca === 'indigena';
-  const isGrupoPrioritarioHPV = perfil?.grupoPrioritarioHPV === 'sim';
-  const isAcamado = perfil?.acamadoInstitucionalizado === 'sim';
 
   return VACINAS_DATA.vacinas.filter(v => {
     switch (v.paraQuem) {
-      case 'todos':                        return true;
-      case 'todos_ate_59':                 return idade < 60;
-      case 'idoso':                        return isIdoso;
-      case 'trabalhador_saude':            return isTrabSaude;
-      case 'hpv_indicado':                 return (idade >= 9 && idade <= 19) || isGrupoPrioritarioHPV;
-      case 'febre_amarela_idoso_indicado': return isIdoso;
-      case 'pneumo_vpc20_indicado':        return idade >= 85 || (idade >= 60 && idade <= 84 && isAcamado);
-      case 'pneumo_vpp23_indicado':        return isIndigena || isTrabSaude;
-      case 'varicela_adulto_indicado':     return idade >= 25 && idade <= 59 && (isIndigena || isTrabSaude);
-      case 'varicela_idoso_indicado':      return isIdoso;
-      default:                             return false;
+      case 'adulto': return !isIdoso;
+      case 'idoso':  return isIdoso;
+      default:       return false;
     }
   });
 }
