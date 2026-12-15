@@ -56,7 +56,7 @@
     <div class="px-4 py-6 space-y-5">
       <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
         <p class="text-sm font-semibold text-blue-800 mb-1">Registrar como profissional de saúde</p>
-        <p class="text-xs text-blue-700">Use o mesmo código da equipe que os pacientes preenchem no perfil deles.</p>
+        <p class="text-sm text-blue-700">Use o mesmo código da equipe que os pacientes preenchem no perfil deles.</p>
       </div>
 
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 space-y-4">
@@ -79,7 +79,7 @@
           @if (equipeJaExiste) {
             <p class="text-xs text-amber-600 mt-1 font-medium">⚠ Equipe já cadastrada — será necessário um código de convite.</p>
           } @else if (codigoEquipe && !verificandoEquipe) {
-            <p class="text-xs text-green-600 mt-1">✓ Equipe nova — você será o primeiro profissional cadastrado.</p>
+            <p class="text-sm text-green-600 mt-1">✓ Equipe nova — você será o primeiro profissional cadastrado.</p>
           }
         </div>
 
@@ -98,7 +98,7 @@
             <label class="text-sm text-gray-600 font-medium">Código de convite *</label>
             <input [(ngModel)]="codigoConvite" placeholder="Ex: ABCD1234"
               class="mt-1 w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-400 bg-gray-50 font-mono tracking-widest uppercase"/>
-            <p class="text-xs text-gray-400 mt-1">Solicite ao profissional já cadastrado na equipe.</p>
+            <p class="text-sm text-gray-400 mt-1">Solicite ao profissional já cadastrado na equipe.</p>
           </div>
         }
 
@@ -143,7 +143,7 @@
         </button>
       </div>
 
-      <p class="text-xs text-gray-400 text-center px-4">
+      <p class="text-sm text-gray-400 text-center px-4">
         Dados acessados com consentimento explícito do paciente. Autorrelato para triagem. Auditoria registrada.
       </p>
     </div>
@@ -232,7 +232,7 @@
           @if (resumo.total === 0) {
             <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-center">
               <p class="text-sm font-semibold text-blue-800 mb-1">Nenhum paciente ainda</p>
-              <p class="text-xs text-blue-700">Os pacientes precisam preencher o código da equipe <strong>{{ nomeEquipeAtual }}</strong> no perfil e ativar o compartilhamento de dados.</p>
+              <p class="text-sm text-blue-700">Os pacientes precisam preencher o código da equipe <strong>{{ nomeEquipeAtual }}</strong> no perfil e ativar o compartilhamento de dados.</p>
             </div>
           }
 
@@ -245,7 +245,7 @@
           <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 space-y-3 mt-2">
             <div>
               <p class="text-sm font-semibold text-gray-700">Convidar colega</p>
-              <p class="text-xs text-gray-400 mt-0.5">Gere um código de convite para outro profissional se cadastrar nesta equipe.</p>
+              <p class="text-sm text-gray-400 mt-0.5">Gere um código de convite para outro profissional se cadastrar nesta equipe.</p>
             </div>
 
             <button (click)="gerarConvite()" [disabled]="gerandoConvite"
@@ -274,7 +274,7 @@
                   Copiar
                 </button>
               </div>
-              <p class="text-xs text-gray-400">Válido para uma única pessoa. Compartilhe diretamente com o colega.</p>
+              <p class="text-sm text-gray-400">Válido para uma única pessoa. Compartilhe diretamente com o colega.</p>
             }
           </div>
         }
