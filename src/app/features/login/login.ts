@@ -21,6 +21,7 @@ export class LoginComponent implements OnInit {
   isAndroid = false;
   isDesktop = false;
   modo: 'login' | 'cadastro' | 'recuperar' = 'login';
+  showPassword = false;
 
   constructor(private auth: AuthService, private route: ActivatedRoute) {}
 

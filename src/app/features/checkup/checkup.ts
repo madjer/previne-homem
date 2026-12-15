@@ -275,7 +275,7 @@ export class CheckupComponent implements OnInit {
       itens: [
         { id: 'ist1', texto: 'Usei preservativo nas últimas relações sexuais', marcado: false },
         { id: 'ist2', texto: 'Realizei teste de HIV e sífilis nos últimos 12 meses', marcado: false },
-        { id: 'ist3', texto: 'Hepatite B: gratuita no SUS, procure a UBS. HPV: veja a tela Vacinas ou pergunte na UBS se você se encaixa nos grupos prioritários.', marcado: false },
+        { id: 'ist3', texto: 'Hepatite B: gratuita no SUS, procure a UBS. Outras vacinas, como a do HPV, podem ser indicadas para o seu caso. Pergunte na UBS.', marcado: false },
         { id: 'ist4', texto: 'Conheço a PrEP e sei que está disponível na UBS se precisar', marcado: false },
         { id: 'ist5', texto: 'Sei o que é PEP e que devo buscar em até 72h após situação de risco', marcado: false },
       ],
