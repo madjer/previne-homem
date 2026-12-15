@@ -143,7 +143,7 @@ export const DEMO_PERFIS: DemoPerfil[] = [
     descricao: 'Painel da equipe · 10 pacientes fictícios',
     idade: 35,
     tags: ['Profissional de saúde', 'Visualiza o painel'],
-    perfil: { uid: 'demo-enf', dataNascimento: '1989-07-15' },
+    perfil: { uid: 'demo-enf', nome: 'Enfermeira (demonstração)', dataNascimento: '1989-07-15' },
     pontos: 0,
     acompanhamentoRegistros: {},
     vacinasRegistros: {},
