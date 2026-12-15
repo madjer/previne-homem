@@ -239,6 +239,10 @@ export class PainelEnfermeiraComponent implements OnInit {
     return r;
   }
 
+  countByRisco(r: Risco): number {
+    return this.resumoPorRisco[r];
+  }
+
   condicaoLabel(c: string): string {
     const m: Record<string, string> = {
       hipertenso: 'HAS', diabetico: 'DM', tabagista: 'Tabagismo',

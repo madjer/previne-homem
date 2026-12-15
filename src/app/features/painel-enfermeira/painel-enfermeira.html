@@ -220,10 +220,10 @@
             <p class="text-sm font-semibold text-gray-700 mb-3">Estratificação por risco</p>
             <div class="space-y-2">
               @for (r of riscoOrdem; track r) {
-                @let lbl = RISCO_LABELS[$any(r)];
+                @let lbl = RISCO_LABELS[r];
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-medium px-2 py-0.5 rounded-full" [class]="lbl.bg + ' ' + lbl.cor">{{ lbl.label }}</span>
-                  <span class="text-sm font-bold text-gray-700">{{ resumoPorRisco[$any(r)] }}</span>
+                  <span class="text-sm font-bold text-gray-700">{{ countByRisco(r) }}</span>
                 </div>
               }
             </div>
