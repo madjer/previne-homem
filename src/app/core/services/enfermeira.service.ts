@@ -32,6 +32,7 @@ export interface PacienteReal {
   peso?: number | null;
   altura?: number | null;
   municipio?: string;
+  ivcfScore?: number;
   consentimento?: { equipeId: string; ativo: boolean; dataConsentimento: string };
 }
 

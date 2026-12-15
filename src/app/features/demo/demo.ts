@@ -25,9 +25,12 @@ export class DemoComponent {
     this.carregando = true;
     this.erro = '';
     try {
-      this.demo.ativar((index + 1) as 1 | 2 | 3);
+      this.demo.ativar((index + 1) as 1 | 2 | 3 | 4);
       await this.auth.loginAnonimamente();
-      // onAuthStateChanged in AuthService navigates to '/'
+      if (index === 3) {
+        this.router.navigate(['/painel-enfermeira']);
+      }
+      // For others, onAuthStateChanged in AuthService navigates to '/'
     } catch {
       this.erro = 'Não foi possível entrar no modo demo. Verifique sua conexão.';
       this.demo.sair();

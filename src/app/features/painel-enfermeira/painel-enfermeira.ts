@@ -4,11 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Auth, authState } from '@angular/fire/auth';
 import { EnfermeiraService, PacienteReal } from '../../core/services/enfermeira.service';
+import { DemoService } from '../../core/services/demo.service';
 import { filter, take } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 type Aba = 'resumo' | 'pacientes' | 'detalhe' | 'exportar';
 type Tela = 'carregando' | 'login' | 'onboarding' | 'painel';
+type Risco = 'baixo' | 'moderado' | 'alto' | 'muito_alto';
 
 function ivcfCategoria(score: number): 'baixo' | 'moderado' | 'alto' {
   if (score <= 6) return 'baixo';
@@ -16,13 +18,27 @@ function ivcfCategoria(score: number): 'baixo' | 'moderado' | 'alto' {
   return 'alto';
 }
 
-function prioridade(p: PacienteReal): number {
+function categoriaRisco(p: PacienteReal): Risco {
+  const idoso = (p.idade ?? 0) >= 60;
   const temHas = p.hipertenso === 'sim';
-  const temDm  = p.diabetico === 'sim';
-  const idoso  = (p.idade ?? 0) >= 60;
-  if (idoso) return 0;
-  if (temHas && temDm) return 1;
-  if (temHas || temDm) return 2;
+  const temDm  = p.diabetico  === 'sim';
+  const ivcf   = p.ivcfScore  ?? 0;
+  if (idoso) {
+    if (ivcf >= 15) return 'muito_alto';
+    if (ivcf >= 7 || (temHas && temDm)) return 'alto';
+    if (temHas || temDm) return 'moderado';
+    return 'baixo';
+  }
+  if (temHas && temDm) return 'alto';
+  if (temHas || temDm) return 'moderado';
+  return 'baixo';
+}
+
+function prioridade(p: PacienteReal): number {
+  const r = categoriaRisco(p);
+  if (r === 'muito_alto') return 0;
+  if (r === 'alto')       return 1;
+  if (r === 'moderado')   return 2;
   return 3;
 }
 
@@ -31,6 +47,26 @@ const IVCF_LABELS = {
   moderado: { label: 'Risco moderado', cor: 'text-yellow-700', bg: 'bg-yellow-100' },
   alto:     { label: 'Risco alto',     cor: 'text-red-700',    bg: 'bg-red-100' },
 };
+
+const RISCO_LABELS: Record<Risco, { label: string; cor: string; bg: string }> = {
+  baixo:      { label: 'Baixo risco',      cor: 'text-green-700',   bg: 'bg-green-100' },
+  moderado:   { label: 'Risco moderado',   cor: 'text-yellow-700',  bg: 'bg-yellow-100' },
+  alto:       { label: 'Risco alto',       cor: 'text-red-700',     bg: 'bg-red-100' },
+  muito_alto: { label: 'Risco muito alto', cor: 'text-red-800',     bg: 'bg-red-200' },
+};
+
+const DEMO_PACIENTES: PacienteReal[] = [
+  { uid: 'd1',  nome: 'Anderson Costa',   email: '', idade: 28, hipertenso: 'nao',  diabetico: 'nao',  tabagista: 'sim',  sedentario: 'nao',  municipio: 'Caucaia' },
+  { uid: 'd2',  nome: 'Rafael Moura',     email: '', idade: 35, hipertenso: 'nao',  diabetico: 'nao',  tabagista: 'nao',  sedentario: 'sim',  municipio: 'Caucaia' },
+  { uid: 'd3',  nome: 'Paulo Ferreira',   email: '', idade: 42, hipertenso: 'nao',  diabetico: 'nao',  tabagista: 'nao',  sedentario: 'nao',  municipio: 'Caucaia' },
+  { uid: 'd4',  nome: 'Marcos Silva',     email: '', idade: 50, hipertenso: 'nao',  diabetico: 'nao',  tabagista: 'nao',  sedentario: 'sim',  depressaoAnsiedade: 'sim', municipio: 'Caucaia' },
+  { uid: 'd5',  nome: 'José Oliveira',    email: '', idade: 55, hipertenso: 'sim',  diabetico: 'nao',  tabagista: 'nao',  sedentario: 'sim',  municipio: 'Caucaia', peso: 88, altura: 170 },
+  { uid: 'd6',  nome: 'Carlos Lima',      email: '', idade: 48, hipertenso: 'nao',  diabetico: 'sim',  tabagista: 'nao',  sedentario: 'sim',  municipio: 'Caucaia', peso: 95, altura: 175 },
+  { uid: 'd7',  nome: 'Antônio Souza',    email: '', idade: 52, hipertenso: 'sim',  diabetico: 'sim',  tabagista: 'nao',  sedentario: 'sim',  municipio: 'Caucaia', peso: 102, altura: 168 },
+  { uid: 'd8',  nome: 'Roberto Nunes',    email: '', idade: 65, hipertenso: 'sim',  diabetico: 'nao',  tabagista: 'nao',  sedentario: 'sim',  municipio: 'Caucaia', ivcfScore: 4,  peso: 78, altura: 165 },
+  { uid: 'd9',  nome: 'Benedito Costa',   email: '', idade: 71, hipertenso: 'sim',  diabetico: 'sim',  tabagista: 'nao',  sedentario: 'sim',  municipio: 'Caucaia', ivcfScore: 11, peso: 83, altura: 162 },
+  { uid: 'd10', nome: 'Geraldo Pinto',    email: '', idade: 78, hipertenso: 'sim',  diabetico: 'sim',  tabagista: 'sim',  sedentario: 'sim',  depressaoAnsiedade: 'sim', municipio: 'Caucaia', ivcfScore: 19, peso: 72, altura: 160 },
+];
 
 @Component({
   standalone: true,
@@ -67,15 +103,26 @@ export class PainelEnfermeiraComponent implements OnInit {
   copiado = false;
 
   IVCF_LABELS = IVCF_LABELS;
+  RISCO_LABELS = RISCO_LABELS;
   ivcfCategoria = ivcfCategoria;
+  categoriaRisco = categoriaRisco;
 
   constructor(
     private auth: Auth,
     private svc: EnfermeiraService,
+    private demo: DemoService,
     private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
+    if (this.demo.isEnfermeiraDemo) {
+      this.nomeEquipeAtual = 'Equipe Azul — UBS Central (demonstração)';
+      this.pacientes = [...DEMO_PACIENTES].sort((a, b) => prioridade(a) - prioridade(b));
+      this.tela = 'painel';
+      this.cdr.detectChanges();
+      return;
+    }
+
     authState(this.auth).pipe(filter(u => !!u), take(1)).subscribe(async () => {
       try {
         const { role, equipeId } = await this.svc.getRole();
@@ -173,6 +220,8 @@ export class PainelEnfermeiraComponent implements OnInit {
     return this.pacientes.filter(p => (p as any)[this.filtroCondicao] === 'sim');
   }
 
+  readonly riscoOrdem: Risco[] = ['muito_alto', 'alto', 'moderado', 'baixo'];
+
   get resumo() {
     const t = this.pacientes;
     return {
@@ -182,6 +231,12 @@ export class PainelEnfermeiraComponent implements OnInit {
       idosos:     t.filter(p => (p.idade ?? 0) >= 60).length,
       semIdade:   t.filter(p => p.idade === null).length,
     };
+  }
+
+  get resumoPorRisco(): Record<Risco, number> {
+    const r: Record<Risco, number> = { muito_alto: 0, alto: 0, moderado: 0, baixo: 0 };
+    for (const p of this.pacientes) r[categoriaRisco(p)]++;
+    return r;
   }
 
   condicaoLabel(c: string): string {
@@ -204,10 +259,10 @@ export class PainelEnfermeiraComponent implements OnInit {
   }
 
   prioridadeBorda(p: PacienteReal): string {
-    const pr = prioridade(p);
-    if (pr === 0) return 'border-l-orange-400';
-    if (pr === 1) return 'border-l-red-400';
-    if (pr === 2) return 'border-l-yellow-400';
+    const r = categoriaRisco(p);
+    if (r === 'muito_alto') return 'border-l-red-600';
+    if (r === 'alto')       return 'border-l-red-400';
+    if (r === 'moderado')   return 'border-l-yellow-400';
     return 'border-l-gray-200';
   }
 
