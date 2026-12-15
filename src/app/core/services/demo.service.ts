@@ -138,6 +138,17 @@ export const DEMO_PERFIS: DemoPerfil[] = [
       data: new Date(Date.now() - 365 * 24 * 60 * 60 * 1000),
     },
   },
+  {
+    nome: 'Enfermeira',
+    descricao: 'Painel da equipe · 10 pacientes fictícios',
+    idade: 35,
+    tags: ['Profissional de saúde', 'Visualiza o painel'],
+    perfil: { uid: 'demo-enf', dataNascimento: '1989-07-15' },
+    pontos: 0,
+    acompanhamentoRegistros: {},
+    vacinasRegistros: {},
+    checkup: null,
+  },
 ];
 
 @Injectable({ providedIn: 'root' })
@@ -155,8 +166,12 @@ export class DemoService {
   }
 
   get demoPerfil(): DemoPerfil {
-    const idx = Math.max(1, Math.min(3, this.perfilIndex));
+    const idx = Math.max(1, Math.min(4, this.perfilIndex));
     return DEMO_PERFIS[idx - 1];
+  }
+
+  get isEnfermeiraDemo(): boolean {
+    return this.isDemoMode && this.perfilIndex === 4;
   }
 
   get perfil(): Perfil {
@@ -175,10 +190,12 @@ export class DemoService {
     return this.demoPerfil.checkup;
   }
 
-  ativar(index: 1 | 2 | 3): void {
+  ativar(index: 1 | 2 | 3 | 4): void {
     localStorage.setItem(this.DEMO_KEY, '1');
     localStorage.setItem(this.DEMO_PROFILE_KEY, String(index));
-    localStorage.setItem(this.PONTOS_KEY, String(DEMO_PERFIS[index - 1].pontos));
+    if (index <= 3) {
+      localStorage.setItem(this.PONTOS_KEY, String(DEMO_PERFIS[index - 1].pontos));
+    }
   }
 
   sair(): void {
