@@ -307,39 +307,6 @@
             </div>
           </div>
 
-          <!-- Grupo prioritário HPV -->
-          <div>
-            <p class="text-sm font-semibold text-gray-800 mb-1">Uso PrEP, sou imunossuprimido ou sofri violência sexual?</p>
-            <p class="text-sm text-gray-400 mb-2">Usado para personalizar orientações de vacinação HPV</p>
-            <div class="flex gap-2">
-              @for (op of [{v:'sim',l:'Sim'},{v:'nao',l:'Não'},{v:'prefNaoInformar',l:'Prefiro não informar'}]; track op.v) {
-                <label class="flex-1 flex items-center justify-center border rounded-xl px-2 py-2.5 cursor-pointer transition text-center"
-                  [class.border-blue-400]="perfil.grupoPrioritarioHPV === op.v"
-                  [class.bg-blue-50]="perfil.grupoPrioritarioHPV === op.v"
-                  [class.border-gray-200]="perfil.grupoPrioritarioHPV !== op.v">
-                  <input type="radio" [name]="'grupoPrioritarioHPV'" [value]="op.v" [(ngModel)]="perfil.grupoPrioritarioHPV" class="hidden text-base"/>
-                  <span class="text-sm font-medium" [class.text-blue-700]="perfil.grupoPrioritarioHPV === op.v" [class.text-gray-700]="perfil.grupoPrioritarioHPV !== op.v">{{ op.l }}</span>
-                </label>
-              }
-            </div>
-          </div>
-
-          <!-- Acamado ou institucionalizado -->
-          <div>
-            <p class="text-sm font-semibold text-gray-800 mb-1">Está acamado ou institucionalizado?</p>
-            <p class="text-sm text-gray-400 mb-2">Usado para personalizar orientações de vacinação pneumocócica</p>
-            <div class="flex gap-2">
-              @for (op of [{v:'sim',l:'Sim'},{v:'nao',l:'Não'},{v:'prefNaoInformar',l:'Prefiro não informar'}]; track op.v) {
-                <label class="flex-1 flex items-center justify-center border rounded-xl px-2 py-2.5 cursor-pointer transition text-center"
-                  [class.border-blue-400]="perfil.acamadoInstitucionalizado === op.v"
-                  [class.bg-blue-50]="perfil.acamadoInstitucionalizado === op.v"
-                  [class.border-gray-200]="perfil.acamadoInstitucionalizado !== op.v">
-                  <input type="radio" [name]="'acamadoInstitucionalizado'" [value]="op.v" [(ngModel)]="perfil.acamadoInstitucionalizado" class="hidden text-base"/>
-                  <span class="text-sm font-medium" [class.text-blue-700]="perfil.acamadoInstitucionalizado === op.v" [class.text-gray-700]="perfil.acamadoInstitucionalizado !== op.v">{{ op.l }}</span>
-                </label>
-              }
-            </div>
-          </div>
 
         </div>
       </div>
