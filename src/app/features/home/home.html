@@ -50,7 +50,7 @@
       <div class="mx-4 mt-3 bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden">
         <div class="bg-orange-50 px-4 py-2 flex items-center gap-2">
           <span class="text-base">📋</span>
-          <span class="text-xs font-semibold text-orange-700">Pendências no acompanhamento</span>
+          <span class="text-sm font-semibold text-orange-700">Pendências no acompanhamento</span>
         </div>
         <div class="px-4 py-3 flex items-center justify-between gap-3">
           <div>
@@ -60,7 +60,7 @@
             <p class="text-sm text-gray-500 mt-0.5">Pressão, glicemia, vacinas e mais</p>
           </div>
           <a routerLink="/acompanhamento"
-            class="flex-shrink-0 bg-orange-500 text-white text-xs font-bold px-3 py-2 rounded-xl active:scale-95 transition">
+            class="flex-shrink-0 bg-orange-500 text-white text-sm font-bold px-3 py-2 rounded-xl active:scale-95 transition">
             Registrar
           </a>
         </div>
@@ -91,10 +91,10 @@
       <div class="mx-4 mt-4 bg-white rounded-2xl border border-yellow-200 shadow-sm overflow-hidden">
         <div class="bg-yellow-50 px-4 py-2 flex items-center gap-2">
           <span class="text-base">⭐</span>
-          <span class="text-xs font-semibold text-yellow-700">Pergunta do dia — até 10 pts</span>
+          <span class="text-sm font-semibold text-yellow-700">Pergunta do dia — até 10 pts</span>
         </div>
         <div class="px-4 py-3">
-          <p class="text-xs text-blue-600 font-semibold mb-1">{{quizPerguntaDia.eixo}}</p>
+          <p class="text-sm text-blue-600 font-semibold mb-1">{{quizPerguntaDia.eixo}}</p>
           <p class="text-sm text-gray-800 leading-relaxed mb-3">{{quizPerguntaDia.afirmacao}}</p>
           <div class="grid grid-cols-2 gap-2">
             <button (click)="responderQuizDia(true)"
