@@ -65,7 +65,7 @@ export class PrevencaoComponent {
       cor: 'text-blue-500',
       corBg: 'bg-blue-50',
       corBorda: 'border-blue-100',
-      intro: 'Cerca de 9 em cada 10 pessoas assassinadas no Brasil são homens (Atlas da Violência, Ipea). Resolução de conflitos com diálogo salva vidas.',
+      intro: 'A grande maioria das pessoas assassinadas no Brasil são homens. Resolução de conflitos com diálogo salva vidas.',
       itens: [
         'Resolva conflitos com diálogo — violência gera violência',
         'Busque apoio em situações de risco (ameaças, pressão de grupo)',

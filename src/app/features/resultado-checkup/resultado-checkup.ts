@@ -114,7 +114,7 @@ export class ResultadoCheckupComponent implements OnInit {
   }
 
   classificarGlicemia(v: number, jejum = true): { label: string; cor: string; aviso?: string } {
-    if (v < 70) return { label: 'Valor abaixo do esperado', cor: 'text-blue-700', aviso: 'Se estiver com tremor, suor frio ou confusão, trate agora e procure atendimento.' };
+    if (v < 70) return { label: 'Valor abaixo do esperado', cor: 'text-blue-700', aviso: 'Se estiver com tremor, suor frio ou confusão, tome algo com açúcar agora (por exemplo, suco ou água com açúcar) e procure atendimento.' };
     if (!jejum) return { label: 'Valor registrado. Leve esse registro à UBS.', cor: 'text-gray-600' };
     if (v < 100) return { label: 'Valor dentro do esperado', cor: 'text-blue-500' };
     return { label: 'Valor acima do esperado. Converse com a UBS.', cor: 'text-orange-600' };
@@ -267,8 +267,8 @@ export class ResultadoCheckupComponent implements OnInit {
         corBorda: 'border-gray-300',
         dicas: [
           'Existe programa gratuito para parar de fumar na UBS',
-          'Em 24h após parar: risco de infarto já começa a cair',
-          'Em 1 ano: risco de doença do coração cai pela metade',
+          'Em 12 a 24 horas após parar: os pulmões já funcionam melhor',
+          'Em 1 ano: o risco de morte por infarto cai pela metade',
           'Identifique seus gatilhos (estresse, café) e planeje alternativas',
         ],
         rota: '/habitos',

@@ -14,10 +14,10 @@ A UBS é a porta de entrada do Sistema Único de Saúde (SUS). É gratuita e ate
 - Saúde mental (consultas e encaminhamentos)
 - Pré-natal e acompanhamento da gestante
 - Puericultura (acompanhamento de crianças)
-- Medicamentos básicos gratuitos (Farmácia Popular)
+- Medicamentos básicos gratuitos, na farmácia da UBS ou pelo Farmácia Popular. Pergunte na sua UBS quais estão disponíveis.
 
 ## Como se cadastrar
-Vá à UBS mais próxima com um documento de identidade e comprovante de endereço. O cadastro é gratuito.
+Vá à UBS mais próxima com um documento com foto e, se tiver, o Cartão SUS e um comprovante de endereço. O cadastro é gratuito. Se faltar algum documento, a equipe orienta.
 
 ## Estratégia Saúde da Família
 Se a sua região tem Estratégia Saúde da Família (ESF), você tem uma equipe de saúde fixa (médico, enfermeiro, agente comunitário). O agente comunitário pode ir até a sua casa.

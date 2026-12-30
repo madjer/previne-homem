@@ -2,8 +2,8 @@
 
 ## Tabaco (cigarro)
 - Não existe quantidade de cigarro sem risco para a saúde
-- Em 24 horas após parar de fumar: risco de infarto já começa a cair
-- Em 1 ano: risco de doença do coração cai pela metade
+- Em 12 a 24 horas após parar de fumar: os pulmões já funcionam melhor
+- Em 1 ano: o risco de morte por infarto cai pela metade
 - Existe programa gratuito para parar de fumar na UBS
 - Identifique seus gatilhos (estresse, café) e planeje alternativas
 
