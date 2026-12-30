@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import cardsData from '../../shared/data/cards.json';
 
 @Component({
   standalone: true,
@@ -80,7 +81,7 @@ import { RouterModule } from '@angular/router';
         <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🃏</div>
         <div>
           <p class="font-semibold text-gray-800">Cards de Saúde</p>
-          <p class="text-sm text-gray-500 mt-0.5">8 séries · aprenda em pequenas doses</p>
+          <p class="text-sm text-gray-500 mt-0.5">{{ totalSeries }} séries · aprenda em pequenas doses</p>
         </div>
         <svg class="w-5 h-5 text-gray-300 ml-auto flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
@@ -127,4 +128,6 @@ import { RouterModule } from '@angular/router';
   </div>
   `,
 })
-export class ConteudoComponent {}
+export class ConteudoComponent {
+  readonly totalSeries = cardsData.series.length;
+}
