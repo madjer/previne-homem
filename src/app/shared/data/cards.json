@@ -80,7 +80,7 @@
       "cards": [
         { "id": 1, "texto": "No Brasil, qualquer quantidade de álcool no sangue é proibida para dirigir. Zero é zero.", "revisadoEm": "2026-12" },
         { "id": 2, "texto": "O fígado metaboliza aproximadamente 1 dose padrão por hora. Café e banho frio não aceleram isso.", "revisadoEm": "2026-12" },
-        { "id": 3, "texto": "Cerca de 8 em cada 10 pessoas que morrem no trânsito no Brasil são homens. Se beber, não dirija.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Cerca de 80% das pessoas que morrem no trânsito no Brasil são homens. Se beber, não dirija.", "revisadoEm": "2026-12" },
         { "id": 4, "texto": "Use app de carona, beba em casa ou escale um motorista sóbrio antes de beber fora de casa.", "revisadoEm": "2026-12" },
         { "id": 5, "texto": "Blitz da lei seca pode resultar em multa, suspensão da CNH e até prisão em flagrante.", "revisadoEm": "2026-12" }
       ],

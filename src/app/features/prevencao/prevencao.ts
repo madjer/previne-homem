@@ -32,7 +32,7 @@ export class PrevencaoComponent {
       cor: 'text-blue-500',
       corBg: 'bg-blue-50',
       corBorda: 'border-blue-100',
-      intro: 'Cerca de 8 em cada 10 pessoas que morrem no trânsito no Brasil são homens (SIM/MS, 2023). O álcool está envolvido em boa parte dessas mortes.',
+      intro: 'Cerca de 80% das pessoas que morrem no trânsito no Brasil são homens (SIM/MS, 2023). O álcool está envolvido em boa parte dessas mortes.',
       itens: [
         'Use sempre o cinto de segurança',
         'Nunca beba e dirija — tolerância zero para álcool ao volante',

@@ -276,7 +276,7 @@ export class CorpoExamesComponent {
           cor: 'text-blue-500',
           corBg: 'bg-blue-50',
           corBorda: 'border-blue-100',
-          intro: 'A grande maioria das pessoas assassinadas no Brasil são homens. Cerca de 8 em cada 10 mortes no trânsito também são de homens (SIM/MS, 2023). A maior parte é evitável.',
+          intro: 'A grande maioria das pessoas assassinadas no Brasil são homens. Cerca de 80% das mortes no trânsito também são de homens (SIM/MS, 2023). A maior parte é evitável.',
           qa: [
             { pergunta: 'Por que homens morrem mais por causas externas?', resposta: 'Fatores culturais como impulsividade, subestimação do risco, consumo de álcool e necessidade de "provar coragem" contribuem para maior exposição de homens a situações de risco.' },
             { pergunta: 'Violência doméstica: homens também são vítimas?', resposta: 'Sim. Embora em menor proporção, homens também sofrem violência física, psicológica e patrimonial. Procurar ajuda não é fraqueza — é direito.' },
