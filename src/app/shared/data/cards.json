@@ -12,7 +12,7 @@
       "cards": [
         { "id": 1, "texto": "O parceiro pode e deve participar das consultas pré-natais. Sua presença reduz ansiedade da gestante e fortalece o vínculo com o bebê.", "revisadoEm": "2026-12" },
         { "id": 2, "texto": "O Pré-Natal do Parceiro é gratuito na UBS e inclui exames de ISTs, pressão e orientações sobre a chegada do bebê.", "revisadoEm": "2026-12" },
-        { "id": 3, "texto": "Pais que acompanham o pré-natal têm filhos com melhor desenvolvimento emocional nos primeiros anos de vida.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Quando o pai participa do pré-natal, o vínculo com o bebê começa mais cedo e a família recebe mais apoio.", "revisadoEm": "2026-12" },
         { "id": 4, "texto": "No pré-natal, o parceiro pode fazer teste rápido de HIV, sífilis e hepatite B gratuitamente.", "revisadoEm": "2026-12" },
         { "id": 5, "texto": "Participe das consultas, das escolhas do nome, da preparação do quarto. Estar presente desde o início faz diferença.", "revisadoEm": "2026-12" }
       ],
@@ -27,13 +27,13 @@
       "corBg": "#eff6ff",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "Vasectomia é simples, ambulatorial e dura cerca de 20 minutos. Eficácia de 99,9%.", "revisadoEm": "2026-12" },
-        { "id": 2, "texto": "O SUS oferece vasectomia gratuita a homens com 25 anos ou mais, ou que já têm 2 filhos vivos.", "revisadoEm": "2026-12" },
+        { "id": 1, "texto": "Vasectomia é um procedimento simples, feito com anestesia local, sem internação. A eficácia é de mais de 99%.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "O SUS oferece vasectomia gratuita a homens com 21 anos ou mais, ou que já têm pelo menos 2 filhos vivos. Não é preciso a autorização da esposa ou companheira. Há um prazo mínimo de 60 dias entre a decisão e a cirurgia, com orientação da equipe de saúde.", "revisadoEm": "2026-12" },
         { "id": 3, "texto": "A vasectomia não afeta a libido, a ereção nem a produção de testosterona. Só impede a passagem de espermatozoides.", "revisadoEm": "2026-12" },
         { "id": 4, "texto": "Não funciona imediatamente: use outro método por 3 meses e confirme com espermograma.", "revisadoEm": "2026-12" },
         { "id": 5, "texto": "Arrependimento é mais comum em homens jovens sem filhos. A reversão existe, mas não é garantida.", "revisadoEm": "2026-12" }
       ],
-      "fonte": "Lei nº 9.263/1996 — Planejamento Familiar; MS, Nota Técnica 2022"
+      "fonte": "Lei nº 9.263/1996, alterada pela Lei nº 14.443/2022; Ministério da Saúde, Nota Técnica sobre laqueadura e vasectomia (2023)"
     },
     {
       "chave": "teste-rapido",
@@ -61,8 +61,8 @@
       "corBg": "#ecfeff",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "PrEP é um comprimido diário que reduz em até 99% o risco de HIV em pessoas com alto risco.", "revisadoEm": "2026-12" },
-        { "id": 2, "texto": "PrEP é gratuita no SUS para homens gays, travestis, profissionais do sexo e parceiros de pessoas com HIV.", "revisadoEm": "2026-12" },
+        { "id": 1, "texto": "PrEP é um comprimido tomado todos os dias que protege contra o HIV. Não protege 100%, por isso a camisinha continua importante.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "A PrEP é gratuita no SUS. Quem tem risco de pegar HIV pode pedir avaliação na UBS ou no CTA.", "revisadoEm": "2026-12" },
         { "id": 3, "texto": "PEP é usada depois de um risco: sexo sem camisinha ou violência sexual. Procure o serviço em até 72h.", "revisadoEm": "2026-12" },
         { "id": 4, "texto": "PEP e PrEP não protegem contra sífilis, gonorreia ou herpes. Use camisinha junto para proteção completa.", "revisadoEm": "2026-12" },
         { "id": 5, "texto": "Interesse em PrEP? Vá à UBS e peça avaliação. O médico verifica se é indicado para o seu caso.", "revisadoEm": "2026-12" }
@@ -80,11 +80,11 @@
       "cards": [
         { "id": 1, "texto": "No Brasil, qualquer quantidade de álcool no sangue é proibida para dirigir. Zero é zero.", "revisadoEm": "2026-12" },
         { "id": 2, "texto": "O fígado metaboliza aproximadamente 1 dose padrão por hora. Café e banho frio não aceleram isso.", "revisadoEm": "2026-12" },
-        { "id": 3, "texto": "Homens morrem 3x mais em acidentes de trânsito do que mulheres. Álcool está em 60% dos casos fatais.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Cerca de 80% das pessoas que morrem no trânsito no Brasil são homens. Se beber, não dirija.", "revisadoEm": "2026-12" },
         { "id": 4, "texto": "Use app de carona, beba em casa ou escale um motorista sóbrio antes de beber fora de casa.", "revisadoEm": "2026-12" },
         { "id": 5, "texto": "Blitz da lei seca pode resultar em multa, suspensão da CNH e até prisão em flagrante.", "revisadoEm": "2026-12" }
       ],
-      "fonte": "Lei nº 12.760/2012 — Lei Seca; Denatran, dados 2024"
+      "fonte": "Lei nº 12.760/2012 — Lei Seca; SIM/Ministério da Saúde"
     },
     {
       "chave": "seguranca-trabalho",
@@ -95,13 +95,13 @@
       "corBg": "#fffbeb",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "Acidentes de trabalho tiram a vida de mais de 2.500 homens por ano no Brasil. A maioria é evitável.", "revisadoEm": "2026-12" },
+        { "id": 1, "texto": "Em 2025, o Brasil registrou 3.644 mortes por acidente de trabalho, o maior número da série histórica. Usar o EPI e respeitar as regras de segurança evita muitos casos.", "revisadoEm": "2026-12" },
         { "id": 2, "texto": "EPI (Equipamento de Proteção Individual) é obrigação do empregador fornecer e do trabalhador usar.", "revisadoEm": "2026-12" },
         { "id": 3, "texto": "Ruído acima de 85 dB causa surdez progressiva e permanente. Proteja seus ouvidos antes que seja tarde.", "revisadoEm": "2026-12" },
-        { "id": 4, "texto": "Lombalgias (dores nas costas) são a segunda causa de afastamento no Brasil. Aprenda a postura correta.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "Dor nas costas é comum em quem carrega peso ou fica muito tempo na mesma posição. Faça pausas, peça ajuda para levantar peso e procure a UBS se a dor persistir.", "revisadoEm": "2026-12" },
         { "id": 5, "texto": "Acidente no trabalho: registre na empresa, busque atendimento e comunique ao INSS. São seus direitos.", "revisadoEm": "2026-12" }
       ],
-      "fonte": "CLT — Normas Regulamentadoras; Smartlab/MTE, 2024"
+      "fonte": "CLT — Normas Regulamentadoras; Ministério do Trabalho e Emprego, estudo de abril de 2026, dados de CAT e eSocial"
     },
     {
       "chave": "violencia-homens",
@@ -112,7 +112,7 @@
       "corBg": "#eef2ff",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "Cerca de 9 em cada 10 pessoas assassinadas no Brasil são homens (Atlas da Violência, Ipea).", "revisadoEm": "2026-12" },
+        { "id": 1, "texto": "A grande maioria das pessoas assassinadas no Brasil são homens.", "revisadoEm": "2026-12" },
         { "id": 2, "texto": "Violência doméstica acontece com homens também. Se você sofre agressão, pode registrar boletim de ocorrência.", "revisadoEm": "2026-12" },
         { "id": 3, "texto": "Bullying e humilhação constante no trabalho configuram assédio moral. Você tem direito de denunciar.", "revisadoEm": "2026-12" },
         { "id": 4, "texto": "Dependência de álcool e drogas é uma doença, não fraqueza. O CAPS AD oferece tratamento gratuito.", "revisadoEm": "2026-12" },
@@ -129,13 +129,30 @@
       "corBg": "#f0fdf4",
       "pontos": 10,
       "cards": [
-        { "id": 1, "texto": "Para se cadastrar na UBS, leve RG e CPF. Sem documentos? A UBS ajuda a obter o Cartão SUS.", "revisadoEm": "2026-12" },
+        { "id": 1, "texto": "Na primeira ida à UBS, leve um documento com foto e, se tiver, o Cartão SUS e um comprovante de endereço. Se não tiver algum deles, vá mesmo assim: a equipe orienta.", "revisadoEm": "2026-12" },
         { "id": 2, "texto": "Na primeira consulta, o médico de família faz avaliação geral e pede exames de rotina.", "revisadoEm": "2026-12" },
         { "id": 3, "texto": "Diga tudo que sente, incluindo o que parece sem importância. Detalhe ajuda no diagnóstico.", "revisadoEm": "2026-12" },
         { "id": 4, "texto": "A UBS acompanha você por anos: exames, vacinas, doenças crônicas, saúde mental. É seu ponto no SUS.", "revisadoEm": "2026-12" },
         { "id": 5, "texto": "Fora do horário da UBS, a UPA atende urgências. Para emergência com risco de vida: SAMU 192.", "revisadoEm": "2026-12" }
       ],
       "fonte": "Ministério da Saúde — Guia do SUS, 2023; Política Nacional de Atenção Básica (PNAB)"
+    },
+    {
+      "chave": "autocuidado",
+      "titulo": "Autocuidado: cuidar de si",
+      "eixo": "Acesso e Acolhimento",
+      "icone": "💙",
+      "corHeader": "#2563eb",
+      "corBg": "#eff6ff",
+      "pontos": 10,
+      "cards": [
+        { "id": 1, "texto": "Autocuidado é olhar para a sua própria saúde e agir para melhorá-la. Não é só ir ao médico: é o que você faz no dia a dia.", "revisadoEm": "2026-12" },
+        { "id": 2, "texto": "Meça a pressão com regularidade e anote no aplicativo. Assim você e a equipe da UBS acompanham os valores ao longo do tempo.", "revisadoEm": "2026-12" },
+        { "id": 3, "texto": "Mantenha as vacinas em dia. Confira a sua lista na tela de vacinas e, se tiver dúvida, pergunte na UBS.", "revisadoEm": "2026-12" },
+        { "id": 4, "texto": "Vá à UBS mesmo sem estar doente. Consultas e exames de rotina ajudam a descobrir problemas cedo.", "revisadoEm": "2026-12" },
+        { "id": 5, "texto": "Pequenas mudanças contam: comer frutas e verduras, mexer o corpo, dormir bem e conversar quando algo pesa. Escolha uma e comece hoje.", "revisadoEm": "2026-12" }
+      ],
+      "fonte": "Ministério da Saúde — Protocolo Clínico e Diretrizes Terapêuticas da Hipertensão Arterial Sistêmica (Portaria SECTICS/MS nº 49/2025): orientar sobre consultas periódicas, adesão e autocuidado"
     }
   ]
 }

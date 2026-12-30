@@ -1,7 +1,7 @@
 # Glicemia (Açúcar no Sangue)
 
 ## Com jejum (8 horas ou mais sem comer)
-- **Valor abaixo do esperado**: abaixo de 70 mg/dL — se tiver tremor, suor frio ou confusão, trate agora e procure atendimento.
+- **Valor abaixo do esperado**: abaixo de 70 mg/dL — se tiver tremor, suor frio ou confusão, tome algo com açúcar agora (por exemplo, suco ou água com açúcar) e procure atendimento.
 - **Valor dentro do esperado**: entre 70 e 99 mg/dL
 - **Valor acima do esperado**: 100 mg/dL ou mais — converse com a UBS.
 

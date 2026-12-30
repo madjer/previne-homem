@@ -16,8 +16,8 @@
       "eixo": "Saúde Sexual e Reprodutiva",
       "afirmacao": "A PrEP (profilaxia pré-exposição) é gratuita no SUS para populações com maior risco de HIV.",
       "verdadeiro": true,
-      "explicacao": "Verdadeiro. A PrEP é distribuída gratuitamente nas Unidades de Saúde do SUS para homens que fazem sexo com homens, travestis, mulheres transexuais, profissionais do sexo e parceiros de pessoas com HIV.",
-      "fonte": "MS — PCDT PrEP 2022"
+      "explicacao": "Verdadeiro. A PrEP é distribuída gratuitamente pelo SUS para pessoas com maior risco de exposição ao HIV, após avaliação na UBS ou no CTA.",
+      "fonte": "MS — PCDT PrEP Oral 2025"
     },
     {
       "id": 3,
@@ -34,8 +34,8 @@
       "eixo": "Saúde Sexual e Reprodutiva",
       "afirmacao": "A vasectomia é o único método contraceptivo disponível gratuitamente para homens no SUS.",
       "verdadeiro": false,
-      "explicacao": "Falso. O SUS oferece preservativos masculinos gratuitamente em todas as UBS, além da vasectomia para homens com 25 anos ou mais, ou que já têm pelo menos 2 filhos vivos.",
-      "fonte": "Lei 9.263/1996 — Planejamento Familiar"
+      "explicacao": "Falso. O SUS oferece preservativos masculinos gratuitamente em todas as UBS, além da vasectomia para homens com 21 anos ou mais, ou que já têm pelo menos 2 filhos vivos.",
+      "fonte": "Lei 9.263/1996, alterada pela Lei 14.443/2022"
     },
     {
       "id": 5,
@@ -52,7 +52,7 @@
       "eixo": "Prevenção de Violências e Acidentes",
       "afirmacao": "Homens morrem em acidentes de trânsito em maior proporção do que mulheres no Brasil.",
       "verdadeiro": true,
-      "explicacao": "Verdadeiro. Dados do Ministério da Saúde mostram que homens respondem por cerca de 75% das mortes em acidentes de trânsito no Brasil, frequentemente associadas ao consumo de álcool e excesso de velocidade.",
+      "explicacao": "Verdadeiro. Dados do Ministério da Saúde mostram que homens respondem por cerca de 80% das mortes em acidentes de trânsito no Brasil, frequentemente associadas ao consumo de álcool e excesso de velocidade.",
       "fonte": "MS — Boletim Epidemiológico Acidentes de Trânsito 2023"
     },
     {
@@ -122,19 +122,10 @@
       "id": 14,
       "revisadoEm": "2026-12",
       "eixo": "Paternidade e Cuidado",
-      "afirmacao": "A licença-paternidade no Brasil é de apenas 5 dias para todos os trabalhadores.",
-      "verdadeiro": false,
-      "explicacao": "Falso. A licença-paternidade é de 5 dias para o setor privado em geral. No entanto, empresas com o Programa Empresa Cidadã podem oferecer até 20 dias. Servidores públicos federais têm direito a 20 dias de licença-paternidade.",
-      "fonte": "CF/88 Art. 7º; Lei 11.770/2008 (Empresa Cidadã)"
-    },
-    {
-      "id": 15,
-      "revisadoEm": "2026-12",
-      "eixo": "Paternidade e Cuidado",
-      "afirmacao": "O homem que participa ativamente do pré-natal tem menor risco de desenvolver depressão pós-parto.",
+      "afirmacao": "A licença-paternidade no Brasil vai aumentar de 5 para 10 dias em 2027 e para 15 dias em 2028.",
       "verdadeiro": true,
-      "explicacao": "Verdadeiro. Estudos mostram que a participação ativa do pai na gestação fortalece o vínculo familiar e está associada à menor prevalência de depressão pós-parto paterna, que afeta entre 10% e 25% dos novos pais.",
-      "fonte": "Paulson & Bazemore, JAMA 2010; MS"
+      "explicacao": "Verdadeiro. A Lei 15.371/2026 amplia a licença-paternidade aos poucos: 10 dias a partir de 1º de janeiro de 2027 e 15 dias a partir de 2028. Os 20 dias previstos para 2029 dependem do cumprimento da meta fiscal. Em 2026 ainda são 5 dias.",
+      "fonte": "Lei 15.371/2026"
     },
     {
       "id": 16,
