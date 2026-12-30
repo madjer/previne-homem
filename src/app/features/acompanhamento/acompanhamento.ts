@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Auth, authState } from '@angular/fire/auth';
@@ -26,14 +26,19 @@ export class AcompanhamentoComponent implements OnInit {
     private auth: Auth,
     private perfilService: PerfilService,
     private acompanhamentoService: AcompanhamentoService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
     authState(this.auth).pipe(take(1)).subscribe(async user => {
-      if (!user) { this.isLoading = false; return; }
-      const perfil = await this.perfilService.obterPorUid(user.uid);
-      this.items = await this.acompanhamentoService.obter(perfil);
-      this.isLoading = false;
+      try {
+        if (!user) return;
+        const perfil = await this.perfilService.obterPorUid(user.uid);
+        this.items = await this.acompanhamentoService.obter(perfil);
+      } finally {
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      }
     });
   }
 
@@ -57,11 +62,13 @@ export class AcompanhamentoComponent implements OnInit {
     item.ultimaData = this.dataRegistro;
     item.proximaData = this.calcularProxima(this.dataRegistro, item.frequenciaDias);
     item.status = this.calcularStatus(this.dataRegistro, item.frequenciaDias);
+    const dataRegistrada = this.dataRegistro;
     this.inputAberto = null;
     this.dataRegistro = '';
     this.salvando = false;
-    this.mensagem = `✓ Registrado em ${new Date(this.dataRegistro + 'T12:00:00').toLocaleDateString('pt-BR')}`;
-    setTimeout(() => { this.mensagem = ''; }, 3000);
+    this.mensagem = `✓ Registrado em ${new Date(dataRegistrada + 'T12:00:00').toLocaleDateString('pt-BR')}`;
+    this.cdr.detectChanges();
+    setTimeout(() => { this.mensagem = ''; this.cdr.detectChanges(); }, 3000);
   }
 
   formatarData(data: string | null): string {
