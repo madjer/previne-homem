@@ -181,7 +181,7 @@ export class CorpoExamesComponent {
           intro: 'O álcool em excesso causa doenças no fígado, coração, pâncreas, prejudica a saúde mental e está associado a acidentes e violência.',
           qa: [
             { pergunta: 'O que é uso abusivo de álcool?', resposta: 'É o consumo que causa problemas repetidos na saúde, no trabalho, nas relações ou na lei. Não depende da quantidade — depende do impacto na vida.' },
-            { pergunta: 'O álcool afeta a saúde masculina de forma específica?', resposta: 'Sim. O consumo abusivo reduz a testosterona, causa disfunção erétil, aumenta o risco de cânceres e está associado a violência e acidentes.' },
+            { pergunta: 'O álcool afeta a saúde masculina de forma específica?', resposta: 'Sim. O consumo abusivo causa disfunção erétil, aumenta o risco de cânceres e está associado a violência e acidentes.' },
             { pergunta: 'Beber para relaxar é um problema?', resposta: 'Usar o álcool como principal estratégia para lidar com estresse ou ansiedade é um sinal de alerta. Existem formas mais saudáveis e eficazes de gerenciar o estresse.' },
             { pergunta: 'Onde buscar ajuda?', resposta: 'UBS (ponto de partida sempre disponível), CAPS AD (Centro de Atenção Psicossocial Álcool e Drogas) e AA (Alcoólicos Anônimos — grupos gratuitos em todo o Brasil).' },
           ],
@@ -220,7 +220,7 @@ export class CorpoExamesComponent {
             { pergunta: 'Por que homens pedem menos ajuda?', resposta: 'Desde cedo, muitos homens aprendem que demonstrar vulnerabilidade é sinal de fraqueza. Essa crença cultural faz com que adiem a busca por apoio, muitas vezes usando o álcool como "válvula de escape".' },
             { pergunta: 'Depressão em homens: como se manifesta diferente?', resposta: 'Enquanto mulheres costumam demonstrar tristeza, homens com depressão frequentemente apresentam irritabilidade, agressividade, isolamento e queda no desempenho profissional — sintomas menos reconhecidos como depressão.' },
             { pergunta: 'O que é a ansiedade?', resposta: 'É uma resposta normal ao perigo. Torna-se transtorno quando é excessiva, desproporcional e interfere no dia a dia. Tem tratamento eficaz com psicoterapia e, quando necessário, medicação.' },
-            { pergunta: 'Insônia e saúde masculina', resposta: 'A privação de sono está associada a aumento de peso, piora da pressão arterial, redução da testosterona, queda no rendimento profissional e maior risco de acidentes.' },
+            { pergunta: 'Insônia e saúde masculina', resposta: 'A privação de sono está associada a aumento de peso, piora da pressão arterial, queda no rendimento profissional e maior risco de acidentes.' },
             { pergunta: 'Onde buscar ajuda?', resposta: 'UBS (médico e enfermeiro da equipe), CAPS (casos mais graves) e CVV — Centro de Valorização da Vida: ligue 188 (24h, gratuito).' },
           ],
           aberto: false,
